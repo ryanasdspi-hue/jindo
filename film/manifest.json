@@ -1,13 +1,13 @@
 {
- "v": "12210214",
+ "v": "12210328",
  "placeholder": false,
  "looks": {
   "S1": "beauty",
   "S2": "beauty",
-  "S3": "clay",
-  "S4": "clay",
-  "S5": "clay",
-  "S67": "clay"
+  "S3": "beauty",
+  "S4": "beauty",
+  "S5": "beauty",
+  "S67": "beauty"
  },
  "segments": [
   [
@@ -23,22 +23,22 @@
   [
    9.0,
    13.0,
-   "clay"
+   "beauty"
   ],
   [
    13.0,
    20.0,
-   "clay"
+   "beauty"
   ],
   [
    20.0,
    27.0,
-   "clay"
+   "beauty"
   ],
   [
    27.0,
    47.0,
-   "clay"
+   "beauty"
   ]
  ],
  "missing": [],
