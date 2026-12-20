@@ -9,3 +9,7 @@ body:not(.on-film) .nav.on-dark{background:linear-gradient(rgba(11,13,16,.92) 55
 /* team names until photos arrive */
 .atlas .slot.member>span{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--dim)}
 .atlas .slot.member b{font-family:var(--serif);font-weight:400;font-size:clamp(20px,1.8vw,28px);color:var(--ink);letter-spacing:-.02em}
+/* Safeworld rules that also match Atlas classes (.team, .face): undo them inside the Atlas part */
+.atlas .team{padding:0;background:none}
+.atlas .team::before{content:none}
+.atlas .slot.face{display:grid;gap:0;will-change:auto}
