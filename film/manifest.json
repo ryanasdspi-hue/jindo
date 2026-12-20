@@ -1,0 +1,52 @@
+{
+ "v": "12210214",
+ "placeholder": false,
+ "looks": {
+  "S1": "beauty",
+  "S2": "beauty",
+  "S3": "clay",
+  "S4": "clay",
+  "S5": "clay",
+  "S67": "clay"
+ },
+ "segments": [
+  [
+   0.0,
+   5.0,
+   "beauty"
+  ],
+  [
+   5.0,
+   9.0,
+   "beauty"
+  ],
+  [
+   9.0,
+   13.0,
+   "clay"
+  ],
+  [
+   13.0,
+   20.0,
+   "clay"
+  ],
+  [
+   20.0,
+   27.0,
+   "clay"
+  ],
+  [
+   27.0,
+   47.0,
+   "clay"
+  ]
+ ],
+ "missing": [],
+ "fps": 12,
+ "count": 564,
+ "width": 1280,
+ "height": 720,
+ "pattern": "film/f/{i}.webp",
+ "pad": 4,
+ "anchors": "film/anchors.json"
+}

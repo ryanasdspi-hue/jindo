@@ -1,0 +1,32 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 1200' width='900' height='1200'>
+<rect width='900' height='1200' fill='#17181B'/>
+<text x='56' y='84' font-family='Inter,Helvetica,Arial,sans-serif' font-size='21' fill='#8C8F96' letter-spacing='.5'>JindoCloud</text>
+<text x='56' y='132' font-family='Inter,Helvetica,Arial,sans-serif' font-size='46' font-weight='500' fill='#ECECEA' letter-spacing='-1'>Task timeline</text>
+<text x='56' y='168' font-family='Inter,Helvetica,Arial,sans-serif' font-size='21' fill='#8C8F96'>Each step and each wait is recorded, start to finish.</text>
+<line x1='110' y1='240' x2='110' y2='816' stroke='#2E3137' stroke-width='2'/>
+<line x1='110' y1='240' x2='110' y2='624' stroke='#2275D1' stroke-width='2'/>
+<circle cx='110' cy='240' r='9' fill='#2275D1' stroke='#2275D1' stroke-width='2'/>
+<text x='150' y='238' font-family='Inter,Helvetica,Arial,sans-serif' font-size='32' fill='#ECECEA' text-anchor='start' font-weight='500'>Request</text>
+<text x='150' y='270' font-family='Inter,Helvetica,Arial,sans-serif' font-size='20' fill='#8C8F96' text-anchor='start' font-weight='400'>Nurse asks for a transfer</text>
+<circle cx='110' cy='336' r='9' fill='#2275D1' stroke='#2275D1' stroke-width='2'/>
+<text x='150' y='334' font-family='Inter,Helvetica,Arial,sans-serif' font-size='32' fill='#ECECEA' text-anchor='start' font-weight='500'>Assigned</text>
+<text x='150' y='366' font-family='Inter,Helvetica,Arial,sans-serif' font-size='20' fill='#8C8F96' text-anchor='start' font-weight='400'>Robot and lift reserved together</text>
+<circle cx='110' cy='432' r='9' fill='#2275D1' stroke='#2275D1' stroke-width='2'/>
+<text x='150' y='430' font-family='Inter,Helvetica,Arial,sans-serif' font-size='32' fill='#ECECEA' text-anchor='start' font-weight='500'>To the bed</text>
+<text x='150' y='462' font-family='Inter,Helvetica,Arial,sans-serif' font-size='20' fill='#8C8F96' text-anchor='start' font-weight='400'>Robot travels to the ward</text>
+<circle cx='110' cy='528' r='9' fill='#2275D1' stroke='#2275D1' stroke-width='2'/>
+<text x='150' y='526' font-family='Inter,Helvetica,Arial,sans-serif' font-size='32' fill='#ECECEA' text-anchor='start' font-weight='500'>Bedside</text>
+<text x='150' y='558' font-family='Inter,Helvetica,Arial,sans-serif' font-size='20' fill='#8C8F96' text-anchor='start' font-weight='400'>Waits for staff to confirm</text>
+<rect x='640' y='506' width='204' height='34' rx='17' fill='none' stroke='#8AA6C6'/>
+<text x='742' y='528' font-family='Inter,Helvetica,Arial,sans-serif' font-size='19' fill='#8AA6C6' text-anchor='middle' font-weight='400'>Wait recorded</text>
+<circle cx='110' cy='624' r='9' fill='#2275D1' stroke='#2275D1' stroke-width='2'/>
+<text x='150' y='622' font-family='Inter,Helvetica,Arial,sans-serif' font-size='32' fill='#ECECEA' text-anchor='start' font-weight='500'>Lift</text>
+<text x='150' y='654' font-family='Inter,Helvetica,Arial,sans-serif' font-size='20' fill='#8C8F96' text-anchor='start' font-weight='400'>Rides with staff, lift held</text>
+<circle cx='110' cy='720' r='9' fill='#17181B' stroke='#2E3137' stroke-width='2'/>
+<text x='150' y='718' font-family='Inter,Helvetica,Arial,sans-serif' font-size='32' fill='#8C8F96' text-anchor='start' font-weight='500'>Corridor</text>
+<text x='150' y='750' font-family='Inter,Helvetica,Arial,sans-serif' font-size='20' fill='#8C8F96' text-anchor='start' font-weight='400'>Reserved segments, one after another</text>
+<circle cx='110' cy='816' r='9' fill='#17181B' stroke='#2E3137' stroke-width='2'/>
+<text x='150' y='814' font-family='Inter,Helvetica,Arial,sans-serif' font-size='32' fill='#8C8F96' text-anchor='start' font-weight='500'>Arrived</text>
+<text x='150' y='846' font-family='Inter,Helvetica,Arial,sans-serif' font-size='20' fill='#8C8F96' text-anchor='start' font-weight='400'>Receiving department notified</text>
+<text x='56' y='950' font-family='IBM Plex Mono,Menlo,monospace' font-size='15' fill='#8C8F96' letter-spacing='1'>INTERFACE DESIGN · ILLUSTRATIVE DATA</text>
+</svg>

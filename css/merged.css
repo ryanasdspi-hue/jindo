@@ -1,0 +1,11 @@
+/* merged page: Safeworld nav over Atlas dark sections */
+.nav.on-dark{color:#fff}
+body:not(.on-film) .nav.on-dark{background:linear-gradient(rgba(11,13,16,.92) 55%,rgba(11,13,16,0))}
+.atlas{display:block}
+.atlas--drawers{position:relative;z-index:60;height:0;overflow:visible;background:none}
+/* one voice for headings: Safeworld's serif on the Atlas sections too */
+.atlas h1,.atlas h2{font-family:var(--serif);font-weight:400;letter-spacing:-.035em}
+.atlas h2 .big,.atlas .bigh{font-family:var(--serif);font-weight:400}
+/* team names until photos arrive */
+.atlas .slot.member>span{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--dim)}
+.atlas .slot.member b{font-family:var(--serif);font-weight:400;font-size:clamp(20px,1.8vw,28px);color:var(--ink);letter-spacing:-.02em}

@@ -1,0 +1,28 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 1200' width='900' height='1200'>
+<rect width='900' height='1200' fill='#17181B'/>
+<text x='56' y='84' font-family='Inter,Helvetica,Arial,sans-serif' font-size='21' fill='#8C8F96' letter-spacing='.5'>JindoCloud</text>
+<text x='56' y='132' font-family='Inter,Helvetica,Arial,sans-serif' font-size='46' font-weight='500' fill='#ECECEA' letter-spacing='-1'>Experiments</text>
+<text x='56' y='168' font-family='Inter,Helvetica,Arial,sans-serif' font-size='21' fill='#8C8F96'>Central planning against baselines, in simulation.</text>
+<rect x='56' y='215' width='788' height='300' rx='6' fill='#1F2125' stroke='#2E3137'/>
+<text x='84' y='252' font-family='IBM Plex Mono,Menlo,monospace' font-size='17' fill='#8C8F96' text-anchor='start' font-weight='400'>Scenario</text>
+<text x='84' y='286' font-family='Inter,Helvetica,Arial,sans-serif' font-size='26' fill='#ECECEA' text-anchor='start' font-weight='400'>Three floors · four lifts · assumed demand</text>
+<line x1='84' y1='312' x2='816' y2='312' stroke='#2E3137'/>
+<text x='84' y='340' font-family='Inter,Helvetica,Arial,sans-serif' font-size='22' fill='#8C8F96' text-anchor='start' font-weight='400'>Fleet</text>
+<text x='816' y='340' font-family='Inter,Helvetica,Arial,sans-serif' font-size='22' fill='#ECECEA' text-anchor='end' font-weight='400'>Variable</text>
+<line x1='84' y1='364' x2='816' y2='364' stroke='#2E3137'/>
+<text x='84' y='392' font-family='Inter,Helvetica,Arial,sans-serif' font-size='22' fill='#8C8F96' text-anchor='start' font-weight='400'>Requests</text>
+<text x='816' y='392' font-family='Inter,Helvetica,Arial,sans-serif' font-size='22' fill='#ECECEA' text-anchor='end' font-weight='400'>Assumed, not hospital data</text>
+<line x1='84' y1='416' x2='816' y2='416' stroke='#2E3137'/>
+<text x='84' y='444' font-family='Inter,Helvetica,Arial,sans-serif' font-size='22' fill='#8C8F96' text-anchor='start' font-weight='400'>Baselines</text>
+<text x='816' y='444' font-family='Inter,Helvetica,Arial,sans-serif' font-size='22' fill='#ECECEA' text-anchor='end' font-weight='400'>Nearest robot · least busy lift</text>
+<rect x='56' y='535' width='788' height='360' rx='6' fill='#1F2125' stroke='#2E3137'/>
+<text x='84' y='572' font-family='IBM Plex Mono,Menlo,monospace' font-size='17' fill='#8C8F96' text-anchor='start' font-weight='400'>Urgent wait, by method</text>
+<text x='84' y='620' font-family='Inter,Helvetica,Arial,sans-serif' font-size='25' fill='#ECECEA' text-anchor='start' font-weight='400'>Central planning</text>
+<rect x='84' y='636' width='250' height='18' rx='9' fill='#2275D1'/>
+<text x='84' y='706' font-family='Inter,Helvetica,Arial,sans-serif' font-size='25' fill='#ECECEA' text-anchor='start' font-weight='400'>Baseline A</text>
+<rect x='84' y='722' width='470' height='18' rx='9' fill='#2E3137'/>
+<text x='84' y='792' font-family='Inter,Helvetica,Arial,sans-serif' font-size='25' fill='#ECECEA' text-anchor='start' font-weight='400'>Baseline B</text>
+<rect x='84' y='808' width='560' height='18' rx='9' fill='#2E3137'/>
+<text x='84' y='872' font-family='Inter,Helvetica,Arial,sans-serif' font-size='19' fill='#8C8F96' text-anchor='start' font-weight='400'>Bars show layout only. Results are reported in the brief, with their limits.</text>
+<text x='56' y='950' font-family='IBM Plex Mono,Menlo,monospace' font-size='15' fill='#8C8F96' letter-spacing='1'>INTERFACE DESIGN · ILLUSTRATIVE DATA</text>
+</svg>

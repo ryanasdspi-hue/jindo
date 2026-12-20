@@ -1,0 +1,106 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 1200' width='900' height='1200'>
+<rect width='900' height='1200' fill='#17181B'/>
+<text x='56' y='84' font-family='Inter,Helvetica,Arial,sans-serif' font-size='21' fill='#8C8F96' letter-spacing='.5'>JindoCloud</text>
+<text x='56' y='132' font-family='Inter,Helvetica,Arial,sans-serif' font-size='46' font-weight='500' fill='#ECECEA' letter-spacing='-1'>Live map</text>
+<text x='56' y='168' font-family='Inter,Helvetica,Arial,sans-serif' font-size='21' fill='#8C8F96'>Robots, reserved segments and lift queues, floor by floor.</text>
+<rect x='56' y='215' width='788' height='185' rx='6' fill='#1F2125' stroke='#2E3137'/>
+<text x='76' y='243' font-family='IBM Plex Mono,Menlo,monospace' font-size='17' fill='#8C8F96' text-anchor='start' font-weight='400'>3F  Wards</text>
+<line x1='96' y1='320' x2='804' y2='320' stroke='#2E3137' stroke-width='22' stroke-linecap='round'/>
+<rect x='110' y='258' width='58' height='34' rx='3' fill='none' stroke='#2E3137'/>
+<rect x='110' y='348' width='58' height='34' rx='3' fill='none' stroke='#2E3137'/>
+<rect x='192' y='258' width='58' height='34' rx='3' fill='none' stroke='#2E3137'/>
+<rect x='192' y='348' width='58' height='34' rx='3' fill='none' stroke='#2E3137'/>
+<rect x='274' y='258' width='58' height='34' rx='3' fill='none' stroke='#2E3137'/>
+<rect x='274' y='348' width='58' height='34' rx='3' fill='none' stroke='#2E3137'/>
+<rect x='356' y='258' width='58' height='34' rx='3' fill='none' stroke='#2E3137'/>
+<rect x='356' y='348' width='58' height='34' rx='3' fill='none' stroke='#2E3137'/>
+<rect x='438' y='258' width='58' height='34' rx='3' fill='none' stroke='#2E3137'/>
+<rect x='438' y='348' width='58' height='34' rx='3' fill='none' stroke='#2E3137'/>
+<rect x='520' y='258' width='58' height='34' rx='3' fill='none' stroke='#2E3137'/>
+<rect x='520' y='348' width='58' height='34' rx='3' fill='none' stroke='#2E3137'/>
+<rect x='602' y='258' width='58' height='34' rx='3' fill='none' stroke='#2E3137'/>
+<rect x='602' y='348' width='58' height='34' rx='3' fill='none' stroke='#2E3137'/>
+<rect x='684' y='258' width='58' height='34' rx='3' fill='none' stroke='#2E3137'/>
+<rect x='684' y='348' width='58' height='34' rx='3' fill='none' stroke='#2E3137'/>
+<rect x='766' y='258' width='58' height='34' rx='3' fill='none' stroke='#2E3137'/>
+<rect x='766' y='348' width='58' height='34' rx='3' fill='none' stroke='#2E3137'/>
+<rect x='227' y='307' width='26' height='26' rx='3' fill='#17181B' stroke='#8AA6C6'/>
+<text x='240' y='324' font-family='IBM Plex Mono,Menlo,monospace' font-size='16' fill='#8AA6C6' text-anchor='middle' font-weight='400'>A</text>
+<rect x='391' y='307' width='26' height='26' rx='3' fill='#17181B' stroke='#8AA6C6'/>
+<text x='404' y='324' font-family='IBM Plex Mono,Menlo,monospace' font-size='16' fill='#8AA6C6' text-anchor='middle' font-weight='400'>B</text>
+<rect x='555' y='307' width='26' height='26' rx='3' fill='#17181B' stroke='#8AA6C6'/>
+<text x='568' y='324' font-family='IBM Plex Mono,Menlo,monospace' font-size='16' fill='#8AA6C6' text-anchor='middle' font-weight='400'>C</text>
+<rect x='719' y='307' width='26' height='26' rx='3' fill='#17181B' stroke='#8AA6C6'/>
+<text x='732' y='324' font-family='IBM Plex Mono,Menlo,monospace' font-size='16' fill='#8AA6C6' text-anchor='middle' font-weight='400'>D</text>
+<rect x='56' y='430' width='788' height='185' rx='6' fill='#1F2125' stroke='#2E3137'/>
+<text x='76' y='458' font-family='IBM Plex Mono,Menlo,monospace' font-size='17' fill='#8C8F96' text-anchor='start' font-weight='400'>2F  Wards</text>
+<line x1='96' y1='535' x2='804' y2='535' stroke='#2E3137' stroke-width='22' stroke-linecap='round'/>
+<rect x='110' y='473' width='58' height='34' rx='3' fill='none' stroke='#2E3137'/>
+<rect x='110' y='563' width='58' height='34' rx='3' fill='none' stroke='#2E3137'/>
+<rect x='192' y='473' width='58' height='34' rx='3' fill='none' stroke='#2E3137'/>
+<rect x='192' y='563' width='58' height='34' rx='3' fill='none' stroke='#2E3137'/>
+<rect x='274' y='473' width='58' height='34' rx='3' fill='none' stroke='#2E3137'/>
+<rect x='274' y='563' width='58' height='34' rx='3' fill='none' stroke='#2E3137'/>
+<rect x='356' y='473' width='58' height='34' rx='3' fill='none' stroke='#2E3137'/>
+<rect x='356' y='563' width='58' height='34' rx='3' fill='none' stroke='#2E3137'/>
+<rect x='438' y='473' width='58' height='34' rx='3' fill='none' stroke='#2E3137'/>
+<rect x='438' y='563' width='58' height='34' rx='3' fill='none' stroke='#2E3137'/>
+<rect x='520' y='473' width='58' height='34' rx='3' fill='none' stroke='#2E3137'/>
+<rect x='520' y='563' width='58' height='34' rx='3' fill='none' stroke='#2E3137'/>
+<rect x='602' y='473' width='58' height='34' rx='3' fill='none' stroke='#2E3137'/>
+<rect x='602' y='563' width='58' height='34' rx='3' fill='none' stroke='#2E3137'/>
+<rect x='684' y='473' width='58' height='34' rx='3' fill='none' stroke='#2E3137'/>
+<rect x='684' y='563' width='58' height='34' rx='3' fill='none' stroke='#2E3137'/>
+<rect x='766' y='473' width='58' height='34' rx='3' fill='none' stroke='#2E3137'/>
+<rect x='766' y='563' width='58' height='34' rx='3' fill='none' stroke='#2E3137'/>
+<rect x='227' y='522' width='26' height='26' rx='3' fill='#17181B' stroke='#8AA6C6'/>
+<text x='240' y='539' font-family='IBM Plex Mono,Menlo,monospace' font-size='16' fill='#8AA6C6' text-anchor='middle' font-weight='400'>A</text>
+<rect x='391' y='522' width='26' height='26' rx='3' fill='#17181B' stroke='#8AA6C6'/>
+<text x='404' y='539' font-family='IBM Plex Mono,Menlo,monospace' font-size='16' fill='#8AA6C6' text-anchor='middle' font-weight='400'>B</text>
+<rect x='555' y='522' width='26' height='26' rx='3' fill='#17181B' stroke='#8AA6C6'/>
+<text x='568' y='539' font-family='IBM Plex Mono,Menlo,monospace' font-size='16' fill='#8AA6C6' text-anchor='middle' font-weight='400'>C</text>
+<rect x='719' y='522' width='26' height='26' rx='3' fill='#17181B' stroke='#8AA6C6'/>
+<text x='732' y='539' font-family='IBM Plex Mono,Menlo,monospace' font-size='16' fill='#8AA6C6' text-anchor='middle' font-weight='400'>D</text>
+<rect x='56' y='645' width='788' height='185' rx='6' fill='#1F2125' stroke='#2E3137'/>
+<text x='76' y='673' font-family='IBM Plex Mono,Menlo,monospace' font-size='17' fill='#8C8F96' text-anchor='start' font-weight='400'>1F  Emergency · Imaging</text>
+<line x1='96' y1='750' x2='804' y2='750' stroke='#2E3137' stroke-width='22' stroke-linecap='round'/>
+<rect x='110' y='688' width='58' height='34' rx='3' fill='none' stroke='#2E3137'/>
+<rect x='110' y='778' width='58' height='34' rx='3' fill='none' stroke='#2E3137'/>
+<rect x='192' y='688' width='58' height='34' rx='3' fill='none' stroke='#2E3137'/>
+<rect x='192' y='778' width='58' height='34' rx='3' fill='none' stroke='#2E3137'/>
+<rect x='274' y='688' width='58' height='34' rx='3' fill='none' stroke='#2E3137'/>
+<rect x='274' y='778' width='58' height='34' rx='3' fill='none' stroke='#2E3137'/>
+<rect x='356' y='688' width='58' height='34' rx='3' fill='none' stroke='#2E3137'/>
+<rect x='356' y='778' width='58' height='34' rx='3' fill='none' stroke='#2E3137'/>
+<rect x='438' y='688' width='58' height='34' rx='3' fill='none' stroke='#2E3137'/>
+<rect x='438' y='778' width='58' height='34' rx='3' fill='none' stroke='#2E3137'/>
+<rect x='520' y='688' width='58' height='34' rx='3' fill='none' stroke='#2E3137'/>
+<rect x='520' y='778' width='58' height='34' rx='3' fill='none' stroke='#2E3137'/>
+<rect x='602' y='688' width='58' height='34' rx='3' fill='none' stroke='#2E3137'/>
+<rect x='602' y='778' width='58' height='34' rx='3' fill='none' stroke='#2E3137'/>
+<rect x='684' y='688' width='58' height='34' rx='3' fill='none' stroke='#2E3137'/>
+<rect x='684' y='778' width='58' height='34' rx='3' fill='none' stroke='#2E3137'/>
+<rect x='766' y='688' width='58' height='34' rx='3' fill='none' stroke='#2E3137'/>
+<rect x='766' y='778' width='58' height='34' rx='3' fill='none' stroke='#2E3137'/>
+<rect x='227' y='737' width='26' height='26' rx='3' fill='#17181B' stroke='#8AA6C6'/>
+<text x='240' y='754' font-family='IBM Plex Mono,Menlo,monospace' font-size='16' fill='#8AA6C6' text-anchor='middle' font-weight='400'>A</text>
+<rect x='391' y='737' width='26' height='26' rx='3' fill='#17181B' stroke='#8AA6C6'/>
+<text x='404' y='754' font-family='IBM Plex Mono,Menlo,monospace' font-size='16' fill='#8AA6C6' text-anchor='middle' font-weight='400'>B</text>
+<rect x='555' y='737' width='26' height='26' rx='3' fill='#17181B' stroke='#8AA6C6'/>
+<text x='568' y='754' font-family='IBM Plex Mono,Menlo,monospace' font-size='16' fill='#8AA6C6' text-anchor='middle' font-weight='400'>C</text>
+<rect x='719' y='737' width='26' height='26' rx='3' fill='#17181B' stroke='#8AA6C6'/>
+<text x='732' y='754' font-family='IBM Plex Mono,Menlo,monospace' font-size='16' fill='#8AA6C6' text-anchor='middle' font-weight='400'>D</text>
+<path d='M150 320 H404' stroke='#2275D1' stroke-width='6' stroke-linecap='round' fill='none'/>
+<path d='M404 320 V750' stroke='#2275D1' stroke-width='3' stroke-dasharray='4 7' fill='none'/>
+<path d='M404 750 H690' stroke='#2275D1' stroke-width='6' stroke-linecap='round' fill='none' opacity='.55'/>
+<rect x='190' y='313' width='40' height='14' rx='5' fill='#2275D1'/>
+<rect x='500' y='528' width='40' height='14' rx='5' fill='#8AA6C6'/>
+<rect x='620' y='528' width='40' height='14' rx='5' fill='#8AA6C6'/>
+<rect x='280' y='743' width='40' height='14' rx='5' fill='#8AA6C6'/>
+<rect x='740' y='313' width='40' height='14' rx='5' fill='#8AA6C6'/>
+<rect x='430' y='262' width='180' height='44' rx='5' fill='#17181B' stroke='#2275D1'/>
+<text x='444' y='281' font-family='Inter,Helvetica,Arial,sans-serif' font-size='17' fill='#ECECEA' text-anchor='start' font-weight='400'>Bed 304 to CT 1</text>
+<text x='444' y='298' font-family='IBM Plex Mono,Menlo,monospace' font-size='16' fill='#8C8F96' text-anchor='start' font-weight='400'>Lift B reserved</text>
+<circle cx='690' cy='750' r='9' fill='none' stroke='#2275D1' stroke-width='2'/>
+<text x='56' y='950' font-family='IBM Plex Mono,Menlo,monospace' font-size='15' fill='#8C8F96' letter-spacing='1'>INTERFACE DESIGN · ILLUSTRATIVE DATA</text>
+</svg>
