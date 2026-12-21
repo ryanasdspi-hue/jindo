@@ -70,3 +70,6 @@ body:not(.on-film) .nav.on-dark{background:linear-gradient(rgba(11,13,16,.92) 55
 html:has(.drawer.open) .nv-bar,html:has(.drawer.open) .nv-nudge{display:none!important}
 .atlas .drawer--3d .x{top:16px;bottom:auto}
 @media (max-width:1320px){.nv-bar .nv-count{display:none}}
+.atlas .mk-stats{grid-template-columns:repeat(4,1fr)}
+@media(max-width:1100px){.atlas .mk-stats{grid-template-columns:1fr 1fr}}
+@media(max-width:620px){.atlas .mk-stats{grid-template-columns:1fr}}
