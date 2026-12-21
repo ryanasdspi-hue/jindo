@@ -241,10 +241,15 @@
   document.addEventListener('pointerleave', () => { ptr = null; gazeTargets.forEach((t) => { const f = t.src(); if (f && f.contentWindow && f.src) f.contentWindow.postMessage({ jindoGaze: 1, x: 0, y: 0, near: 0 }, '*'); }); });
 
   /* ---- drawers ---- */
+  // drawers live inside <main>; making <main> inert would also freeze them, so move them out first
+  const dwHost = $('.atlas--drawers'); if (dwHost && dwHost.closest('main')) document.body.appendChild(dwHost);
   let trigger = null; const page = [$('main'), $('.nav'), $('#film'), $('#mission'), $('#contact')].filter(Boolean);
-  const close = () => { const o = $('.drawer.open'); if (!o) return; o.classList.remove('open'); document.documentElement.style.overflow = ''; page.forEach((e) => e.inert = false); if (trigger) { trigger.setAttribute('aria-expanded', 'false'); trigger.focus({ preventScroll: true }); trigger = null; } };
-  $$('[data-open]').forEach((b) => { b.setAttribute('aria-haspopup', 'dialog'); b.setAttribute('aria-expanded', 'false'); b.onclick = () => { const d = $('#' + b.dataset.open); setTimeout(() => $$('.slot.face', d).forEach((el) => { fio.unobserve(el); fio.observe(el); }), 60); trigger = b; b.setAttribute('aria-expanded', 'true'); d.classList.add('open'); document.documentElement.style.overflow = 'hidden'; page.forEach((e) => e.inert = true); $('.x', d).focus({ preventScroll: true }); }; });
+  const close = (fromPop) => { const o = $('.drawer.open'); if (!o) return; if (fromPop !== true && history.state && history.state.dr) { history.back(); return; } o.classList.remove('open'); document.documentElement.style.overflow = ''; page.forEach((e) => e.inert = false); if (trigger) { trigger.setAttribute('aria-expanded', 'false'); trigger.focus({ preventScroll: true }); trigger = null; } };
+  $$('[data-open]').forEach((b) => { b.setAttribute('aria-haspopup', 'dialog'); b.setAttribute('aria-expanded', 'false'); b.onclick = () => { const d = $('#' + b.dataset.open); setTimeout(() => $$('.slot.face', d).forEach((el) => { fio.unobserve(el); fio.observe(el); }), 60); trigger = b; b.setAttribute('aria-expanded', 'true'); d.classList.add('open'); if (!(history.state && history.state.dr)) history.pushState(Object.assign({}, history.state, { dr: d.id }), '', location.href); document.documentElement.style.overflow = 'hidden'; page.forEach((e) => e.inert = true); $('.x', d).focus({ preventScroll: true }); }; });
   $$('[data-close]').forEach((b) => b.onclick = close); addEventListener('keydown', (e) => e.key === 'Escape' && close());
+  addEventListener('popstate', () => { if ($('.drawer.open') && !(history.state && history.state.dr)) close(true); });
+  // Esc also works while focus is inside a viewer frame (same origin)
+  document.addEventListener('load', (e) => { const f = e.target; if (f.tagName !== 'IFRAME' || !f.closest('.drawer')) return; try { f.contentWindow.addEventListener('keydown', (k) => k.key === 'Escape' && close()); } catch (_) {} }, true);
 
   /* ---- Inside: still views; the 3D model loads only when its drawer opens ---- */
   $$('#inside .ins-tabs button').forEach((b) => b.onclick = () => { $$('#inside .ins-tabs button').forEach((o) => o.setAttribute('aria-selected', String(o === b))); const im = $('#inside .ins-fig img'); im.src = 'img/inside-' + b.dataset.v + '.webp'; im.alt = 'JindoBase design model, ' + b.textContent.toLowerCase(); });

@@ -27,6 +27,8 @@
   .nv-bar button{font:inherit;font-size:14px;color:#4A505C;background:none;border:0;padding:10px 16px;border-radius:999px;cursor:pointer;white-space:nowrap}
   .nv-bar button b{font-family:"Plex Mono",monospace;font-weight:400;font-size:10.5px;opacity:.6;margin-right:7px}
   .nv-bar button.on{background:#063170;color:#fff}
+  .nv-bar .nv-back{color:#063170;box-shadow:inset 0 0 0 1.5px #c9d5e4;margin-right:10px}
+  .nv-bar .nv-back:hover{box-shadow:inset 0 0 0 1.5px #063170}
   .nv-bar .nv-prog{position:absolute;left:0;bottom:-1px;height:3px;background:#2275D1;width:0;transition:width .2s}
   .nv-bar .nv-count{margin-left:auto;font-family:"Plex Mono",monospace;font-size:11px;letter-spacing:.1em;color:#4A505C}
   .nv-next{position:fixed;right:3vw;bottom:28px;z-index:70;background:#063170;color:#fff;border:0;padding:15px 22px;font:500 15px Inter,system-ui,sans-serif;cursor:pointer;opacity:0;pointer-events:none;transform:translateY(10px);transition:.35s}
@@ -63,19 +65,66 @@
   @media (max-width:820px){.nv-hub .top{grid-template-columns:1fr}.nv-hub .cards{grid-template-columns:1fr 1fr}}
   .nv-back{background:#063170!important;color:#fff!important}
   .nv-next{display:none!important}
-  .nv-end{min-height:100vh;display:grid;place-items:center;padding:110px 5vw 70px;background:#EEEDEB;color:#141415;font-family:Inter,system-ui,sans-serif;text-align:center}
-  .nv-end .in{width:min(1040px,100%)}
-  .nv-end .eb{font-family:"Plex Mono",monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#4A505C}
-  .nv-end .done{display:inline-flex;align-items:center;gap:10px;margin-bottom:28px}
-  .nv-end .done i{width:22px;height:22px;border-radius:50%;background:#063170;color:#fff;font-style:normal;font-size:13px;display:grid;place-items:center}
-  .nv-end h2{font-family:Playfair,Georgia,serif;font-weight:400;font-size:clamp(44px,6.4vw,96px);line-height:1;letter-spacing:-.04em;margin:14px 0 16px}
-  .nv-end p{font-size:17px;color:#4A505C;max-width:560px;margin:0 auto}
-  .nv-end .pv{margin:30px auto 0;width:min(760px,100%);aspect-ratio:16/7;max-height:34vh;background:#ddd center/cover;cursor:pointer}
-  .nv-end .row{display:flex;gap:12px;justify-content:center;margin-top:30px;flex-wrap:wrap}
-  .nv-end button{font:500 16px Inter,system-ui,sans-serif;padding:17px 28px;border:0;cursor:pointer}
-  .nv-end .go{background:#063170;color:#fff}
-  .nv-end .go:hover{background:#2275D1}
-  .nv-end .home{background:transparent;color:#063170;box-shadow:inset 0 0 0 1.5px #063170}
+  /* shared buttons */
+  .nv-btn{--bg:#063170;display:inline-flex;align-items:center;gap:14px;font:500 16px Inter,system-ui,sans-serif;color:#fff;background:var(--bg);border:0;border-radius:999px;padding:8px 8px 8px 26px;cursor:pointer;transition:background .3s,transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s;box-shadow:0 10px 26px rgba(6,49,112,.18)}
+  .nv-btn i{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:#fff;color:#063170;font-style:normal;font-size:18px;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+  .nv-btn:hover{--bg:#2275D1;transform:translateY(-2px);box-shadow:0 16px 34px rgba(34,117,209,.28)}
+  .nv-btn:hover i{transform:translateX(4px)}
+  .nv-btn:focus-visible,.nv-link:focus-visible{outline:2px solid #2275D1;outline-offset:4px}
+  .nv-link{font:500 15px Inter,system-ui,sans-serif;color:#063170;background:none;border:0;padding:10px 4px;cursor:pointer;background-image:linear-gradient(#063170,#063170);background-size:0 1.5px;background-repeat:no-repeat;background-position:0 100%;transition:background-size .35s}
+  .nv-link:hover{background-size:100% 1.5px}
+  /* end of chapter */
+  .nv-end{min-height:100vh;display:grid;place-items:center;padding:110px 5vw 90px;background:#EEEDEB;color:#141415;font-family:Inter,system-ui,sans-serif;text-align:center}
+  .nv-end .in{width:min(980px,100%);display:flex;flex-direction:column;align-items:center}
+  .nv-end .tick{width:64px;height:64px;margin-bottom:28px}
+  .nv-end .tick circle{fill:none;stroke:#c9d5e4;stroke-width:2}
+  .nv-end .tick path{fill:none;stroke:#063170;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:40;stroke-dashoffset:40}
+  .nv-end h2{font-family:Playfair,Georgia,serif;font-weight:400;font-size:clamp(52px,8vw,128px);line-height:.95;letter-spacing:-.045em;margin:0}
+  .nv-end .sub{font-size:18px;color:#4A505C;margin-top:18px}
+  .nv-end .up{margin-top:64px;display:flex;align-items:center;gap:22px;background:#fff;padding:12px 12px 12px 12px;text-align:left;cursor:pointer;border:0;font:inherit;color:inherit;border-radius:20px;box-shadow:0 1px 0 #e2e1dd;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s;width:min(560px,100%)}
+  .nv-end .up:hover{transform:translateY(-3px);box-shadow:0 18px 36px rgba(6,49,112,.12)}
+  .nv-end .up .th{width:120px;aspect-ratio:4/3;border-radius:12px;background:#ddd center/cover;flex:none}
+  .nv-end .up small{display:block;font:11px "Plex Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:#8AA6C6}
+  .nv-end .up b{display:block;font-weight:500;font-size:22px;letter-spacing:-.02em;margin-top:4px}
+  .nv-end .up .nv-btn{margin-left:auto;padding:0;box-shadow:none;background:none}
+  .nv-end .up .nv-btn i{background:#063170;color:#fff}
+  .nv-end .up:hover .nv-btn i{background:#2275D1;transform:translateX(4px)}
+  .nv-end .row{display:flex;gap:18px;justify-content:center;align-items:center;margin-top:22px;flex-wrap:wrap}
+  .nv-end.play .tick path{animation:nvDraw .7s .15s cubic-bezier(.6,0,.2,1) forwards}
+  .nv-end.play h2,.nv-end.play .sub,.nv-end.play .up,.nv-end.play .row{animation:nvRise .9s cubic-bezier(.2,.8,.2,1) both}
+  .nv-end.play h2{animation-delay:.2s}.nv-end.play .sub{animation-delay:.32s}.nv-end.play .up{animation-delay:.5s}.nv-end.play .row{animation-delay:.62s}
+  @keyframes nvDraw{to{stroke-dashoffset:0}}
+  @keyframes nvRise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+  /* home: full-screen invitation */
+  .nv-inv{min-height:100vh;margin:8vh -4vw -60px;display:grid;place-items:center;text-align:center;background:#fff;position:relative;overflow:hidden;padding:12vh 5vw}
+  .nv-inv .stage{width:min(760px,92vw);height:190px;position:relative;margin:0 auto 6vh}
+  .nv-inv .floor{position:absolute;left:0;right:0;bottom:22px;height:2px;background:linear-gradient(90deg,transparent,#c9d5e4 15%,#c9d5e4 85%,transparent)}
+  .nv-inv .rig{position:absolute;left:50%;bottom:24px;width:420px;margin-left:-210px;transform:translateX(-120vw)}
+  .nv-inv svg{display:block;width:100%;height:auto;overflow:visible}
+  .nv-inv .eye{transform-box:fill-box;transform-origin:center;animation:nvBlink 4.2s 2.6s infinite}
+  .nv-inv h2{font-family:Playfair,Georgia,serif;font-weight:400;font-size:clamp(48px,7.4vw,118px);line-height:.95;letter-spacing:-.045em;margin:0;color:#141415}
+  .nv-inv h2 span{display:inline-block;opacity:0;transform:translateY(40px)}
+  .nv-inv .sub{font-size:18px;color:#4A505C;margin:22px 0 42px;opacity:0}
+  .nv-inv .nv-btn{opacity:0;transform:scale(.6);font-size:17px;padding:10px 10px 10px 30px}
+  .nv-inv .nv-btn i{width:48px;height:48px}
+  .nv-inv p{max-width:none!important}
+  .nv-inv .fine{position:absolute;left:0;right:0;bottom:26px;font-size:12px;color:#8a8b8f}
+  .nv-inv .fine a{color:#063170}
+  .nv-inv.play .rig{animation:nvGlide 1.9s cubic-bezier(.16,.84,.24,1) forwards}
+  .nv-inv.play h2 span{animation:nvRise 1s cubic-bezier(.2,.8,.2,1) forwards}
+  .nv-inv.play h2 span:nth-child(2){animation-delay:.08s}.nv-inv.play h2 span:nth-child(3){animation-delay:.16s}.nv-inv.play h2 span:nth-child(4){animation-delay:.24s}.nv-inv.play h2 span:nth-child(5){animation-delay:.32s}
+  .nv-inv.play .sub{animation:nvFade .8s .9s forwards}
+  .nv-inv.play .nv-btn{animation:nvPop .7s 1.5s cubic-bezier(.34,1.56,.64,1) forwards}
+  .nv-inv .wheel{transform-box:fill-box;transform-origin:center}
+  .nv-inv.play .wheel{animation:nvSpin 1.9s cubic-bezier(.16,.84,.24,1)}
+  @keyframes nvGlide{0%{transform:translateX(-120vw)}82%{transform:translateX(10px)}100%{transform:none}}
+  @keyframes nvSpin{to{transform:rotate(1080deg)}}
+  @keyframes nvFade{to{opacity:1}}
+  @keyframes nvPop{to{opacity:1;transform:none}}
+  @keyframes nvBlink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+  @media (prefers-reduced-motion:reduce){.nv-inv .rig,.nv-inv h2 span,.nv-inv .sub,.nv-inv .nv-btn{animation:none!important;opacity:1!important;transform:none!important}.nv-end *{animation:none!important;opacity:1!important}.nv-end .tick path{stroke-dashoffset:0}}
+  @media (max-width:820px){.nv-end .up .th{width:84px}.nv-inv .rig{width:300px;margin-left:-150px}.nv-inv .stage{height:140px}}
+  .nv-next{display:none!important}
   .nv-hub .card{position:relative;overflow:hidden}
   .nv-hub .card.first{box-shadow:0 0 0 2px #2275D1}
   .nv-hub .card.first::before{content:"Start here";position:absolute;top:12px;left:12px;z-index:1;background:#2275D1;color:#fff;font:600 12px Inter,system-ui,sans-serif;padding:7px 11px;animation:nvPulse 1.8s ease-in-out infinite}
@@ -97,7 +146,7 @@
 
   /* ---------- one chapter on screen (a and c) ---------- */
   let cur = null;
-  function show(id, scrollTarget) {
+  function show(id, scrollTarget, how) {
     const c = CH.find((x) => x.id === id) || CH[0];
     cur = c;
     CH.forEach((x) => els(x).forEach((e) => e.classList.toggle('nv-off', x !== c)));
@@ -105,7 +154,7 @@
     const hub = $('.nv-hub'); if (hub) hub.classList.add('nv-off');
     $$('.nv-bar [data-ch]').forEach((b) => b.classList.toggle('on', b.dataset.ch === c.id));
     const cnt = $('.nv-count'); if (cnt) cnt.textContent = `${c.n} of 0${CH.length}`;
-    history.replaceState(null, '', '#' + c.id);
+    if (how !== 'pop') history[how === 'replace' || location.hash === '#' + c.id ? 'replaceState' : 'pushState']({ nv: c.id }, '', '#' + c.id);
     window.scrollTo(0, 0); refresh();
     requestAnimationFrame(() => { refresh(); if (scrollTarget) scrollTarget.scrollIntoView(); });
     endPanel();
@@ -117,13 +166,15 @@
     e.classList.toggle('nv-off', !cur);
     if (!cur) return;
     const i = CH.indexOf(cur), nx = CH[i + 1];
-    const prev = `<div class="done eb"><i>✓</i>End of chapter ${cur.n} · ${cur.t}</div>`;
+    const tick = '<svg class="tick" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30"/><path d="M20 33l8 8 16-18"/></svg>';
     e.innerHTML = nx
-      ? `<div class="in">${prev}<div class="eb">Next · chapter ${nx.n} of 0${CH.length}</div><h2>${nx.t}</h2>${nx.line ? `<p>${nx.line}</p>` : ''}
-         ${nx.img ? `<div class="pv" data-act="next" style="background-image:url(${nx.img})" role="img" aria-label="${nx.t}"></div>` : ''}
-         <div class="row"><button class="go" data-act="next">Continue to ${nx.t} →</button><button class="home" data-act="home">All chapters</button></div></div>`
-      : `<div class="in">${prev}<h2>Thank you for reading.</h2><p>JindoMed is a student team entering the Conrad Challenge 2026–2027. Everything shown is a design model or a simulation.</p>
-         <div class="row"><button class="go" data-act="home">Back to all chapters</button><button class="home" data-act="first">Start again from 01</button></div></div>`;
+      ? `<div class="in">${tick}<h2>End of chapter ${cur.n}</h2><p class="sub">${cur.t}</p>
+         <button class="up" data-act="next" aria-label="Continue to chapter ${nx.n}, ${nx.t}">${nx.img ? `<span class="th" style="background-image:url(${nx.img})"></span>` : ''}<span><small>Up next · ${nx.n}</small><b>${nx.t}</b></span><span class="nv-btn" aria-hidden="true"><i>→</i></span></button>
+         <div class="row"><button class="nv-link" data-act="home">All chapters</button></div></div>`
+      : `<div class="in">${tick}<h2>The end.</h2><p class="sub">Thank you for reading.</p>
+         <div class="row" style="margin-top:48px"><button class="nv-btn" data-act="home">All chapters <i>→</i></button><button class="nv-link" data-act="first">Start again from 01</button></div></div>`;
+    e.classList.remove('play');
+    if (!e._io) { e._io = new IntersectionObserver((en) => en.forEach((x) => { if (x.isIntersecting) x.target.classList.add('play'); }), { threshold: .35 }); e._io.observe(e); }
     $$('[data-act]', e).forEach((b) => { b.onclick = () => { const a = b.dataset.act; if (a === 'next') nextChapter(); else if (a === 'home') (mode === 'c' ? home() : show(CH[0].id)); else show(CH[0].id); }; });
   }
   function updNext() {
@@ -162,25 +213,46 @@
   }
 
   /* ---------- c: hub home ---------- */
-  function home() {
+  function home(how) {
     cur = null;
     CH.forEach((x) => els(x).forEach((e) => e.classList.add('nv-off')));
     $('#rail') && $('#rail').classList.add('nv-off');
     $('.nv-hub').classList.remove('nv-off'); const ep = $('.nv-end'); if (ep) ep.classList.add('nv-off');
     $('.nv-bar').classList.add('nv-off'); $('.nv-next').classList.remove('show');
-    history.replaceState(null, '', location.pathname + location.search);
-    window.scrollTo(0, 0); refresh();
+    if (how !== 'pop') history[how === 'replace' || !location.hash ? 'replaceState' : 'pushState']({ nv: 'home' }, '', location.pathname + location.search);
+    window.scrollTo(0, 0); refresh(); const iv = $('.nv-inv'); if (iv) iv.classList.remove('play');
   }
+  addEventListener('popstate', (e) => {
+    if (mode === 'b' || $('.drawer.open')) return;
+    const h = location.hash.slice(1);
+    if (!h) { if (mode === 'c') return cur ? home('pop') : 0; return show(CH[0].id, null, 'pop'); }
+    if (CH.some((c) => c.id === h)) { if (!cur || cur.id !== h) { $('.nv-bar').classList.remove('nv-off'); show(h, null, 'pop'); } return; }
+    const t = document.getElementById(h), c = t && chapterOf(t);
+    if (c && c !== cur) { $('.nv-bar').classList.remove('nv-off'); show(c.id, t, 'pop'); }
+  });
+  const RIG = `<svg viewBox="0 0 420 150"><g fill="none" stroke="#4A505C" stroke-width="3" stroke-linecap="round"><path d="M46 40V128M374 40V128"/></g>
+      <rect x="28" y="22" width="364" height="18" rx="9" fill="#8AA6C6"/><rect x="40" y="10" width="110" height="14" rx="7" fill="#EEEDEB" stroke="#c9d5e4"/>
+      <g fill="#4A505C"><circle class="wheel" cx="46" cy="138" r="8"/><circle class="wheel" cx="374" cy="138" r="8"/></g>
+      <rect x="72" y="94" width="276" height="38" rx="19" fill="#EEEDEB" stroke="#c9d5e4" stroke-width="2"/>
+      <rect x="262" y="100" width="74" height="26" rx="13" fill="#4A505C"/>
+      <rect class="eye" x="281" y="107" width="9" height="12" rx="4.5" fill="#8fc2ff"/><rect class="eye" x="307" y="107" width="9" height="12" rx="4.5" fill="#8fc2ff"/>
+      <rect x="86" y="109" width="16" height="6" rx="3" fill="#D3262B"/><rect x="112" y="111" width="120" height="3" rx="1.5" fill="#2275D1" opacity=".5"/>
+      <g fill="#4A505C"><circle class="wheel" cx="110" cy="139" r="7"/><circle class="wheel" cx="210" cy="139" r="7"/><circle class="wheel" cx="310" cy="139" r="7"/></g></svg>`;
   function hub() {
     const h = document.createElement('section'); h.className = 'nv-hub';
-    h.innerHTML = `<div class="top"><div><div class="eb">JindoMed · Conrad Challenge 2026–2027</div><h1>Every bed move, planned as one.</h1>
-      <p>A low robot designed to move the stretcher types we have profiled, and a scheduler that decides who goes, which way and when. Pick a chapter.</p></div><div class="pic" role="img" aria-label="JindoBase design model in a hospital corridor"></div></div>
+    h.innerHTML = `<div class="top"><div><h1>Every bed move, planned as one.</h1>
+      <p>A low robot that moves the hospital's own beds, and a planner that books every corridor and lift.</p></div><div class="pic" role="img" aria-label="JindoBase design model in a hospital corridor"></div></div>
       <div class="cards">${CH.filter((c) => c.img).map((c) => `<button class="card" data-go="${c.id}"><div class="im" style="background-image:url(${c.img})"></div><div class="t"><div class="eb">${c.n}</div><h3>${c.t}</h3><span>${c.line}</span><em>Open →</em></div></button>`).join('')}</div>
-      <div class="how"><b>↓</b>Click a chapter to open it. New here? Start with 01, then press “Continue” at the end of each chapter.</div>
-      <p class="foot">Design model and simulation only. Nothing has been built or tested in a hospital. <a href="#contact" data-go="contact">Contact →</a></p>`;
+      <section class="nv-inv" aria-label="Start here">
+        <div class="stage" aria-hidden="true"><div class="floor"></div><div class="rig">${RIG}</div></div>
+        <h2><span>Start</span> <span>with</span> <span>one</span> <span>bed</span> <span>move.</span></h2>
+        <p class="sub">Chapter 01 · about a minute</p>
+        <button class="nv-btn" data-go="story">Begin <i>→</i></button>
+        <p class="fine">Design model and simulation only. <a href="#contact" data-go="contact">Contact</a></p>
+      </section>`;
     $('main#top').prepend(h);
     const f = $('.card', h); if (f) f.classList.add('first');
-    nudge(h);
+    const iv = $('.nv-inv', h); new IntersectionObserver((en) => en.forEach((x) => { if (x.isIntersecting) x.target.classList.add('play'); }), { threshold: .45 }).observe(iv);
     $$('[data-go]', h).forEach((b) => b.addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); $('.nv-bar').classList.remove('nv-off'); show(b.dataset.go); }));
     // c: "next" at the end of a chapter; the last one goes home
   }
@@ -257,7 +329,7 @@
   }
   function start() {
     if (mode === 'a') { bar(false); const h = location.hash.slice(1); show(CH.some((c) => c.id === h) ? h : CH[0].id); }
-    if (mode === 'c') { bar(true); hub(); const h = location.hash.slice(1); if (CH.some((c) => c.id === h)) { $('.nv-bar').classList.remove('nv-off'); show(h); } else home(); }
+    if (mode === 'c') { bar(true); hub(); const h = location.hash.slice(1); if (CH.some((c) => c.id === h)) { $('.nv-bar').classList.remove('nv-off'); show(h, null, 'replace'); } else home('replace'); }
     if (mode === 'b') pager();
   }
   if (document.readyState === 'loading') addEventListener('DOMContentLoaded', start); else start();
