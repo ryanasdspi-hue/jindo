@@ -38,7 +38,7 @@
   const src = i => man.pattern.replace('{i}', String(i).padStart(man.pad, '0')) + (man.v ? '?v=' + man.v : '');
   // frames load through a small queue (6 at a time) so the first screen is not starved;
   // coarse pass first, then the frames nearest the current scroll position jump the queue
-  let queue = [], busy = 0;
+  let queue = [], busy = 0; const MAXQ = 8;
   function load(i) {
     if (imgs[i]) return;
     const im = new Image();
@@ -51,17 +51,21 @@
     imgs[i] = im;
   }
   function pump() {
-    if (man) { const c = Math.round(state.t * man.fps); for (let d = 0; d < 8; d++) for (const j of [c + d, c - d]) if (j >= 0 && j < man.count && !imgs[j] && busy < 6) load(j); }
-    while (busy < 6 && queue.length) load(queue.shift());
+    if (man) { const c = Math.round(state.t * man.fps); for (let d = 0; d < 40 && busy < MAXQ; d++) for (const j of d < 4 ? [c + d, c - d] : [c + d]) if (j >= 0 && j < man.count && !imgs[j] && busy < MAXQ) load(j); }
+    while (busy < MAXQ && queue.length) { const j = queue.shift(); if (!imgs[j]) load(j); }
   }
   let filmSeen = false;
   function loadAll() {
     if (!filmSeen) {
       const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); filmSeen = true; loadAll(); } }, { rootMargin: '150% 0px' });
-      io.observe(canvas); return;
+      io.observe(canvas);
+      // prefetch quietly once the first screen is done, so chapter 01 is ready when the visitor opens it
+      const pre = () => { if (filmSeen) return; io.disconnect(); filmSeen = true; loadAll(); };
+      if (document.readyState === 'complete') setTimeout(pre, 1200); else addEventListener('load', () => setTimeout(pre, 1200), { once: true });
+      return;
     }
     queue = [];
-    for (const step of [16, 4, 1]) for (let i = 0; i < man.count; i += step) queue.push(i);
+    for (const step of [6, 2, 1]) for (let i = 0; i < man.count; i += step) queue.push(i);
     pump();
   }
   function nearest(i) {
@@ -73,7 +77,7 @@
   }
   function draw(force) {
     if (!man) return;
-    if (busy < 6) pump();
+    if (busy < MAXQ) pump();
     const want = Math.min(man.count - 1, Math.max(0, Math.round(state.t * man.fps)));
     const i = nearest(want);
     if (i < 0 || (i === drawn && !force)) return;

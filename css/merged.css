@@ -88,3 +88,33 @@ html:has(.drawer.open) .nv-bar,html:has(.drawer.open) .nv-nudge{display:none!imp
 .atlas .info2 button span{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;box-shadow:inset 0 0 0 1.5px #c9d5e4;transition:background .3s,color .3s}
 .atlas .info2 button:hover span{background:#063170;color:#fff;box-shadow:none}
 .atlas .eyebrow{font-size:11px}
+
+/* round 3: content is visible at once; the reveal is only a short slide */
+.atlas .rv{opacity:1!important;transform:translateY(14px);transition:transform .5s cubic-bezier(.2,.8,.2,1)!important;transition-delay:0s!important}
+.atlas .in .rv,.atlas .rv.in{transform:none}
+/* Inside: exploded first */
+/* simulator card */
+.atlas .simx{margin-top:clamp(56px,8vw,110px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.1fr);gap:clamp(24px,4vw,64px);align-items:center}
+.atlas .simx h3{font-family:Playfair,Georgia,serif;font-weight:400;font-size:clamp(30px,3.2vw,48px);line-height:1.02;letter-spacing:-.03em;margin:0}
+.atlas .simx p{margin:14px 0 26px;color:rgba(255,255,255,.7);font-size:15px;max-width:26em}
+.atlas .simx .by{display:block;margin-top:14px;font:11px "Plex Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.5)}
+.atlas .simx figure{position:relative;margin:0;border-radius:14px;box-shadow:0 30px 60px rgba(0,0,0,.35)}
+.atlas .simx figure img{display:block;width:100%;height:auto;border-radius:14px;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.atlas .simx figure:hover img{transform:scale(1.015)}
+.atlas .simx .hs{position:absolute;transform:translate(-50%,-50%);width:28px;height:28px;border-radius:50%;border:0;padding:0;background:#2275D1;color:#fff;font:600 12px Inter,system-ui,sans-serif;cursor:pointer;box-shadow:0 0 0 0 rgba(34,117,209,.5);animation:simPing 2.4s infinite}
+.atlas .simx .hs:nth-of-type(2){animation-delay:.5s}.atlas .simx .hs:nth-of-type(3){animation-delay:1s}.atlas .simx .hs:nth-of-type(4){animation-delay:1.5s}
+.atlas .simx .hs span{position:absolute;left:50%;bottom:calc(100% + 10px);transform:translate(-50%,6px);width:max-content;max-width:240px;background:#fff;color:#141415;font:400 13px/1.4 Inter,system-ui,sans-serif;text-align:left;padding:10px 12px;border-radius:10px;box-shadow:0 12px 30px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s}
+.atlas .simx .hs:hover span,.atlas .simx .hs:focus span,.atlas .simx .hs.on span{opacity:1;transform:translate(-50%,0)}
+.atlas .simx .hs.edge span{left:auto;right:-8px;transform:translate(0,6px)}.atlas .simx .hs.edge:hover span,.atlas .simx .hs.edge:focus span,.atlas .simx .hs.edge.on span{transform:none}
+.atlas .simx .hs.low span{bottom:auto;top:calc(100% + 10px)}
+.atlas .simx a.tile{text-decoration:none}
+@keyframes simPing{0%{box-shadow:0 0 0 0 rgba(34,117,209,.55)}70%{box-shadow:0 0 0 14px rgba(34,117,209,0)}100%{box-shadow:0 0 0 0 rgba(34,117,209,0)}}
+@media(max-width:820px){.atlas .simx{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.atlas .simx .hs{animation:none}}
+/* scroll cue */
+.nv-scroll{position:fixed;left:50%;bottom:24px;z-index:60;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;font:500 11px "Plex Mono",monospace;letter-spacing:.18em;text-transform:uppercase;color:#4A505C;pointer-events:none;opacity:0;transition:opacity .5s}
+.nv-scroll.show{opacity:1}
+.nv-scroll i{display:block;width:1.5px;height:38px;background:linear-gradient(#063170,#063170) 0 0/100% 40% no-repeat,#c9d5e4;animation:nvScroll 1.8s cubic-bezier(.6,0,.2,1) infinite}
+.nv-scroll.light{color:rgba(255,255,255,.85)}.nv-scroll.light i{background:linear-gradient(#fff,#fff) 0 0/100% 40% no-repeat,rgba(255,255,255,.3)}
+@keyframes nvScroll{0%{background-position:0 -40%}100%{background-position:0 160%}}
+html:has(.drawer.open) .nv-scroll{display:none}

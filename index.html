@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="css/site.css?v=m3">
 <script>document.documentElement.classList.add("js")</script>
 <link rel="stylesheet" href="css/atlas.css?v=m1">
-<link rel="stylesheet" href="css/merged.css?v=m13">
+<link rel="stylesheet" href="css/merged.css?v=m14">
 </head>
 <body class="on-film">
 
@@ -118,10 +118,10 @@
   <div class="ins-head">
     <div><h2 class="rv">Take it apart.</h2></div>
     <div class="ins-tabs rv" role="tablist" aria-label="View">
-      <button role="tab" aria-selected="true" data-v="assembly">Assembled</button><button role="tab" aria-selected="false" data-v="xray">See-through</button><button role="tab" aria-selected="false" data-v="explode">Exploded</button>
+      <button role="tab" aria-selected="false" data-v="assembly">Assembled</button><button role="tab" aria-selected="false" data-v="xray">See-through</button><button role="tab" aria-selected="true" data-v="explode">Exploded</button>
     </div>
   </div>
-  <figure class="ins-fig rv"><img src="img/inside-assembly.webp" alt="JindoBase design model, assembled" width="1600" height="900" loading="lazy" decoding="async"><span class="tag mono">Design model</span></figure>
+  <figure class="ins-fig rv"><img src="img/inside-explode.webp" alt="JindoBase design model, exploded" width="1600" height="900" loading="lazy" decoding="async"><span class="tag mono">Design model</span></figure>
   <div class="ins-foot rv"><button class="ins-open" data-open="d-3d">Open in 3D <i>→</i></button></div>
 </section>
 <section class="sec" id="structure">
@@ -170,6 +170,16 @@
       <div class="car-nav"><span class="dots"><i></i></span><button data-prev aria-label="Previous cards">Previous</button><button data-next aria-label="Next cards">Next</button></div>
     </div>
     <div class="tiles"><button class="tile" data-open="d-algo">The planner, explained <i>+</i></button><button class="tile" data-open="d-sim">What is simulated <i>+</i></button></div>
+    <div class="simx">
+      <div class="rv"><h3>Try the full simulator.</h3><p>A simulated hospital with live robots, lifts and a transfer queue.</p>
+        <a class="tile blue" href="https://rayatletin.github.io/jindomed-simulator/" target="_blank" rel="noopener">Open the full simulator <i>↗</i></a><small class="by">Built by our teacher, Ray · opens in a new tab</small></div>
+      <figure class="rv"><a href="https://rayatletin.github.io/jindomed-simulator/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="img/jindocloud-simulator.webp" alt="JindoCloud simulator: one bed transfer on its way to pickup" width="1600" height="660" loading="lazy" decoding="async"></a>
+        <button class="hs" style="left:44%;top:4.3%" aria-label="Scenarios"><b>1</b><span>Pick a scenario: morning peak, a lift reroute, an emergency.</span></button>
+        <button class="hs" style="left:33.5%;top:61%" aria-label="Progress"><b>2</b><span>Each move goes queued, to pickup, docking, in transit, arrived.</span></button>
+        <button class="hs low" style="left:56%;top:75%" aria-label="Auto dispatch"><b>3</b><span>JindoCloud picks the robot and shows why.</span></button>
+        <button class="hs edge" style="left:93%;top:35%" aria-label="Queue"><b>4</b><span>The live queue of bed moves.</span></button>
+      </figure>
+    </div>
   </div>
 </section>
 
@@ -343,8 +353,8 @@
 
 <script src="vendor/gsap.min.js"></script>
 <script src="vendor/ScrollTrigger.min.js"></script>
-<script src="js/site.js?v=m3"></script>
-<script src="js/atlas.js?v=m4"></script>
-<script src="js/nav-variants.js?v=6"></script>
+<script src="js/site.js?v=m4"></script>
+<script src="js/atlas.js?v=m5"></script>
+<script src="js/nav-variants.js?v=7"></script>
 </body>
 </html>

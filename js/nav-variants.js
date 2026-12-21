@@ -327,10 +327,24 @@
     d.addEventListener('click', (e) => { const a = e.target.closest('a'); if (a) { e.stopPropagation(); location.href = location.pathname + a.getAttribute('href'); e.preventDefault(); } }, true);
     document.body.appendChild(d);
   }
+  function cue() {
+    const c = document.createElement('div'); c.className = 'nv-scroll'; c.setAttribute('aria-hidden', 'true'); c.innerHTML = 'Scroll<i></i>'; document.body.appendChild(c);
+    const upd = () => {
+      const room = document.documentElement.scrollHeight - innerHeight > 200;
+      const onHub = cur === null && !$('.nv-hub').classList.contains('nv-off');
+      const top = scrollY < 60;
+      const hero = cur && cur.id === 'story';            // chapter 01 opens with its own button over a dark picture
+      c.classList.toggle('show', room && top && (onHub || (cur && cur.id !== 'contact')));
+      c.classList.toggle('light', !!hero);
+    };
+    addEventListener('scroll', upd, { passive: true }); addEventListener('resize', upd);
+    const o = new MutationObserver(upd); o.observe($('.nv-hub'), { attributes: true }); setInterval(upd, 1500); setTimeout(upd, 300);
+  }
   function start() {
     if (mode === 'a') { bar(false); const h = location.hash.slice(1); show(CH.some((c) => c.id === h) ? h : CH[0].id); }
     if (mode === 'c') { bar(true); hub(); const h = location.hash.slice(1); if (CH.some((c) => c.id === h)) { $('.nv-bar').classList.remove('nv-off'); show(h, null, 'replace'); } else home('replace'); }
     if (mode === 'b') pager();
+    if (mode === 'c') cue();
   }
   if (document.readyState === 'loading') addEventListener('DOMContentLoaded', start); else start();
 })();

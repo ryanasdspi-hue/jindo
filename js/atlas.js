@@ -253,8 +253,9 @@
 
   /* ---- Inside: still views; the 3D model loads only when its drawer opens ---- */
   $$('#inside .ins-tabs button').forEach((b) => b.onclick = () => { $$('#inside .ins-tabs button').forEach((o) => o.setAttribute('aria-selected', String(o === b))); const im = $('#inside .ins-fig img'); im.src = 'img/inside-' + b.dataset.v + '.webp'; im.alt = 'JindoBase design model, ' + b.textContent.toLowerCase(); });
-  ['xray', 'explode'].forEach((v) => { const i = new Image(); i.loading = 'lazy'; setTimeout(() => { i.src = 'img/inside-' + v + '.webp'; }, 8000); });
-  $$('[data-open="d-3d"]').forEach((b) => b.addEventListener('click', () => { const f = $('#d-3d iframe'); if (f && !f.src) f.src = f.dataset.src; }));
+  $$('[data-open="d-3d"]').forEach((b) => b.addEventListener('click', () => { const f = $('#d-3d iframe'); if (f && !f.src) { f.addEventListener('load', () => [400, 1500, 3500].forEach((d) => setTimeout(() => f.contentWindow && f.contentWindow.postMessage({ jindoMode: 'explode' }, '*'), d)), { once: true }); f.src = f.dataset.src; } }));
+  $$('.simx .hs').forEach((h) => h.addEventListener('click', () => { const on = !h.classList.contains('on'); $$('.simx .hs').forEach((o) => o.classList.remove('on')); h.classList.toggle('on', on); }));
+  ['xray', 'assembly'].forEach((v) => { const i = new Image(); setTimeout(() => { i.src = 'img/inside-' + v + '.webp'; }, 8000); });
 
   /* ---- one accordion item open at a time ---- */
   $$('.acc').forEach((a) => $$('details', a).forEach((d) => d.addEventListener('toggle', () => { if (d.open) $$('details', a).forEach((o) => o !== d && (o.open = false)); })));
