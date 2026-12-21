@@ -33,7 +33,7 @@
      warped onto the visor of every picture that shows the robot's face. Grids come from the Blender cameras,
      or for the stills from a camera fitted to the old eyes (img/atlas/facemap.json). ---- */
   let faceMap = null;
-  fetch('img/atlas/facemap.json').then((r) => r.json()).then((j) => { faceMap = j; }).catch(() => {});
+  let fmAsked = false; const askFaceMap = () => { if (fmAsked) return; fmAsked = true; fetch('img/atlas/facemap.json').then((r) => r.json()).then((j) => { faceMap = j; }).catch(() => {}); };
   const faceTri = (ctx, img, s0, s1, s2, d0, d1, d2) => {
     // affine map from a texture triangle (texture px) to a picture triangle
     const [x0, y0] = s0, [x1, y1] = s1, [x2, y2] = s2, [u0, v0] = d0, [u1, v1] = d1, [u2, v2] = d2;
@@ -79,7 +79,7 @@
     constructor(cv, key, stand) {
       this.cv = cv; this.ctx = cv.getContext('2d'); this.key = key; this.stand = stand; this.p = -1; this.imgs = []; this.want = false;
       const c = ASSETS.seq[key]; this.cfg = c;
-      new IntersectionObserver((es) => { if (es[0].isIntersecting && !this.want) { this.want = true; this.load(); } }, { rootMargin: '250% 0px' }).observe(cv);
+      new IntersectionObserver((es) => { if (es[0].isIntersecting && !this.want) { this.want = true; askFaceMap(); this.load(); } }, { rootMargin: '250% 0px' }).observe(cv);
     }
     load() {
       const c = this.cfg; if (!c) return;
@@ -132,7 +132,7 @@
       const f = document.createElement('iframe'); f.className = 'facesrc'; f.title = ''; f.tabIndex = -1; f.setAttribute('aria-hidden', 'true'); f.dataset.src = 'visor/face-src.html?order=' + (cfg.order || 'ready'); this.src = f;
       this.im = new Image(); this.im.decoding = 'async'; this.im.onload = () => { this.ok = true; }; this.im.src = ASSETS.img[cfg.img || el.dataset.asset];
       el.textContent = ''; el.append(this.cv, f);
-      new IntersectionObserver((es) => { this.vis = es[0].isIntersecting; if (this.vis) stillLoop(); }, { rootMargin: '10% 10%' }).observe(el);
+      new IntersectionObserver((es) => { this.vis = es[0].isIntersecting; if (this.vis) { askFaceMap(); stillLoop(); } }, { rootMargin: '10% 10%' }).observe(el);
     }
     draw() {
       const cv = this.cv, cw = cv.clientWidth, ch = cv.clientHeight; if (!cw || !ch || !this.ok) return;
@@ -203,7 +203,7 @@
   /* ---- live display cards: Jindo's own screen, running in a frame; eyes follow the pointer ---- */
   const faces = $$('.slot.face');
   const fio = new IntersectionObserver((es) => es.forEach((e) => { const el = e.target; const f = $('iframe', el);
-    if (e.isIntersecting && !f) { const n = document.createElement('iframe'); n.title = 'Jindo display: ' + el.dataset.face; n.tabIndex = -1; n.src = 'visor/shift.html#' + el.dataset.face; el.appendChild(n); }
+    if (e.isIntersecting && !f && !el.closest('.drawer:not(.open)')) { const n = document.createElement('iframe'); n.title = 'Jindo display: ' + el.dataset.face; n.tabIndex = -1; n.src = 'visor/shift.html#' + el.dataset.face; el.appendChild(n); }
     else if (!e.isIntersecting && f) el.removeChild(f); }), { rootMargin: '60% 20%' });
   faces.forEach((el) => fio.observe(el));
 
@@ -243,8 +243,13 @@
   /* ---- drawers ---- */
   let trigger = null; const page = [$('main'), $('.nav'), $('#film'), $('#mission'), $('#contact')].filter(Boolean);
   const close = () => { const o = $('.drawer.open'); if (!o) return; o.classList.remove('open'); document.documentElement.style.overflow = ''; page.forEach((e) => e.inert = false); if (trigger) { trigger.setAttribute('aria-expanded', 'false'); trigger.focus({ preventScroll: true }); trigger = null; } };
-  $$('[data-open]').forEach((b) => { b.setAttribute('aria-haspopup', 'dialog'); b.setAttribute('aria-expanded', 'false'); b.onclick = () => { const d = $('#' + b.dataset.open); trigger = b; b.setAttribute('aria-expanded', 'true'); d.classList.add('open'); document.documentElement.style.overflow = 'hidden'; page.forEach((e) => e.inert = true); $('.x', d).focus({ preventScroll: true }); }; });
+  $$('[data-open]').forEach((b) => { b.setAttribute('aria-haspopup', 'dialog'); b.setAttribute('aria-expanded', 'false'); b.onclick = () => { const d = $('#' + b.dataset.open); setTimeout(() => $$('.slot.face', d).forEach((el) => { fio.unobserve(el); fio.observe(el); }), 60); trigger = b; b.setAttribute('aria-expanded', 'true'); d.classList.add('open'); document.documentElement.style.overflow = 'hidden'; page.forEach((e) => e.inert = true); $('.x', d).focus({ preventScroll: true }); }; });
   $$('[data-close]').forEach((b) => b.onclick = close); addEventListener('keydown', (e) => e.key === 'Escape' && close());
+
+  /* ---- Inside: still views; the 3D model loads only when its drawer opens ---- */
+  $$('#inside .ins-tabs button').forEach((b) => b.onclick = () => { $$('#inside .ins-tabs button').forEach((o) => o.setAttribute('aria-selected', String(o === b))); const im = $('#inside .ins-fig img'); im.src = 'img/inside-' + b.dataset.v + '.webp'; im.alt = 'JindoBase design model, ' + b.textContent.toLowerCase(); });
+  ['xray', 'explode'].forEach((v) => { const i = new Image(); i.loading = 'lazy'; setTimeout(() => { i.src = 'img/inside-' + v + '.webp'; }, 8000); });
+  $$('[data-open="d-3d"]').forEach((b) => b.addEventListener('click', () => { const f = $('#d-3d iframe'); if (f && !f.src) f.src = f.dataset.src; }));
 
   /* ---- one accordion item open at a time ---- */
   $$('.acc').forEach((a) => $$('details', a).forEach((d) => d.addEventListener('toggle', () => { if (d.open) $$('details', a).forEach((o) => o !== d && (o.open = false)); })));

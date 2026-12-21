@@ -35,7 +35,7 @@ ul,ol{list-style:none;padding:0}
 body:not(.on-film) .nav{padding-bottom:22px;background:linear-gradient(var(--paper) 55%,rgba(251,251,249,0))}
 .on-film :focus-visible{outline-color:#fff}
 .nav>*{pointer-events:auto}
-.nav__logo,.foot__logo{display:block;width:132px;height:36px;background:currentColor;-webkit-mask:url(../img/logo.png) left center/contain no-repeat;mask:url(../img/logo.png) left center/contain no-repeat}
+.nav__logo,.foot__logo{display:block;width:132px;height:36px;background:currentColor;-webkit-mask:url(../img/logo.webp) left center/contain no-repeat;mask:url(../img/logo.webp) left center/contain no-repeat}
 .nav__links{display:flex;gap:44px;font-family:var(--mono);font-size:11px;letter-spacing:.02em}
 .nav__links a{opacity:.92;transition:opacity .2s}
 .nav__links a:hover{opacity:.55}

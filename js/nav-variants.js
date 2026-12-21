@@ -11,9 +11,9 @@
 
   const CH = [
     { id: 'story', n: '01', t: 'One bed move', sel: ['#film'], img: 'film/f/0120.webp', line: 'How one transfer works, from the request to arrival. A 45-second scroll story.' },
-    { id: 'robot', n: '02', t: 'The robot', sel: ['#seqB', '#dock', '#seqE', '#structure', '#face'], img: 'img/atlas/white/c3.webp', line: 'JindoBase, the design model.' },
+    { id: 'robot', n: '02', t: 'The robot', sel: ['#seqB', '#dock', '#inside', '#structure', '#face'], img: 'img/atlas/white/c3.webp', line: 'JindoBase, the design model.' },
     { id: 'cloud', n: '03', t: 'JindoCloud', sel: ['#cloud'], img: 'film/f/0479.webp', line: 'The planner, live in your browser.' },
-    { id: 'team', n: '04', t: 'Team', sel: ['#team', '.film-cta', '#specs', '#faq'], img: 'img/atlas/fill/f3.webp', line: 'Five students, a coach, design targets and FAQ.' },
+    { id: 'team', n: '04', t: 'Market and team', sel: ['#market', '#team', '.film-cta', '#specs', '#faq'], img: 'img/atlas/fill/f3.webp', line: 'Who buys it, what else exists, the plan, and the people behind it.' },
     { id: 'contact', n: '05', t: 'Contact', sel: ['#contact'], img: null, line: '' },
   ];
   const els = (c) => c.sel.flatMap((s) => $$(s));
@@ -92,7 +92,7 @@
   `;
   document.head.appendChild(css);
 
-  const logo = () => { const i = document.createElement('img'); i.src = 'img/logo.png'; i.alt = 'JindoMed'; return i; };
+  const logo = () => { const i = document.createElement('img'); i.src = 'img/logo.webp'; i.alt = 'JindoMed'; return i; };
   const refresh = () => { window.dispatchEvent(new Event('resize')); if (window.ScrollTrigger) ScrollTrigger.refresh(); };
 
   /* ---------- one chapter on screen (a and c) ---------- */
@@ -177,7 +177,7 @@
       <p>A low robot designed to move the stretcher types we have profiled, and a scheduler that decides who goes, which way and when. Pick a chapter.</p></div><div class="pic" role="img" aria-label="JindoBase design model in a hospital corridor"></div></div>
       <div class="cards">${CH.filter((c) => c.img).map((c) => `<button class="card" data-go="${c.id}"><div class="im" style="background-image:url(${c.img})"></div><div class="t"><div class="eb">${c.n}</div><h3>${c.t}</h3><span>${c.line}</span><em>Open →</em></div></button>`).join('')}</div>
       <div class="how"><b>↓</b>Click a chapter to open it. New here? Start with 01, then press “Continue” at the end of each chapter.</div>
-      <p class="foot">Design model and simulation only. Nothing has been built at full scale or tested in a hospital. <a href="#contact" data-go="contact">Contact →</a></p>`;
+      <p class="foot">Design model and simulation only. Nothing has been built or tested in a hospital. <a href="#contact" data-go="contact">Contact →</a></p>`;
     $('main#top').prepend(h);
     const f = $('.card', h); if (f) f.classList.add('first');
     nudge(h);
@@ -203,7 +203,7 @@
 
   /* ---------- b: one page per scroll, dots on the right ---------- */
   function pager() {
-    const units = [['#film', 'Opening'], ['#seqB', 'The robot'], ['#dock', 'Under the bed'], ['#seqE', 'Inside'], ['#structure', 'Structure'], ['#cloud', 'JindoCloud'], ['#team', 'Team'], ['#face', 'Its face'], ['#specs', 'Design targets'], ['#faq', 'FAQ'], ['#contact', 'Contact']]
+    const units = [['#film', 'Opening'], ['#seqB', 'The robot'], ['#dock', 'Under the bed'], ['#inside', 'Inside'], ['#structure', 'Structure'], ['#cloud', 'JindoCloud'], ['#market', 'Market'], ['#team', 'Team'], ['#face', 'Its face'], ['#specs', 'Design targets'], ['#faq', 'FAQ'], ['#contact', 'Contact']]
       .map(([s, t]) => ({ el: $(s), t })).filter((u) => u.el);
     let stops = [];
     const top = (el) => el.getBoundingClientRect().top + scrollY;
@@ -260,5 +260,5 @@
     if (mode === 'c') { bar(true); hub(); const h = location.hash.slice(1); if (CH.some((c) => c.id === h)) { $('.nv-bar').classList.remove('nv-off'); show(h); } else home(); }
     if (mode === 'b') pager();
   }
-  if (document.readyState === 'complete') start(); else addEventListener('load', start);
+  if (document.readyState === 'loading') addEventListener('DOMContentLoaded', start); else start();
 })();

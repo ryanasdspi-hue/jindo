@@ -54,7 +54,12 @@
     if (man) { const c = Math.round(state.t * man.fps); for (let d = 0; d < 8; d++) for (const j of [c + d, c - d]) if (j >= 0 && j < man.count && !imgs[j] && busy < 6) load(j); }
     while (busy < 6 && queue.length) load(queue.shift());
   }
+  let filmSeen = false;
   function loadAll() {
+    if (!filmSeen) {
+      const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); filmSeen = true; loadAll(); } }, { rootMargin: '150% 0px' });
+      io.observe(canvas); return;
+    }
     queue = [];
     for (const step of [16, 4, 1]) for (let i = 0; i < man.count; i += step) queue.push(i);
     pump();
