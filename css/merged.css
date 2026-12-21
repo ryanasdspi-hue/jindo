@@ -12,4 +12,4 @@ body:not(.on-film) .nav.on-dark{background:linear-gradient(rgba(11,13,16,.92) 55
 /* Safeworld rules that also match Atlas classes (.team, .face): undo them inside the Atlas part */
 .atlas .team{padding:0;background:none}
 .atlas .team::before{content:none}
-.atlas .slot.face{display:grid;gap:0;will-change:auto}
+.atlas .slot.face{position:relative!important;display:grid!important;gap:0;will-change:auto}
