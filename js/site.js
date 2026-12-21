@@ -36,17 +36,28 @@
 
   /* ---------- frames ---------- */
   const src = i => man.pattern.replace('{i}', String(i).padStart(man.pad, '0')) + (man.v ? '?v=' + man.v : '');
+  // frames load through a small queue (6 at a time) so the first screen is not starved;
+  // coarse pass first, then the frames nearest the current scroll position jump the queue
+  let queue = [], busy = 0;
   function load(i) {
     if (imgs[i]) return;
     const im = new Image();
     im.decoding = 'async';
-    im.onload = () => { im.ok = true; if (drawn < 0 || Math.abs(i - state.t * man.fps) < 1) draw(true); };
+    busy++;
+    const done = () => { busy--; pump(); };
+    im.onload = () => { im.ok = true; done(); if (drawn < 0 || Math.abs(i - state.t * man.fps) < 1) draw(true); };
+    im.onerror = done;
     im.src = src(i);
     imgs[i] = im;
   }
+  function pump() {
+    if (man) { const c = Math.round(state.t * man.fps); for (let d = 0; d < 8; d++) for (const j of [c + d, c - d]) if (j >= 0 && j < man.count && !imgs[j] && busy < 6) load(j); }
+    while (busy < 6 && queue.length) load(queue.shift());
+  }
   function loadAll() {
-    // coarse pass first so any scroll position has a picture, then fill in
-    for (const step of [16, 4, 1]) for (let i = 0; i < man.count; i += step) load(i);
+    queue = [];
+    for (const step of [16, 4, 1]) for (let i = 0; i < man.count; i += step) queue.push(i);
+    pump();
   }
   function nearest(i) {
     for (let d = 0; d < man.count; d++) {
@@ -57,6 +68,7 @@
   }
   function draw(force) {
     if (!man) return;
+    if (busy < 6) pump();
     const want = Math.min(man.count - 1, Math.max(0, Math.round(state.t * man.fps)));
     const i = nearest(want);
     if (i < 0 || (i === drawn && !force)) return;
