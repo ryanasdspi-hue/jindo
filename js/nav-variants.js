@@ -70,7 +70,7 @@
   .nv-end .done i{width:22px;height:22px;border-radius:50%;background:#063170;color:#fff;font-style:normal;font-size:13px;display:grid;place-items:center}
   .nv-end h2{font-family:Playfair,Georgia,serif;font-weight:400;font-size:clamp(44px,6.4vw,96px);line-height:1;letter-spacing:-.04em;margin:14px 0 16px}
   .nv-end p{font-size:17px;color:#4A505C;max-width:560px;margin:0 auto}
-  .nv-end .pv{margin:34px auto 0;width:min(760px,100%);aspect-ratio:16/7;background:#ddd center/cover;cursor:pointer}
+  .nv-end .pv{margin:30px auto 0;width:min(760px,100%);aspect-ratio:16/7;max-height:34vh;background:#ddd center/cover;cursor:pointer}
   .nv-end .row{display:flex;gap:12px;justify-content:center;margin-top:30px;flex-wrap:wrap}
   .nv-end button{font:500 16px Inter,system-ui,sans-serif;padding:17px 28px;border:0;cursor:pointer}
   .nv-end .go{background:#063170;color:#fff}
