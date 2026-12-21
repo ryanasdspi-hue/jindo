@@ -3,13 +3,14 @@
    b  pages + dots: every scroll, arrow key or swipe moves one full page; dots on the right jump
    c  hub: a short home page with four cards; each card opens one chapter with a way back      */
 (function () {
-  const mode = new URLSearchParams(location.search).get('nav');
-  if (!/^[abc]$/.test(mode || '')) return;
+  const q = new URLSearchParams(location.search).get('nav');
+  if (q === 'orig') return;
+  const mode = /^[abc]$/.test(q || '') ? q : 'c';
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   document.documentElement.classList.add('nv', 'nv-' + mode);
 
   const CH = [
-    { id: 'story', n: '01', t: 'The problem', sel: ['#film'], img: 'film/f/0120.webp', line: 'Five parties, one bed move. The 45-second story.' },
+    { id: 'story', n: '01', t: 'One bed move', sel: ['#film'], img: 'film/f/0120.webp', line: 'How one transfer works, from the request to arrival. A 45-second scroll story.' },
     { id: 'robot', n: '02', t: 'The robot', sel: ['#seqB', '#dock', '#seqE', '#structure', '#face'], img: 'img/atlas/white/c3.webp', line: 'JindoBase, the design model.' },
     { id: 'cloud', n: '03', t: 'JindoCloud', sel: ['#cloud'], img: 'film/f/0479.webp', line: 'The planner, live in your browser.' },
     { id: 'team', n: '04', t: 'Team', sel: ['#team', '.film-cta', '#specs', '#faq'], img: 'img/atlas/fill/f3.webp', line: 'Five students, a coach, design targets and FAQ.' },
@@ -61,6 +62,33 @@
   .nv-hub .foot a{color:#063170}
   @media (max-width:820px){.nv-hub .top{grid-template-columns:1fr}.nv-hub .cards{grid-template-columns:1fr 1fr}}
   .nv-back{background:#063170!important;color:#fff!important}
+  .nv-next{display:none!important}
+  .nv-end{min-height:100vh;display:grid;place-items:center;padding:110px 5vw 70px;background:#EEEDEB;color:#141415;font-family:Inter,system-ui,sans-serif;text-align:center}
+  .nv-end .in{width:min(1040px,100%)}
+  .nv-end .eb{font-family:"Plex Mono",monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#4A505C}
+  .nv-end .done{display:inline-flex;align-items:center;gap:10px;margin-bottom:28px}
+  .nv-end .done i{width:22px;height:22px;border-radius:50%;background:#063170;color:#fff;font-style:normal;font-size:13px;display:grid;place-items:center}
+  .nv-end h2{font-family:Playfair,Georgia,serif;font-weight:400;font-size:clamp(44px,6.4vw,96px);line-height:1;letter-spacing:-.04em;margin:14px 0 16px}
+  .nv-end p{font-size:17px;color:#4A505C;max-width:560px;margin:0 auto}
+  .nv-end .pv{margin:34px auto 0;width:min(760px,100%);aspect-ratio:16/7;background:#ddd center/cover;cursor:pointer}
+  .nv-end .row{display:flex;gap:12px;justify-content:center;margin-top:30px;flex-wrap:wrap}
+  .nv-end button{font:500 16px Inter,system-ui,sans-serif;padding:17px 28px;border:0;cursor:pointer}
+  .nv-end .go{background:#063170;color:#fff}
+  .nv-end .go:hover{background:#2275D1}
+  .nv-end .home{background:transparent;color:#063170;box-shadow:inset 0 0 0 1.5px #063170}
+  .nv-hub .card{position:relative;overflow:hidden}
+  .nv-hub .card.first{box-shadow:0 0 0 2px #2275D1}
+  .nv-hub .card.first::before{content:"Start here";position:absolute;top:12px;left:12px;z-index:1;background:#2275D1;color:#fff;font:600 12px Inter,system-ui,sans-serif;padding:7px 11px;animation:nvPulse 1.8s ease-in-out infinite}
+  @keyframes nvPulse{0%,100%{box-shadow:0 0 0 0 rgba(34,117,209,.55)}50%{box-shadow:0 0 0 9px rgba(34,117,209,0)}}
+  .nv-hub .card .im{transition:transform .5s}
+  .nv-hub .card:hover .im{transform:scale(1.04)}
+  .nv-hub .card em{font-weight:600}
+  .nv-hub .how{display:flex;align-items:center;gap:12px;margin-top:5vh;font-size:15px;color:#063170}
+  .nv-hub .how b{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#063170;color:#fff;font-size:13px;flex:none}
+  .nv-nudge{position:fixed;left:50%;bottom:26px;transform:translate(-50%,160%);z-index:95;display:flex;align-items:center;gap:16px;background:#063170;color:#fff;padding:14px 14px 14px 22px;font:15px Inter,system-ui,sans-serif;box-shadow:0 16px 40px rgba(6,49,112,.3);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+  .nv-nudge.show{transform:translate(-50%,0)}
+  .nv-nudge button{font:600 14px Inter,system-ui,sans-serif;background:#fff;color:#063170;border:0;padding:11px 16px;cursor:pointer}
+  @media (max-width:820px){.nv-end h2{font-size:42px}.nv-nudge{left:12px;right:12px;transform:translateY(160%);flex-wrap:wrap}.nv-nudge.show{transform:none}}
   `;
   document.head.appendChild(css);
 
@@ -80,7 +108,23 @@
     history.replaceState(null, '', '#' + c.id);
     window.scrollTo(0, 0); refresh();
     requestAnimationFrame(() => { refresh(); if (scrollTarget) scrollTarget.scrollIntoView(); });
+    endPanel();
     updNext();
+  }
+  function endPanel() {
+    let e = $('.nv-end');
+    if (!e) { e = document.createElement('section'); e.className = 'nv-end'; $('main#top').appendChild(e); }
+    e.classList.toggle('nv-off', !cur);
+    if (!cur) return;
+    const i = CH.indexOf(cur), nx = CH[i + 1];
+    const prev = `<div class="done eb"><i>✓</i>End of chapter ${cur.n} · ${cur.t}</div>`;
+    e.innerHTML = nx
+      ? `<div class="in">${prev}<div class="eb">Next · chapter ${nx.n} of 0${CH.length}</div><h2>${nx.t}</h2>${nx.line ? `<p>${nx.line}</p>` : ''}
+         ${nx.img ? `<div class="pv" data-act="next" style="background-image:url(${nx.img})" role="img" aria-label="${nx.t}"></div>` : ''}
+         <div class="row"><button class="go" data-act="next">Continue to ${nx.t} →</button><button class="home" data-act="home">All chapters</button></div></div>`
+      : `<div class="in">${prev}<h2>Thank you for reading.</h2><p>JindoMed is a student team entering the Conrad Challenge 2026–2027. Everything shown is a design model or a simulation.</p>
+         <div class="row"><button class="go" data-act="home">Back to all chapters</button><button class="home" data-act="first">Start again from 01</button></div></div>`;
+    $$('[data-act]', e).forEach((b) => { b.onclick = () => { const a = b.dataset.act; if (a === 'next') nextChapter(); else if (a === 'home') (mode === 'c' ? home() : show(CH[0].id)); else show(CH[0].id); }; });
   }
   function updNext() {
     const nx = $('.nv-next'); if (!nx || !cur) return;
@@ -122,7 +166,7 @@
     cur = null;
     CH.forEach((x) => els(x).forEach((e) => e.classList.add('nv-off')));
     $('#rail') && $('#rail').classList.add('nv-off');
-    $('.nv-hub').classList.remove('nv-off');
+    $('.nv-hub').classList.remove('nv-off'); const ep = $('.nv-end'); if (ep) ep.classList.add('nv-off');
     $('.nv-bar').classList.add('nv-off'); $('.nv-next').classList.remove('show');
     history.replaceState(null, '', location.pathname + location.search);
     window.scrollTo(0, 0); refresh();
@@ -132,10 +176,29 @@
     h.innerHTML = `<div class="top"><div><div class="eb">JindoMed · Conrad Challenge 2026–2027</div><h1>Every bed move, planned as one.</h1>
       <p>A low robot designed to move the stretcher types we have profiled, and a scheduler that decides who goes, which way and when. Pick a chapter.</p></div><div class="pic" role="img" aria-label="JindoBase design model in a hospital corridor"></div></div>
       <div class="cards">${CH.filter((c) => c.img).map((c) => `<button class="card" data-go="${c.id}"><div class="im" style="background-image:url(${c.img})"></div><div class="t"><div class="eb">${c.n}</div><h3>${c.t}</h3><span>${c.line}</span><em>Open →</em></div></button>`).join('')}</div>
+      <div class="how"><b>↓</b>Click a chapter to open it. New here? Start with 01, then press “Continue” at the end of each chapter.</div>
       <p class="foot">Design model and simulation only. Nothing has been built at full scale or tested in a hospital. <a href="#contact" data-go="contact">Contact →</a></p>`;
     $('main#top').prepend(h);
+    const f = $('.card', h); if (f) f.classList.add('first');
+    nudge(h);
     $$('[data-go]', h).forEach((b) => b.addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); $('.nv-bar').classList.remove('nv-off'); show(b.dataset.go); }));
     // c: "next" at the end of a chapter; the last one goes home
+  }
+
+  function nudge(h) {
+    const n = document.createElement('div'); n.className = 'nv-nudge'; n.setAttribute('role', 'status');
+    n.innerHTML = `<span>The rest of the site is inside the chapters.</span><button>Start with 01 · ${CH[0].t} →</button>`;
+    document.body.appendChild(n);
+    $('button', n).onclick = () => { n.classList.remove('show'); $('.nv-bar').classList.remove('nv-off'); show(CH[0].id); };
+    let acc = 0, timer = 0;
+    const onHome = () => !h.classList.contains('nv-off');
+    const atBottom = () => scrollY + innerHeight >= document.documentElement.scrollHeight - 4;
+    const poke = (d) => { if (!onHome() || !atBottom() || d <= 0) return; acc += d; if (acc > 120) { n.classList.add('show'); clearTimeout(timer); timer = setTimeout(() => { n.classList.remove('show'); acc = 0; }, 7000); } };
+    addEventListener('wheel', (e) => poke(e.deltaY), { passive: true });
+    let ty = 0; addEventListener('touchstart', (e) => { ty = e.touches[0].clientY; }, { passive: true });
+    addEventListener('touchmove', (e) => poke((ty - e.touches[0].clientY) * 3), { passive: true });
+    addEventListener('keydown', (e) => { if (['ArrowDown', 'PageDown', ' '].includes(e.key)) poke(200); });
+    new MutationObserver(() => { if (!onHome()) n.classList.remove('show'); }).observe(h, { attributes: true, attributeFilter: ['class'] });
   }
 
   /* ---------- b: one page per scroll, dots on the right ---------- */
@@ -193,7 +256,6 @@
     document.body.appendChild(d);
   }
   function start() {
-    switcher();
     if (mode === 'a') { bar(false); const h = location.hash.slice(1); show(CH.some((c) => c.id === h) ? h : CH[0].id); }
     if (mode === 'c') { bar(true); hub(); const h = location.hash.slice(1); if (CH.some((c) => c.id === h)) { $('.nv-bar').classList.remove('nv-off'); show(h); } else home(); }
     if (mode === 'b') pager();
