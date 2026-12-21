@@ -35,54 +35,58 @@
   let man = null, anchors = null, imgs = [], drawn = -1, filmST = null;
 
   /* ---------- frames ---------- */
-  const src = i => man.pattern.replace('{i}', String(i).padStart(man.pad, '0')) + (man.v ? '?v=' + man.v : '');
-  // frames load through a small queue (6 at a time) so the first screen is not starved;
-  // coarse pass first, then the frames nearest the current scroll position jump the queue
-  let queue = [], busy = 0; const MAXQ = 8;
-  function load(i) {
-    if (imgs[i]) return;
-    const im = new Image();
-    im.decoding = 'async';
-    busy++;
+  // Two sets of the same 564 frames: a light 480px set (film/s, about 1.7 MB in all) that arrives fast and
+  // covers the whole film, and the sharp 1280px set (film/f) fetched just ahead of where the visitor is reading.
+  // The canvas always shows the sharpest frame within one step of the scroll position, so it never jumps.
+  const src = (i, low) => (low ? man.pattern.replace('film/f/', 'film/s/') : man.pattern).replace('{i}', String(i).padStart(man.pad, '0')) + (man.v ? '?v=' + man.v : '');
+  const lows = []; let queue = [], busy = 0; const MAXQ = 8;
+  function load(i, low) {
+    const arr = low ? lows : imgs; if (arr[i]) return;
+    const im = new Image(); im.decoding = 'async'; busy++;
     const done = () => { busy--; pump(); };
-    im.onload = () => { im.ok = true; done(); if (drawn < 0 || Math.abs(i - state.t * man.fps) < 1) draw(true); };
+    im.onload = () => { im.ok = true; done(); if (drawn < 0 || Math.abs(i - state.t * man.fps) < 2) draw(true); };
     im.onerror = done;
-    im.src = src(i);
-    imgs[i] = im;
+    im.src = src(i, low); arr[i] = im;
   }
   function pump() {
-    if (man) { const c = Math.round(state.t * man.fps); for (let d = 0; d < 40 && busy < MAXQ; d++) for (const j of d < 4 ? [c + d, c - d] : [c + d]) if (j >= 0 && j < man.count && !imgs[j] && busy < MAXQ) load(j); }
-    while (busy < MAXQ && queue.length) { const j = queue.shift(); if (!imgs[j]) load(j); }
+    if (!man) return;
+    const c = Math.round(state.t * man.fps);
+    for (let d = 0; d < 3 && busy < MAXQ; d++) for (const j of [c + d, c - d]) if (j >= 0 && j < man.count && !lows[j] && !imgs[j]) load(j, true);
+    if (filmSeen) for (let d = 0; d < 36 && busy < MAXQ; d++) for (const j of d < 3 ? [c + d, c - d] : [c + d]) if (j >= 0 && j < man.count && !imgs[j] && busy < MAXQ) load(j, false);
+    while (busy < MAXQ && queue.length) { const [j, low] = queue.shift(); if (!(low ? lows : imgs)[j]) load(j, low); }
   }
-  let filmSeen = false;
+  let filmSeen = false, preStarted = false;
   function loadAll() {
     if (!filmSeen) {
       const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); filmSeen = true; loadAll(); } }, { rootMargin: '150% 0px' });
       io.observe(canvas);
-      // prefetch quietly once the first screen is done, so chapter 01 is ready when the visitor opens it
-      const pre = () => { if (filmSeen) return; io.disconnect(); filmSeen = true; loadAll(); };
-      if (document.readyState === 'complete') setTimeout(pre, 1200); else addEventListener('load', () => setTimeout(pre, 1200), { once: true });
+      // once the first screen is done, quietly fetch the light set so chapter 01 is ready when it is opened
+      const pre = () => { if (preStarted || filmSeen) return; preStarted = true; queue = []; for (const step of [4, 1]) for (let i = 0; i < man.count; i += step) queue.push([i, true]); pump(); };
+      if (document.readyState === 'complete') setTimeout(pre, 800); else addEventListener('load', () => setTimeout(pre, 800), { once: true });
       return;
     }
     queue = [];
-    for (const step of [6, 2, 1]) for (let i = 0; i < man.count; i += step) queue.push(i);
+    for (const step of [4, 1]) for (let i = 0; i < man.count; i += step) if (!lows[i]) queue.push([i, true]);
+    for (const step of [2, 1]) for (let i = 0; i < man.count; i += step) queue.push([i, false]);
     pump();
   }
-  function nearest(i) {
+  function pick(i) {                     // sharp frame within one step, else the light frame nearest, else anything
+    for (const j of [i, i - 1, i + 1]) if (imgs[j] && imgs[j].ok) return imgs[j];
     for (let d = 0; d < man.count; d++) {
-      if (imgs[i - d] && imgs[i - d].ok) return i - d;
-      if (imgs[i + d] && imgs[i + d].ok) return i + d;
+      for (const j of [i - d, i + d]) { if (lows[j] && lows[j].ok) return lows[j]; if (imgs[j] && imgs[j].ok) return imgs[j]; }
     }
-    return -1;
+    return null;
   }
+  let drawnIm = null;
   function draw(force) {
     if (!man) return;
     if (busy < MAXQ) pump();
     const want = Math.min(man.count - 1, Math.max(0, Math.round(state.t * man.fps)));
-    const i = nearest(want);
-    if (i < 0 || (i === drawn && !force)) return;
-    ctx.drawImage(imgs[i], 0, 0, canvas.width, canvas.height);
-    drawn = i;
+    const im = pick(want);
+    if (!im || (im === drawnIm && !force)) return;
+    ctx.drawImage(im, 0, 0, canvas.width, canvas.height);
+    drawnIm = im; drawn = want;
+    window.__film = { want, sharp: !im.src.includes('/film/s/') };
     tagFor(state.t);
   }
 
