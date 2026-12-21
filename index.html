@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="css/site.css?v=1220c">
 <script>document.documentElement.classList.add("js")</script>
 <link rel="stylesheet" href="css/atlas.css?v=m1">
-<link rel="stylesheet" href="css/merged.css?v=m7">
+<link rel="stylesheet" href="css/merged.css?v=m8">
 </head>
 <body class="on-film">
 
@@ -88,9 +88,8 @@
     <article class="ch ch--b" data-in="37.4" data-out="44.8">
       <div class="ch__main">
         <p class="label">04 / Two Jobs</p>
-        <h2>Safety is designed to stay on the robot. Coordination lives in JindoCloud.</h2>
+        <h2>The robot keeps itself safe. JindoCloud does the planning.</h2>
       </div>
-      <p class="ch__side">In our design the robot&rsquo;s own sensors stop it for obstacles even if the network drops. The design model only reserves space for those sensors; none has been chosen or tested. The scheduler only decides order, route and timing.</p>
     </article>
 
     <div class="film__wash"></div>
@@ -112,24 +111,9 @@
     </div>
     <div class="r">
       <p class="body rv">JindoBase is long and low. It is designed to roll beneath a profiled stretcher, reach both ends of the frame, and hold the two cross-bars from the outside in.</p>
-      <p class="body rv" style="--i:1">The bed stays on its own wheels.</p>
-      <ul class="points">
-        <li class="rv"><b>01</b>Under. It enters from the foot end, below the frame.</li>
-        <li class="rv"><b>02</b>Out. The body telescopes until both clamp posts pass the cross-bars.</li>
-        <li class="rv"><b>03</b>In. The posts rise, the body draws in until the jaws meet the bars, and the seats lift to hold them.</li>
-      </ul>
+      <p class="body rv" style="--i:1">The bed stays on its own wheels. The film above shows the three moves: under, out, in.</p>
       <div class="tiles rv"><button class="tile" data-open="d-dock">How it holds <i>+</i></button></div>
     </div>
-  </div>
-  <div class="car" data-car>
-    <div class="car-track">
-      <div class="card"><div class="slot" data-asset="C1"><span>C1 · loop · under · 1080×1920</span></div><h3>Under.</h3></div>
-      <div class="card"><div class="slot" data-asset="C2"><span>C2 · loop · out · 1080×1920</span></div><h3>Out.</h3></div>
-      <div class="card"><div class="slot" data-asset="C3"><span>C3 · loop · in · 1080×1920</span></div><h3>In.</h3></div>
-      <div class="card"><div class="slot" data-asset="D1"><span>D1 · profiled stretcher 1</span></div><h3>Profiled stretcher types.</h3><p>Each model is measured and recorded before a robot may carry it.</p></div>
-      <div class="card"><div class="slot" data-asset="D2"><span>D2 · profiled stretcher 2</span></div><h3>More profiles.</h3><span class="st">Planned</span></div>
-    </div>
-    <div class="car-nav"><span class="dots"><i></i></span><button data-prev aria-label="Previous cards">Previous</button><button data-next aria-label="Next cards">Next</button></div>
   </div>
 </section>
 
@@ -140,28 +124,23 @@
     <div class="modes" aria-hidden="true"><span data-m="assembly" class="on">Assembled</span><span data-m="xray">See-through</span><span data-m="explode">Exploded</span></div>
     <span class="tag mono">Design model · not built or tested</span></div>
 </section>
-<section class="sec dark" id="structure">
+<section class="sec" id="structure">
   <div class="cols">
     <div class="l">
       <p class="eyebrow rv">Structure</p>
       <h2 class="rv" style="--i:1">Quiet on the outside. All the work is underneath.</h2>
+      <p class="body rv" style="--i:2;margin-top:22px">Everything here is a design target. Nothing has been built or tested yet.</p>
     </div>
     <div class="r">
-      <p class="body rv">Two steering modules sit directly below the clamp posts, so the load goes straight to the floor.</p>
-      <p class="body rv" style="--i:1">Everything here is a design target. Nothing has been built or tested yet.</p>
+      <ul class="points">
+        <li class="rv"><b>01</b>Two-face jaws, shaped to meet the bar from below and from the outer side.</li>
+        <li class="rv"><b>02</b>Two steering modules sit directly below the clamp posts, so the load goes straight to the floor. Two driven wheels each: arc, spin and sideways travel.</li>
+        <li class="rv"><b>03</b>A telescoping body: two parallel arms set the length to the bed.</li>
+        <li class="rv"><b>04</b>Stop, in plain sight. Red is used for safety and for nothing else.</li>
+      </ul>
+      <div class="tiles rv"><button class="tile" data-open="d-safe">Safety by design <i>+</i></button></div>
     </div>
   </div>
-  <div class="car" data-car>
-    <div class="car-track">
-      <div class="card over"><div class="slot" data-asset="F1"><span>F1 · macro · clamp jaw</span></div><div class="cap"><h3>Two-face jaws</h3><p>Shaped to meet the bar from below and from the outer side.</p></div></div>
-      <div class="card over"><div class="slot" data-asset="F2"><span>F2 · macro · steering module</span></div><div class="cap"><h3>Steering modules</h3><p>Two driven wheels per module. Arc, spin and sideways travel.</p></div></div>
-      <div class="card over"><div class="slot" data-asset="F3"><span>F3 · macro · telescoping arms</span></div><div class="cap"><h3>Telescoping body</h3><p>Two parallel arms set the length to the bed.</p></div></div>
-      <div class="card over"><div class="slot" data-asset="F4"><span>F4 · macro · emergency stop</span></div><div class="cap"><h3>Stop, in plain sight</h3><p>Red is used for safety and for nothing else.</p></div></div>
-      <div class="card over"><div class="slot" data-asset="F5"><span>F5 · macro · display edge</span></div><div class="cap"><h3>A face</h3><p>One wraparound display says what the robot is doing.</p></div></div>
-    </div>
-    <div class="car-nav"><span class="dots"><i></i></span><button data-prev aria-label="Previous cards">Previous</button><button data-next aria-label="Next cards">Next</button></div>
-  </div>
-  <div class="tiles"><button class="tile" data-open="d-safe">Safety by design <i>+</i></button></div>
 </section>
 
 <!-- 6 · SEQUENCE G — macro push-in on the display -->
