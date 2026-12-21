@@ -181,12 +181,12 @@
     { el: $('#seqK'), v: 0, run(p) { seqs.K.draw(.34 + .66 * clamp(p / .86)); $('#kcopy').classList.toggle('on', p > .8); } }
   ].filter((s) => s.el);  // merged page: no Atlas hero/story
   const nav = $('.nav'), darkZones = () => [...$$('.dark, #seqG')].some((e) => { const r = e.getBoundingClientRect(); return r.top <= 30 && r.bottom > 30; });
-  const inPin = (id) => { const r = $(id).getBoundingClientRect(); return r.top <= 30 && r.bottom > 30; };
+  const inPin = (id) => { if (!$(id)) return false; const r = $(id).getBoundingClientRect(); return r.top <= 30 && r.bottom > 30; };
   let last = performance.now();
   const tick = (now) => {
     const dt = Math.min(100, Math.max(1, (now || performance.now()) - last)); last = now || performance.now(); const k = 1 - Math.exp(-dt / 130);
     scenes.forEach((s) => { const r = s.el.getBoundingClientRect(), t = prog(s.el); if (r.bottom < -innerHeight || r.top > innerHeight * 2) { if (s.v !== t) { s.v = t; s.run(t); } return; } s.v = (reduce || Math.abs(t - s.v) > .25) ? t : lerp(s.v, t, k); if (Math.abs(s.v - t) < .0003) s.v = t; s.run(s.v); });
-    let dark = darkZones(); if (inPin('#seqE')) dark = false; if (inPin('#seqK')) dark = scenes.find((s) => s.el.id === 'seqK').v < .45;
+    let dark = darkZones(); if (inPin('#seqE')) dark = false; const kS = scenes.find((s) => s.el.id === 'seqK'); if (kS && inPin('#seqK')) dark = kS.v < .45;
     nav.classList.toggle('on-dark', dark);
     requestAnimationFrame(tick);
   };

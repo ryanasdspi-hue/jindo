@@ -13,3 +13,13 @@ body:not(.on-film) .nav.on-dark{background:linear-gradient(rgba(11,13,16,.92) 55
 .atlas .team{padding:0;background:none}
 .atlas .team::before{content:none}
 .atlas .slot.face{position:relative!important;display:grid!important;gap:0;will-change:auto}
+/* faces drawer: wide panel, carousel inside */
+.atlas .drawer--wide .panel{width:min(1180px,100vw)}
+.atlas .drawer--wide .car{margin-top:30px}
+.atlas .drawer--wide .card.wide{width:clamp(260px,34vw,420px)}
+.atlas .drawer--wide .card .slot.face{aspect-ratio:16/10;background:#0b0c10}
+.atlas .drawer--wide .card p{color:#5f6064}
+.atlas #face h2{font-size:clamp(30px,3.4vw,52px)}
+.atlas #face .info2>div{background:#fff;color:var(--ink);min-height:180px}
+.atlas #face .info2 p{color:#5f6064}
+.atlas #face .info2 button{border-top-color:#dcdbd7}
