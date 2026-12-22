@@ -12,7 +12,7 @@
      `a` is an anchor name from film/anchors.json, or [polyline, 0..1]. */
   const HUD = [
     { a: 'robot_center', t: [0.8, 4.2], text: 'JindoBase · Design model', dx: 18, dy: -34 },
-    { a: 'eye_left', t: [5.4, 8.6], text: 'Visor · Ready', dx: 22, dy: -44 },
+    { a: 'eye_left', t: [5.4, 8.6], text: 'Front display · Smile', dx: 22, dy: -44 },
     { a: 'clamp_center', t: [9.4, 12.1], text: 'Lift post · 1 of 2', dx: 22, dy: -30 },
     { a: 'tablet_center', t: [14.4, 19.2], card: ['Request · Ward 4B', 'Bed transfer to Imaging', 'Waiting on four parties'], dx: 20, dy: -76 },
     { a: 'beam_far', t: [22.4, 26], text: 'End beam · Contact', cls: 'hud--ok', dx: 20, dy: -30 },

@@ -101,7 +101,6 @@
   .nv-inv .floor{position:absolute;left:0;right:0;bottom:22px;height:2px;background:linear-gradient(90deg,transparent,#c9d5e4 15%,#c9d5e4 85%,transparent)}
   .nv-inv .rig{position:absolute;left:50%;bottom:24px;width:420px;margin-left:-210px;transform:translateX(-120vw)}
   .nv-inv svg{display:block;width:100%;height:auto;overflow:visible}
-  .nv-inv .eye{transform-box:fill-box;transform-origin:center;animation:nvBlink 4.2s 2.6s infinite}
   .nv-inv h2{font-family:Playfair,Georgia,serif;font-weight:400;font-size:clamp(48px,7.4vw,118px);line-height:.95;letter-spacing:-.045em;margin:0;color:#141415}
   .nv-inv h2 span{display:inline-block;opacity:0;transform:translateY(40px)}
   .nv-inv .sub{font-size:18px;color:#4A505C;margin:22px 0 42px;opacity:0}
@@ -121,7 +120,6 @@
   @keyframes nvSpin{to{transform:rotate(1080deg)}}
   @keyframes nvFade{to{opacity:1}}
   @keyframes nvPop{to{opacity:1;transform:none}}
-  @keyframes nvBlink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
   @media (prefers-reduced-motion:reduce){.nv-inv .rig,.nv-inv h2 span,.nv-inv .sub,.nv-inv .nv-btn{animation:none!important;opacity:1!important;transform:none!important}.nv-end *{animation:none!important;opacity:1!important}.nv-end .tick path{stroke-dashoffset:0}}
   @media (max-width:820px){.nv-end .up .th{width:84px}.nv-inv .rig{width:300px;margin-left:-150px}.nv-inv .stage{height:140px}}
   .nv-next{display:none!important}
@@ -235,7 +233,7 @@
       <g fill="#4A505C"><circle class="wheel" cx="46" cy="138" r="8"/><circle class="wheel" cx="374" cy="138" r="8"/></g>
       <rect x="72" y="94" width="276" height="38" rx="19" fill="#EEEDEB" stroke="#c9d5e4" stroke-width="2"/>
       <rect x="262" y="100" width="74" height="26" rx="13" fill="#4A505C"/>
-      <rect class="eye" x="281" y="107" width="9" height="12" rx="4.5" fill="#8fc2ff"/><rect class="eye" x="307" y="107" width="9" height="12" rx="4.5" fill="#8fc2ff"/>
+      <g stroke="#84F3EF" stroke-width="2.8" stroke-linecap="round" fill="none"><path d="M279 113Q284 105 289 113M309 113Q314 105 319 113"/><path d="M295 115Q299 121 303 115" stroke="#9DE8FF"/></g>
       <rect x="86" y="109" width="16" height="6" rx="3" fill="#D3262B"/><rect x="112" y="111" width="120" height="3" rx="1.5" fill="#2275D1" opacity=".5"/>
       <g fill="#4A505C"><circle class="wheel" cx="110" cy="139" r="7"/><circle class="wheel" cx="210" cy="139" r="7"/><circle class="wheel" cx="310" cy="139" r="7"/></g></svg>`;
   function hub() {
@@ -341,8 +339,17 @@
     const o = new MutationObserver(upd); o.observe($('.nv-hub'), { attributes: true }); setInterval(upd, 1500); setTimeout(upd, 300);
   }
   function start() {
-    if (mode === 'a') { bar(false); const h = location.hash.slice(1); show(CH.some((c) => c.id === h) ? h : CH[0].id); }
-    if (mode === 'c') { bar(true); hub(); const h = location.hash.slice(1); if (CH.some((c) => c.id === h)) { $('.nv-bar').classList.remove('nv-off'); show(h, null, 'replace'); } else home('replace'); }
+    if (mode === 'a' || mode === 'c') {
+      bar(mode === 'c');
+      if (mode === 'c') hub();
+      const h = location.hash.slice(1);
+      if (h === 'face' || h === 'd-faces') {
+        show('robot', $('#face'), 'replace');
+        if (h === 'd-faces') requestAnimationFrame(() => $('[data-open="d-faces"]').click());
+      } else if (CH.some((c) => c.id === h)) show(h, null, 'replace');
+      else if (mode === 'c') home('replace');
+      else show(CH[0].id);
+    }
     if (mode === 'b') pager();
     if (mode === 'c') cue();
   }

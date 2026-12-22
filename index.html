@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="css/site.css?v=m3">
 <script>document.documentElement.classList.add("js")</script>
 <link rel="stylesheet" href="css/atlas.css?v=m1">
-<link rel="stylesheet" href="css/merged.css?v=m14">
+<link rel="stylesheet" href="css/merged.css?v=m15">
 </head>
 <body class="on-film">
 
@@ -97,7 +97,7 @@
 <main class="atlas" id="detail">
 <!-- 3 · SEQUENCE B — extend + turn, then shrinks to a card -->
 <section class="seq" id="seqB">
-  <div class="pin"><iframe class="facesrc" data-src="visor/face-src.html?order=ready,glide" title="" aria-hidden="true" tabindex="-1"></iframe><div class="frame"><canvas data-seq="B" role="img" aria-label="Rendered design model of JindoBase extending and turning"></canvas><span class="tag mono">Design model</span></div></div>
+  <div class="pin"><iframe class="facesrc" data-src="visor/face-src.html?v=3" title="" aria-hidden="true" tabindex="-1"></iframe><div class="frame"><canvas data-seq="B" role="img" aria-label="Rendered design model of JindoBase extending and turning"></canvas><span class="tag mono">Design model</span></div></div>
 </section>
 
 <!-- 4 · DOCKING — assets C, D -->
@@ -134,7 +134,7 @@
         <li class="rv"><b>01</b>Jaws meet the bar from below and outside.</li>
         <li class="rv"><b>02</b>Steering sits right under the load.</li>
         <li class="rv"><b>03</b>The body stretches to fit the bed.</li>
-        <li class="rv"><b>04</b>Red means stop. Nothing else.</li>
+        <li class="rv"><b>04</b>The emergency stop button sits on top.</li>
       </ul>
       <div class="tiles rv"><button class="tile" data-open="d-safe">Safety by design <i>+</i></button></div>
     </div>
@@ -253,8 +253,8 @@
 
 <section class="sec" id="face">
   <div class="cols">
-    <div class="l"><h2 class="rv">Its face shows what it is doing.</h2></div>
-    <div class="r"><p class="body rv">Waiting, moving, giving way, arrived.</p><div class="tiles rv" style="margin-top:26px"><button class="tile blue" data-open="d-faces">See the six faces <i>+</i></button></div></div>
+    <div class="l"><h2 class="rv">A smile on the move.</h2></div>
+    <div class="r"><p class="body rv">The smile stays on during a transfer. It changes only for charging or an emergency.</p><div class="tiles rv" style="margin-top:26px"><button class="tile blue" data-open="d-faces">See all three signals <i>+</i></button></div></div>
   </div>
   <div class="info2">
     <div class="rv"><h3>The nurse app</h3><p>The nurse asks. The system does the rest.</p><button data-open="d-app">Explore the app <span>+</span></button></div>
@@ -329,18 +329,29 @@
 
 <div class="atlas atlas--drawers">
 <!-- drawers -->
-<div class="drawer drawer--3d" id="d-3d"><div class="scrim" data-close></div><div class="panel" role="dialog" aria-modal="true" aria-label="JindoBase 3D design model" tabindex="-1"><button class="x" data-close>Close ×</button><iframe data-src="visor/inspect.html?full" title="JindoBase 3D design model: assembled, see-through and exploded views, with a parts list"></iframe></div></div>
-<div class="drawer drawer--wide" id="d-faces"><div class="scrim" data-close></div><div class="panel" role="dialog" aria-modal="true" aria-labelledby="d-faces-t" tabindex="-1"><button class="x" data-close>Close ×</button><h3 id="d-faces-t">Six faces.</h3><p>The live display on the design model, one card per state.</p>
+<div class="drawer drawer--3d" id="d-3d"><div class="scrim" data-close></div><div class="panel" role="dialog" aria-modal="true" aria-label="JindoBase 3D design model" tabindex="-1"><button class="x" data-close>Close ×</button><iframe data-src="visor/inspect.html?full&amp;v=3" title="JindoBase 3D design model: assembled, see-through and exploded views, with a parts list"></iframe></div></div>
+<div class="drawer drawer--wide" id="d-faces"><div class="scrim" data-close></div><div class="panel" role="dialog" aria-modal="true" aria-labelledby="d-faces-t" tabindex="-1"><button class="x" data-close>Close ×</button><h3 id="d-faces-t">One screen, three signals.</h3><p>Preview the 4.58-inch display on the front of JindoBase.</p>
   <div class="car" data-car>
     <div class="car-track">
-      <div class="card wide"><div class="slot face" data-asset="H1" data-face="ready"></div><h3>Ready</h3><p>Available for a call.</p></div>
-      <div class="card wide"><div class="slot face" data-asset="H2" data-face="boat"></div><h3>Between calls</h3><p>A paper boat drifts past while it waits.</p></div>
-      <div class="card wide"><div class="slot face" data-asset="H3" data-face="bed"></div><h3>Moving a bed</h3><p>The lights slow down with a bed in tow.</p></div>
-      <div class="card wide"><div class="slot face" data-asset="H4" data-face="bedside"></div><h3>Waiting for staff</h3><p>At the bedside, it waits for a person to confirm.</p></div>
-      <div class="card wide"><div class="slot face" data-asset="H5" data-face="lift"></div><h3>At the lift</h3><p>It shows which lift it is waiting for.</p></div>
-      <div class="card wide"><div class="slot face" data-asset="H6" data-face="arrival"></div><h3>Arrived</h3><p>One check mark, one smile.</p></div>
+      <div class="card wide">
+        <div class="slot face" data-face="smile"></div>
+        <h3>Smile</h3>
+        <p>The smile moves gently while Jindo waits and stays steady in transit.</p>
+      </div>
+      <div class="card wide">
+        <div class="slot face" data-face="charging"></div>
+        <h3>Charging</h3>
+        <p>Five bars show the battery level. Drag the slider to change the sample charge.</p>
+        <label class="battery-example" for="sample-battery">Sample charge <output for="sample-battery" id="sample-level">60%</output></label>
+        <input id="sample-battery" type="range" min="0" max="100" step="1" value="60" aria-valuetext="60%">
+      </div>
+      <div class="card wide">
+        <div class="slot face" data-face="emergency"></div>
+        <h3>Emergency</h3>
+        <p>The warning stays visible until the emergency clears, even while charging.</p>
+      </div>
     </div>
-    <div class="car-nav"><span class="dots"><i></i></span><button data-prev aria-label="Previous cards">Previous</button><button data-next aria-label="Next cards">Next</button></div>
+    <div class="car-nav"><span class="dots"><i></i></span><button data-prev aria-label="Previous signal">Previous</button><button data-next aria-label="Next signal">Next</button></div>
   </div>
 </div></div>
 <div class="drawer" id="d-dock"><div class="scrim" data-close></div><div class="panel" role="dialog" aria-modal="true" aria-labelledby="d-dock-t" tabindex="-1"><button class="x" data-close>Close ×</button><h3 id="d-dock-t">How it holds the bed.</h3><p>The robot lines up under the frame and extends until both clamp posts are just outside the two end cross-bars.</p><p>The posts rise with controlled force. The body retracts until the jaws touch the outside of the bars, then the seats lift the last few millimetres to sit under them.</p><p>Design target: the clamps stay closed if power is lost, and staff can release them by hand. The lock and the release are not designed in detail yet.</p></div></div>
@@ -353,8 +364,8 @@
 
 <script src="vendor/gsap.min.js"></script>
 <script src="vendor/ScrollTrigger.min.js"></script>
-<script src="js/site.js?v=m5"></script>
-<script src="js/atlas.js?v=m5"></script>
-<script src="js/nav-variants.js?v=7"></script>
+<script src="js/site.js?v=m6"></script>
+<script src="js/atlas.js?v=m6"></script>
+<script src="js/nav-variants.js?v=8"></script>
 </body>
 </html>

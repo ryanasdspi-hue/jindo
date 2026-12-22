@@ -12,7 +12,7 @@
     seq: { B: { dir: 'img/atlas/b', count: 160, ext: 'webp', pad: 4, face: true }, E: { dir: 'img/atlas/e', count: 4, ext: 'webp', pad: 4 }, G: { dir: 'img/atlas/g', count: 60, ext: 'webp', pad: 4, bg: '#000', face: true }, K: { dir: 'img/atlas/k2', count: 60, ext: 'webp', pad: 4, bg: '#000', face: true } },
     img: { A: 'img/atlas/a/still.webp', L1: 'img/atlas/fill/l1.webp', L2: 'img/atlas/fill/l2.webp', L3: 'img/atlas/fill/l3.webp', L4: 'img/atlas/fill/l4.webp', M: 'img/atlas/fill/m2.webp', C1: 'img/atlas/white/c1.webp', C2: 'img/atlas/white/c2.webp', C3: 'img/atlas/white/c3.webp', D1: 'img/atlas/white/d1.webp', D2: 'img/atlas/white/d2.webp', F1: 'img/atlas/fill/f1b.webp', F2: 'img/atlas/fill/f2.webp', F3: 'img/atlas/fill/f3.webp', F4: 'img/atlas/fill/f4b.webp', F5: 'img/atlas/fill/f5b.webp', A2: 'img/atlas/b/0118.webp', I1: 'img/atlas/ui/i1.svg', I2: 'img/atlas/ui/i2.svg', I3: 'img/atlas/ui/i3.svg', I4: 'img/atlas/ui/i4.svg' },          // 'A': 'img/atlas/a.mp4', 'L1': 'img/atlas/l1.webp', …
     // stills that show the robot's face: the live display is drawn onto them (map: facemap.json entry)
-    face: { M: { map: ['stills', 'M'], order: 'ready,glide,bed,lift,arrival' }, F4: { map: ['stills', 'F4'], order: 'ready,arrival' }, F5: { map: ['stills', 'M'], img: 'M', crop: [0.6, 0.5, 0.98, 1], order: 'ready,glide,bed,lift,arrival' }, A2: { map: ['B', 118], blackout: true, order: 'ready,lift' } },
+    face: { M: { map: ['stills', 'M'] }, F4: { map: ['stills', 'F4'] }, F5: { map: ['stills', 'M'], img: 'M', crop: [0.6, 0.5, 0.98, 1] }, A2: { map: ['B', 118], blackout: true } },
     mosaic: 'img/atlas/fill/j.webp'      // 'img/atlas/j.webp'
   };
 
@@ -129,7 +129,7 @@
   class FaceStill {
     constructor(el, cfg) {
       this.cfg = cfg; this.cv = document.createElement('canvas'); this.cv.className = 'facestill'; this.ctx = this.cv.getContext('2d'); this.vis = false; this.faceC = null;
-      const f = document.createElement('iframe'); f.className = 'facesrc'; f.title = ''; f.tabIndex = -1; f.setAttribute('aria-hidden', 'true'); f.dataset.src = 'visor/face-src.html?order=' + (cfg.order || 'ready'); this.src = f;
+      const f = document.createElement('iframe'); f.className = 'facesrc'; f.title = ''; f.tabIndex = -1; f.setAttribute('aria-hidden', 'true'); f.dataset.src = 'visor/face-src.html?v=3'; this.src = f;
       this.im = new Image(); this.im.decoding = 'async'; this.im.onload = () => { this.ok = true; }; this.im.src = ASSETS.img[cfg.img || el.dataset.asset];
       el.textContent = ''; el.append(this.cv, f);
       new IntersectionObserver((es) => { this.vis = es[0].isIntersecting; if (this.vis) { askFaceMap(); stillLoop(); } }, { rootMargin: '10% 10%' }).observe(el);
@@ -200,45 +200,39 @@
     tr.addEventListener('scroll', () => { const m = tr.scrollWidth - tr.clientWidth; dot.style.transform = `translateX(${m > 0 ? tr.scrollLeft / m * 96 : 0}px)`; }, { passive: true });
   });
 
-  /* ---- live display cards: Jindo's own screen, running in a frame; eyes follow the pointer ---- */
+  /* ---- Three examples; sample charge changes only the battery bars. ---- */
   const faces = $$('.slot.face');
-  const fio = new IntersectionObserver((es) => es.forEach((e) => { const el = e.target; const f = $('iframe', el);
-    if (e.isIntersecting && !f && !el.closest('.drawer:not(.open)')) { const n = document.createElement('iframe'); n.title = 'Jindo display: ' + el.dataset.face; n.tabIndex = -1; n.src = 'visor/shift.html#' + el.dataset.face; el.appendChild(n); }
-    else if (!e.isIntersecting && f) el.removeChild(f); }), { rootMargin: '60% 20%' });
+  const battery = $('#sample-battery');
+  function updateSample() {
+    const value = battery.valueAsNumber;
+    $('#sample-level').value = value + '%';
+    battery.setAttribute('aria-valuetext', value + '%');
+    const f = $('[data-face="charging"] iframe');
+    if (f?.contentWindow) f.contentWindow.postMessage({ jindoBattery: value }, location.origin === 'null' ? '*' : location.origin);
+  }
+  if (battery) battery.addEventListener('input', updateSample);
+  const fio = new IntersectionObserver((es) => es.forEach((e) => {
+    const el = e.target, f = $('iframe', el);
+    if (e.isIntersecting && !f && !el.closest('.drawer:not(.open)')) {
+      const n = document.createElement('iframe');
+      n.title = 'Jindo display, ' + el.dataset.face;
+      n.tabIndex = -1;
+      const params = new URLSearchParams({ v: '3' });
+      if (el.dataset.face === 'smile') params.set('waiting', '1');
+      if (el.dataset.face === 'charging' && battery) {
+        params.set('battery', battery.value);
+        n.addEventListener('load', updateSample);
+      }
+      n.src = 'visor/shift.html?' + params + '#' + el.dataset.face;
+      el.appendChild(n);
+    } else if (!e.isIntersecting && f) f.remove();
+  }), { rootMargin: '60% 20%' });
   faces.forEach((el) => fio.observe(el));
 
   /* ---- live embeds load only when they are near the screen ---- */
   const lio = new IntersectionObserver((es) => es.forEach((e) => { const f = e.target; if (e.isIntersecting && !f.src) { f.addEventListener('load', () => { [300, 1500, 4000].forEach((d) => setTimeout(() => { const m = document.querySelector('#seqE .modes .on'); if (m && f.closest('#seqE')) f.contentWindow.postMessage({ jindoMode: m.dataset.m }, '*'); }, d)); }); f.src = f.dataset.src; } }), { rootMargin: '120% 0px' });
   $$('iframe.live').forEach((f) => lio.observe(f));
   $$('iframe.facesrc').forEach((f) => lio.observe(f));
-
-  /* ---- hero display states: auto cycle, or pick one ---- */
-  const hf = $('.heroface'), moods = $$('.moods button');
-  const markMood = (f) => moods.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.f === f)));
-  window.addEventListener('message', (e) => { if (hf && e.source === hf.contentWindow && e.data && e.data.jindoFace) markMood(e.data.jindoFace); });
-  moods.forEach((b) => b.addEventListener('click', () => { markMood(b.dataset.f); if (hf) hf.contentWindow.postMessage({ jindoFaceGo: b.dataset.f }, '*'); }));
-
-  /* ---- every face looks toward the pointer, and smiles when the pointer comes close ---- */
-  const gazeTargets = [];
-  faces.forEach((el) => gazeTargets.push({ src: () => $('iframe', el), at: () => { const r = el.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height * .55, r.width * .45]; } }));
-  Object.values(seqs).forEach((q) => { if (q.cfg && q.cfg.face) gazeTargets.push({ src: () => q.src, at: () => q.faceAt() }); });
-  stills.forEach((q) => gazeTargets.push({ src: () => q.src, at: () => q.faceAt() }));
-  if (hf) gazeTargets.push({ src: () => hf, at: () => { const r = hf.getBoundingClientRect(), s = Math.max(r.width / 960, r.height / 540); return r.bottom < 0 ? null : [r.left + (r.width - 960 * s) / 2 + 521.5 * s, r.top + (r.height - 540 * s) / 2 + 384.5 * s, 330 * s]; } });
-  const viewer = $('#seqE iframe.live');
-  let ptr = null, gq = false;
-  const sendGaze = () => {
-    gq = false; if (!ptr) return; const [px, py] = ptr;
-    for (const t of gazeTargets) {
-      const f = t.src(); if (!f || !f.contentWindow || !(f.src || '').length) continue; const at = t.at(); if (!at) continue;
-      const dx = px - at[0], dy = py - at[1], R = Math.max(120, at[2] * .8);
-      f.contentWindow.postMessage({ jindoGaze: 1, x: clamp(dx / innerWidth * 2, -1, 1), y: clamp(dy / innerHeight * 2, -1, 1), near: clamp((1 - Math.hypot(dx, dy) / R) * 1.6) }, '*');
-    }
-    if (viewer && viewer.contentWindow && viewer.src) { const r = viewer.getBoundingClientRect(); if (r.bottom > 0 && r.top < innerHeight) viewer.contentWindow.postMessage({ jindoPointer: [px - r.left, py - r.top] }, '*'); }
-  };
-  const queueGaze = () => { if (!gq) { gq = true; requestAnimationFrame(sendGaze); } };
-  addEventListener('pointermove', (e) => { if (e.pointerType === 'touch') return; ptr = [e.clientX, e.clientY]; queueGaze(); }, { passive: true });
-  addEventListener('scroll', () => { if (ptr) queueGaze(); }, { passive: true });
-  document.addEventListener('pointerleave', () => { ptr = null; gazeTargets.forEach((t) => { const f = t.src(); if (f && f.contentWindow && f.src) f.contentWindow.postMessage({ jindoGaze: 1, x: 0, y: 0, near: 0 }, '*'); }); });
 
   /* ---- drawers ---- */
   // drawers live inside <main>; making <main> inert would also freeze them, so move them out first
