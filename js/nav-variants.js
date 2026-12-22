@@ -336,7 +336,7 @@
     document.body.appendChild(d);
   }
   function carryOn() {
-    const NEED = 600;                      // about two or three firm wheel turns or swipes past the end
+    const NEED = 450;                      // about two or three firm wheel turns or swipes past the end
     let acc = 0, idle = 0, since = 0;
     const bar = () => $('.nv-end .up');
     const atEnd = () => cur && CH.indexOf(cur) < CH.length - 1 && !document.documentElement.classList.contains('nv-dr') &&
@@ -344,11 +344,12 @@
     const paint = () => { const b = bar(); if (b) b.style.setProperty('--carry', Math.min(1, acc / NEED)); if (b) b.classList.toggle('carry', acc > 0); };
     const push = (d) => {
       if (!atEnd() || d <= 0) { since = 0; if (acc) { acc = 0; paint(); } return; }
-      const now = performance.now(); if (!since) since = now; if (now - since < 700) return;   // let a fling settle on the end panel first
+      const now = performance.now(); if (!since) since = now; if (now - since < 350) return;   // let a fling settle on the end panel first
       acc += Math.min(d, 260); paint();
       clearTimeout(idle); idle = setTimeout(() => { acc = 0; paint(); }, 2000);
       if (acc >= NEED) { acc = 0; paint(); nextChapter(); }
     };
+    addEventListener('scroll', () => { if (!atEnd()) since = 0; else if (!since) since = performance.now(); }, { passive: true });
     addEventListener('wheel', (e) => push(e.deltaY), { passive: true });
     let ty = 0; addEventListener('touchstart', (e) => { ty = e.touches[0].clientY; }, { passive: true });
     addEventListener('touchmove', (e) => { const y = e.touches[0].clientY; push((ty - y) * 2.5); ty = y; }, { passive: true });
