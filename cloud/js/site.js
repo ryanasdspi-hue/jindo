@@ -44,7 +44,19 @@
     .call(() => setStage('ask'), null, 'open+=1.0')
     .to('.fade', { opacity: 1, y: 0, duration: 0.9, stagger: 0.1 }, 'open+=1.25')
     .call(() => M.start(), null, 'open+=1.9');
-  if (params.has('t') || params.has('nointro')) tl.progress(1);   // inside the main site: show the finished picture at once
+  if (params.has('t') || params.has('nointro')) tl.progress(1);
+  /* ---------- inside the main site: first make the one button the only thing to do ---------- */
+  if (params.has('focus')) {
+    const f = document.createElement('div'); f.className = 'focus'; f.setAttribute('role', 'dialog'); f.setAttribute('aria-label', 'Try the planner');
+    f.innerHTML = '<div class="fx"><p class="fk">Try it first</p><button class="btn" type="button">Ask for a transfer<span class="arr">→</span></button><p class="fs">Ask for one bed move. Watch the planner pick a robot and book the lift.</p><button class="fl" type="button">Just look around</button></div>';
+    document.body.appendChild(f);
+    const close = (ask) => { if (f.classList.contains('gone')) return; f.classList.add('gone'); if (ask && M) setTimeout(() => M.ask(), 150); setTimeout(() => f.remove(), 700); try { parent.postMessage({ jindoFocus: 'done' }, '*'); } catch (e) {} };
+    f.querySelector('.btn').addEventListener('click', () => close(true));
+    f.querySelector('.fl').addEventListener('click', () => close(false));
+    q('#askBtn').addEventListener('click', () => close(false));
+    addEventListener('keydown', (e) => { if (e.key === 'Escape') close(false); });
+    requestAnimationFrame(() => f.classList.add('on'));
+  }   // inside the main site: show the finished picture at once
 
   /* ---------- nav ---------- */
   ScrollTrigger.create({ start: 40, onUpdate: (s) => q('#nav').classList.toggle('scrolled', s.scroll() > 40) });

@@ -209,7 +209,7 @@
   const put = (d, p, dx, dy) => { d.style.transform = `translate(${p[0] / dpr + (dx || 0)}px,${p[1] / dpr + (dy || 0)}px)`; };
   function drawLabels(now) {
     floorLab.forEach((d, f) => { d.style.opacity = view.drop[f]; put(d, iso(0, H, f, 0), -8, 18); d.style.textAlign = 'right'; d.style.marginLeft = '-260px'; d.style.width = '260px'; });
-    liftLab.forEach((d, i) => { d.style.opacity = view.lifts; put(d, iso(LIFT_X[i] + 0.5, 3.5, F - 1, 46 * view.lifts), -22, -20); });
+    liftLab.forEach((d, i) => { d.style.opacity = view.lifts; put(d, iso(LIFT_X[i] + 0.5, 3.5, F - 1, 46 * view.lifts), -26, -36); });
     const j = featured;
     altLab.forEach((d, i) => {
       const on = j && j.state === 'decide' && j.alts && j.alts[i] && now - j.decidedAt > 250;

@@ -138,3 +138,64 @@ html:has(.drawer.open) .nv-scroll{display:none}
   #d-faces .card .slot.face{max-height:38svh;width:100%}
   #d-faces .car-nav{margin-top:10px}
 }
+
+/* ---------- palette: one place to swap colours (A · porcelain, chosen 2026-12-22) ---------- */
+:root{--j-porcelain:#EEEDEB;--j-mist:#8AA6C6;--j-graphite:#4A505C;--j-deep:#063170;--j-blue:#2275D1;--j-red:#D3262B;--j-card:#fff;--j-text:#3a3b3f;--j-dim:#7a7b80;--j-rule:#dcdbd7}
+
+/* ---------- market: what exists today ---------- */
+.atlas .mk-made{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.atlas .mk-made>*{background:var(--j-porcelain);padding:24px 24px 22px;display:flex;flex-direction:column;gap:8px;border-radius:14px;border:1px solid transparent;transition:border-color .25s,transform .25s var(--ease)}
+.atlas .mk-made>*:hover{border-color:var(--j-blue);transform:translateY(-3px)}
+.atlas .mk-made b{font:500 11px Plex,ui-monospace,monospace;color:var(--j-mist);letter-spacing:.1em}
+.atlas .mk-made strong{font-size:21px;font-weight:500;letter-spacing:-.02em;color:var(--j-deep)}
+.atlas .mk-made span{font-size:15px;color:var(--j-text)}
+.atlas .mk-made em{font-style:normal;font-size:14px;color:var(--j-blue);margin-top:14px}
+
+/* ---------- market: the money side ---------- */
+.atlas .money{margin-top:9vh;background:var(--j-porcelain);border-radius:20px;padding:clamp(22px,3vw,44px)}
+.atlas .mo-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
+.atlas .mo-head .mk-h{margin:0}
+.atlas .mo-head p{font-size:16px;color:var(--j-text);max-width:44ch}
+.atlas .mo-head p b{color:var(--j-deep);font-weight:600}
+.atlas .mo-years{display:flex;gap:6px;margin:26px 0 8px;flex-wrap:wrap}
+.atlas .mo-years button{background:var(--j-card);padding:9px 18px;border-radius:99px;border:1px solid var(--j-rule);font-size:15px;color:var(--j-text);transition:background .2s,color .2s,border-color .2s}
+.atlas .mo-years button:hover{border-color:var(--j-blue)}
+.atlas .mo-years button.on{background:var(--j-deep);border-color:var(--j-deep);color:#fff}
+.atlas .mo-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(20px,3vw,48px);align-items:end}
+.atlas .mo-chart{position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:12px;height:300px;padding-bottom:54px}
+.atlas .mo-chart .col{position:relative;height:100%;display:flex;align-items:flex-end;justify-content:center;cursor:pointer}
+.atlas .mo-chart .stack{width:64%;min-height:4px;display:flex;flex-direction:column-reverse;border-radius:6px 6px 2px 2px;overflow:hidden;opacity:.38;transition:opacity .25s,height .9s var(--ease)}
+.atlas .mo-chart .col:hover .stack{opacity:.7}.atlas .mo-chart .col.on .stack{opacity:1}
+.atlas .mo-chart .stack i,.atlas .mo-chart .key i{display:block;min-height:2px}
+.atlas .mo-chart .net{position:absolute;left:12%;right:12%;height:0;border-top:2px dashed var(--j-red);opacity:.5}
+.atlas .mo-chart .col.on .net{opacity:1}
+.atlas .mo-chart em{position:absolute;bottom:-28px;font:400 13px Plex,ui-monospace,monospace;color:var(--j-dim);font-style:normal}
+.atlas .mo-chart .col.on em{color:var(--j-deep)}
+.atlas .mo-chart .key{position:absolute;left:0;right:0;bottom:0;display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--j-dim)}
+.atlas .mo-chart .key span{display:flex;align-items:center;gap:6px}.atlas .mo-chart .key i{width:10px;height:10px;border-radius:3px}
+.atlas .money i.robots{background:var(--j-deep)}.atlas .money i.kits{background:var(--j-mist)}.atlas .money i.cloud{background:var(--j-blue)}
+.atlas .mo-chart .key i.netk{height:0;border-top:2px dashed var(--j-red);border-radius:0;min-height:0}
+.atlas .mo-read{display:grid;grid-template-columns:repeat(3,auto);gap:18px 28px;justify-content:start;padding-bottom:54px}
+.atlas .mo-read small{display:block;font-size:12px;color:var(--j-dim);margin-bottom:4px}
+.atlas .mo-read>div>b{font-size:clamp(26px,2.6vw,40px);font-weight:500;letter-spacing:-.035em;color:var(--j-deep);font-variant-numeric:tabular-nums}
+.atlas .mo-mix{grid-column:1/-1;list-style:none;padding:0;border-top:1px solid var(--j-rule)}
+.atlas .mo-mix li{display:grid;grid-template-columns:12px 1fr auto 44px;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--j-rule);font-size:15px;color:var(--j-text)}
+.atlas .mo-mix i{width:12px;height:12px;border-radius:3px}.atlas .mo-mix b{font-weight:500;color:var(--j-deep);font-variant-numeric:tabular-nums}.atlas .mo-mix small{text-align:right;color:var(--j-dim);font-size:13px}
+.atlas .mo-fine{font-size:12px;color:var(--j-dim);margin-top:14px}
+.atlas .mo-two{display:grid;grid-template-columns:1fr 1.3fr;gap:14px;margin-top:34px}
+.atlas .mo-two>div{background:var(--j-card);border-radius:16px;padding:24px}
+.atlas .mo-calc label{display:flex;justify-content:space-between;gap:12px;font-size:16px;color:var(--j-text);margin:6px 0 16px}
+.atlas .mo-calc label b{font-size:28px;font-weight:500;color:var(--j-deep);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.atlas .mo-calc input{width:100%;-webkit-appearance:none;appearance:none;height:6px;border-radius:6px;background:linear-gradient(90deg,var(--j-blue) var(--p,15%),var(--j-rule) var(--p,15%));outline-offset:6px}
+.atlas .mo-calc input::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:#fff;border:2px solid var(--j-blue);box-shadow:0 2px 8px rgba(6,49,112,.25);cursor:grab}
+.atlas .mo-calc input::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#fff;border:2px solid var(--j-blue)}
+.atlas .mo-calc p:last-child,.atlas .mo-ask>p{font-size:14px;color:var(--j-text);margin-top:16px}
+.atlas .mo-ask .mo-big{font-size:clamp(28px,2.8vw,42px);font-weight:500;letter-spacing:-.035em;color:var(--j-deep);margin-top:0}
+.atlas .mo-big span{font-size:.5em;color:var(--j-text);letter-spacing:-.01em}
+.atlas .mo-funds{display:flex;gap:4px;margin-top:18px;height:64px}
+.atlas .mo-funds button{min-width:58px;border-radius:8px;padding:8px 10px;display:flex;flex-direction:column;justify-content:space-between;text-align:left;color:#fff;opacity:.55;transition:opacity .2s}
+.atlas .mo-funds button.on,.atlas .mo-funds button:hover{opacity:1}
+.atlas .mo-funds .kits{background:var(--j-deep)}.atlas .mo-funds .mkt{background:var(--j-blue)}.atlas .mo-funds .rd{background:var(--j-graphite)}
+.atlas .mo-funds b{font-size:17px;font-weight:600}.atlas .mo-funds span{font-size:11px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.atlas .mo-fd{min-height:3em}.atlas .mo-fd b{color:var(--j-deep);font-weight:600}
+@media (max-width:820px){.atlas .mk-made,.atlas .mo-grid,.atlas .mo-two{grid-template-columns:1fr}.atlas .mo-chart{height:220px}.atlas .mo-read{padding-bottom:0}}

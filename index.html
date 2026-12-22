@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="css/site.css?v=m3">
 <script>document.documentElement.classList.add("js")</script>
 <link rel="stylesheet" href="css/atlas.css?v=m1">
-<link rel="stylesheet" href="css/merged.css?v=m15">
+<link rel="stylesheet" href="css/merged.css?v=r4">
 </head>
 <body class="on-film">
 
@@ -145,7 +145,7 @@
 
 <!-- 7 · JINDOCLOUD — asset J revealed in tiles, assets I -->
 <section id="cloud">
-  <div class="plan"><iframe class="live" data-src="cloud/embed.html?nointro" title="A simplified JindoCloud planner running in this page: three floors, four lifts, six robots"></iframe></div>
+  <div class="plan"><iframe class="live" data-src="cloud/embed.html?nointro&focus" title="A simplified JindoCloud planner running in this page: three floors, four lifts, six robots"></iframe></div>
   <div class="sec dark">
     <div class="cols">
       <div class="l">
@@ -209,10 +209,47 @@
   </table></div>
   <p class="mk-note rv">Based on our review of public documentation.</p>
 
-  <div class="mk-cols">
-    <div class="rv"><p class="eyebrow">Business model</p><p>Robots bought outright. JindoCloud at US$10,000 per hospital per month.</p></div>
-    <div class="rv" style="--i:1"><p class="eyebrow">Funding</p><p>US$6.47 million for 11.8%, to build a full-size prototype and a first ward pilot.</p></div>
-    <div class="rv" style="--i:2"><p class="eyebrow">Protecting the work</p><p>Planned: a patent on the clamp, copyright on the software. Nothing filed yet.</p></div>
+  <h3 class="mk-h rv">What we can show you today</h3>
+  <div class="mk-made">
+    <button class="rv" data-open="d-3d"><b>01</b><strong>3D design model</strong><span>Turn it, take it apart, look inside.</span><em>Open the model ↗</em></button>
+    <button class="rv" style="--i:1" data-open="d-app"><b>02</b><strong>Nurse app prototype</strong><span>Tap through a request, from ask to arrival.</span><em>Try the app ↗</em></button>
+    <a class="rv" style="--i:2" href="#cloud"><b>03</b><strong>Web simulation</strong><span>JindoCloud books lifts and corridors for six robots.</span><em>Go to JindoCloud →</em></a>
+  </div>
+  <p class="mk-note rv">All three run on screen. There is no physical robot yet.</p>
+
+  <div class="money rv" id="money">
+    <div class="mo-head">
+      <h3 class="mk-h">The money side.</h3>
+      <p>Robots are bought outright. JindoCloud costs <b>US$10,000</b> per hospital per month. Pick a year.</p>
+    </div>
+    <div class="mo-years" role="tablist" aria-label="Projection year"></div>
+    <div class="mo-grid">
+      <div class="mo-chart" aria-hidden="true"></div>
+      <div class="mo-read" aria-live="polite">
+        <div><small>Revenue</small><b data-k="rev">–</b></div>
+        <div><small>Net profit</small><b data-k="net">–</b></div>
+        <div><small>Net margin</small><b data-k="mar">–</b></div>
+        <ul class="mo-mix"></ul>
+      </div>
+    </div>
+    <p class="mo-fine">Projections from our 2026 financial model, starting in Guangdong. Not results.</p>
+
+    <div class="mo-two">
+      <div class="mo-calc">
+        <p class="eyebrow">JindoCloud, one hospital at a time</p>
+        <label for="mo-h"><span><b id="mo-hn">10</b> hospitals</span><span><b id="mo-hv">US$1.2M</b> a year</span></label>
+        <input id="mo-h" type="range" min="1" max="60" value="10">
+        <p>Each hospital pays US$120,000 a year for JindoCloud, on top of the robots it buys.</p>
+      </div>
+      <div class="mo-ask">
+        <p class="eyebrow">The ask</p>
+        <p class="mo-big">US$6.47M <span>for 11.8%</span></p>
+        <p>That values JindoMed at about US$55 million. It pays for a full-size prototype and a first ward pilot.</p>
+        <div class="mo-funds" role="list"></div>
+        <p class="mo-fd" aria-live="polite"></p>
+      </div>
+    </div>
+    <p class="mo-fine">Planned: a patent on the clamp and copyright on the software. Nothing filed yet.</p>
   </div>
 </section>
 
@@ -366,6 +403,7 @@
 <script src="vendor/ScrollTrigger.min.js"></script>
 <script src="js/site.js?v=m6"></script>
 <script src="js/atlas.js?v=m6"></script>
-<script src="js/nav-variants.js?v=8"></script>
+<script src="js/money.js?v=r4"></script>
+<script src="js/nav-variants.js?v=r4c"></script>
 </body>
 </html>

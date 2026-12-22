@@ -47,7 +47,10 @@
   @media (max-width:820px){.nv-dots{right:8px;gap:10px}.nv-dots button{font-size:0}}
   /* c: hub */
   .nv-hub{min-height:100vh;padding:120px 4vw 60px;background:#EEEDEB;color:#141415;font-family:Inter,system-ui,sans-serif}
-  .nv-hub .top{display:grid;grid-template-columns:1.1fr 1fr;gap:4vw;align-items:center}
+  .nv-hub .top{display:grid;grid-template-columns:1.1fr 1fr;gap:4vw;align-items:center;min-height:calc(100vh - 180px)}
+  .nv-hub .go{display:flex;gap:22px;align-items:center;margin-top:30px;flex-wrap:wrap}
+  .nv-hub p.fine{font-size:13px;color:#7a7b80;margin-top:22px}
+  .nv-hub .cards{scroll-margin-top:24px}
   .nv-hub h1{font-family:Playfair,Georgia,serif;font-weight:400;font-size:clamp(40px,5vw,76px);line-height:1.02;letter-spacing:-.035em;margin:14px 0 18px}
   .nv-hub .eb{font-family:"Plex Mono",monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#4A505C}
   .nv-hub p{font-size:17px;line-height:1.6;color:#4A505C;max-width:520px}
@@ -89,6 +92,10 @@
   .nv-end .up .nv-btn{margin-left:auto;padding:0;box-shadow:none;background:none}
   .nv-end .up .nv-btn i{background:#063170;color:#fff}
   .nv-end .up:hover .nv-btn i{background:#2275D1;transform:translateX(4px)}
+  .nv-end .up{position:relative;overflow:hidden}
+  .nv-end .up .keep{display:block;font-style:normal;font-size:13px;color:#7a7b80;margin-top:6px}
+  .nv-end .up .meter{position:absolute;left:0;bottom:0;height:3px;width:100%;background:#2275D1;transform:scaleX(var(--carry,0));transform-origin:left;transition:transform .25s ease-out}
+  .nv-end .up.carry{box-shadow:0 0 0 2px #2275D1}
   .nv-end .row{display:flex;gap:18px;justify-content:center;align-items:center;margin-top:22px;flex-wrap:wrap}
   .nv-end.play .tick path{animation:nvDraw .7s .15s cubic-bezier(.6,0,.2,1) forwards}
   .nv-end.play h2,.nv-end.play .sub,.nv-end.play .up,.nv-end.play .row{animation:nvRise .9s cubic-bezier(.2,.8,.2,1) both}
@@ -167,7 +174,7 @@
     const tick = '<svg class="tick" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30"/><path d="M20 33l8 8 16-18"/></svg>';
     e.innerHTML = nx
       ? `<div class="in">${tick}<h2>End of chapter ${cur.n}</h2><p class="sub">${cur.t}</p>
-         <button class="up" data-act="next" aria-label="Continue to chapter ${nx.n}, ${nx.t}">${nx.img ? `<span class="th" style="background-image:url(${nx.img})"></span>` : ''}<span><small>Up next · ${nx.n}</small><b>${nx.t}</b></span><span class="nv-btn" aria-hidden="true"><i>→</i></span></button>
+         <button class="up" data-act="next" aria-label="Continue to chapter ${nx.n}, ${nx.t}">${nx.img ? `<span class="th" style="background-image:url(${nx.img})"></span>` : ''}<span><small>Up next · ${nx.n}</small><b>${nx.t}</b><em class="keep">Keep scrolling to continue</em></span><i class="meter" aria-hidden="true"></i><span class="nv-btn" aria-hidden="true"><i>→</i></span></button>
          <div class="row"><button class="nv-link" data-act="home">All chapters</button></div></div>`
       : `<div class="in">${tick}<h2>The end.</h2><p class="sub">Thank you for reading.</p>
          <div class="row" style="margin-top:48px"><button class="nv-btn" data-act="home">All chapters <i>→</i></button><button class="nv-link" data-act="first">Start again from 01</button></div></div>`;
@@ -233,13 +240,15 @@
       <g fill="#4A505C"><circle class="wheel" cx="46" cy="138" r="8"/><circle class="wheel" cx="374" cy="138" r="8"/></g>
       <rect x="72" y="94" width="276" height="38" rx="19" fill="#EEEDEB" stroke="#c9d5e4" stroke-width="2"/>
       <rect x="262" y="100" width="74" height="26" rx="13" fill="#4A505C"/>
-      <g stroke="#84F3EF" stroke-width="2.8" stroke-linecap="round" fill="none"><path d="M279 113Q284 105 289 113M309 113Q314 105 319 113"/><path d="M295 115Q299 121 303 115" stroke="#9DE8FF"/></g>
+      <g stroke="#EEEDEB" stroke-width="2.8" stroke-linecap="round" fill="none"><path d="M279 113Q284 105 289 113M309 113Q314 105 319 113"/><path d="M295 115Q299 121 303 115"/></g>
       <rect x="86" y="109" width="16" height="6" rx="3" fill="#D3262B"/><rect x="112" y="111" width="120" height="3" rx="1.5" fill="#2275D1" opacity=".5"/>
       <g fill="#4A505C"><circle class="wheel" cx="110" cy="139" r="7"/><circle class="wheel" cx="210" cy="139" r="7"/><circle class="wheel" cx="310" cy="139" r="7"/></g></svg>`;
   function hub() {
     const h = document.createElement('section'); h.className = 'nv-hub';
-    h.innerHTML = `<div class="top"><div><h1>Every bed move, planned as one.</h1>
-      <p>A low robot that moves the hospital's own beds, and a planner that books every corridor and lift.</p></div><div class="pic" role="img" aria-label="JindoBase design model in a hospital corridor"></div></div>
+    h.innerHTML = `<div class="top"><div><p class="eb">JindoMed · Conrad Challenge 2026–2027</p><h1>We are JindoMed.<br>We make Jindo.</h1>
+      <p>Jindo moves hospital beds. JindoBase is a low robot that slides under the bed a hospital already owns and carries it. JindoCloud books every corridor and lift on the way, so a nurse asks once and gets back to the patient.</p>
+      <div class="go"><button class="nv-btn" data-go="story">See one bed move <i>→</i></button><button class="nv-link" data-act="cards">All chapters ↓</button></div>
+      <p class="fine">Concept stage: a 3D design model, an app prototype and a web simulation. No physical robot yet.</p></div><div class="pic" role="img" aria-label="JindoBase design model in a hospital corridor"></div></div>
       <div class="cards">${CH.filter((c) => c.img).map((c) => `<button class="card" data-go="${c.id}"><div class="im" style="background-image:url(${c.img})"></div><div class="t"><div class="eb">${c.n}</div><h3>${c.t}</h3><span>${c.line}</span><em>Open →</em></div></button>`).join('')}</div>
       <section class="nv-inv" aria-label="Start here">
         <div class="stage" aria-hidden="true"><div class="floor"></div><div class="rig">${RIG}</div></div>
@@ -251,6 +260,7 @@
     $('main#top').prepend(h);
     const f = $('.card', h); if (f) f.classList.add('first');
     const iv = $('.nv-inv', h); new IntersectionObserver((en) => en.forEach((x) => { if (x.isIntersecting) x.target.classList.add('play'); }), { threshold: .45 }).observe(iv);
+    $('[data-act="cards"]', h).onclick = () => $('.cards', h).scrollIntoView({ behavior: 'smooth', block: 'start' });
     $$('[data-go]', h).forEach((b) => b.addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); $('.nv-bar').classList.remove('nv-off'); show(b.dataset.go); }));
     // c: "next" at the end of a chapter; the last one goes home
   }
@@ -325,6 +335,25 @@
     d.addEventListener('click', (e) => { const a = e.target.closest('a'); if (a) { e.stopPropagation(); location.href = location.pathname + a.getAttribute('href'); e.preventDefault(); } }, true);
     document.body.appendChild(d);
   }
+  function carryOn() {
+    const NEED = 600;                      // about two or three firm wheel turns or swipes past the end
+    let acc = 0, idle = 0, since = 0;
+    const bar = () => $('.nv-end .up');
+    const atEnd = () => cur && CH.indexOf(cur) < CH.length - 1 && !document.documentElement.classList.contains('nv-dr') &&
+      !document.querySelector('.drawer.open') && scrollY + innerHeight >= document.documentElement.scrollHeight - 8;
+    const paint = () => { const b = bar(); if (b) b.style.setProperty('--carry', Math.min(1, acc / NEED)); if (b) b.classList.toggle('carry', acc > 0); };
+    const push = (d) => {
+      if (!atEnd() || d <= 0) { since = 0; if (acc) { acc = 0; paint(); } return; }
+      const now = performance.now(); if (!since) since = now; if (now - since < 700) return;   // let a fling settle on the end panel first
+      acc += Math.min(d, 260); paint();
+      clearTimeout(idle); idle = setTimeout(() => { acc = 0; paint(); }, 2000);
+      if (acc >= NEED) { acc = 0; paint(); nextChapter(); }
+    };
+    addEventListener('wheel', (e) => push(e.deltaY), { passive: true });
+    let ty = 0; addEventListener('touchstart', (e) => { ty = e.touches[0].clientY; }, { passive: true });
+    addEventListener('touchmove', (e) => { const y = e.touches[0].clientY; push((ty - y) * 2.5); ty = y; }, { passive: true });
+    addEventListener('keydown', (e) => { if (['ArrowDown', 'PageDown', ' ', 'End'].includes(e.key) && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) push(300); });
+  }
   function cue() {
     const c = document.createElement('div'); c.className = 'nv-scroll'; c.setAttribute('aria-hidden', 'true'); c.innerHTML = 'Scroll<i></i>'; document.body.appendChild(c);
     const upd = () => {
@@ -332,7 +361,7 @@
       const onHub = cur === null && !$('.nv-hub').classList.contains('nv-off');
       const top = scrollY < 60;
       const hero = cur && cur.id === 'story';            // chapter 01 opens with its own button over a dark picture
-      c.classList.toggle('show', room && top && (onHub || (cur && cur.id !== 'contact')));
+      c.classList.toggle('show', room && top && (onHub || (cur && cur.id !== 'contact' && cur.id !== 'cloud')));
       c.classList.toggle('light', !!hero);
     };
     addEventListener('scroll', upd, { passive: true }); addEventListener('resize', upd);
@@ -351,7 +380,7 @@
       else show(CH[0].id);
     }
     if (mode === 'b') pager();
-    if (mode === 'c') cue();
+    if (mode === 'c') { cue(); carryOn(); }
   }
   if (document.readyState === 'loading') addEventListener('DOMContentLoaded', start); else start();
 })();
