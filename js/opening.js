@@ -25,7 +25,7 @@
   const packed = disk ? new Promise((res) => { const s = document.createElement('script'); s.src = 'open/lamps.data.js'; s.onload = () => res(window.__JINDO_LAMPS); s.onerror = () => res(null); document.head.appendChild(s); }) : null;
   async function picture(n) {
     const small = BAR.includes(n) && innerWidth < 820, f = `open/${n}${small ? '-s' : ''}.webp?v=2`, im = new Image();
-    if (!disk && window.createImageBitmap) try { return await createImageBitmap(await (await fetch(f)).blob(), { colorSpaceConversion: 'none', premultiplyAlpha: 'none' }); } catch (e) { /* take the plain way below */ }
+    if (!disk && window.createImageBitmap) try { return await createImageBitmap(new Blob([await JindoLoad.bytes(f)], { type: 'image/webp' }), { colorSpaceConversion: 'none', premultiplyAlpha: 'none' }); } catch (e) { /* take the plain way below */ }
     im.src = disk ? ((await packed) || {})[n] : f; im.decoding = 'async'; await im.decode(); return im;
   }
 
@@ -71,12 +71,12 @@
       const im = await picture(NAMES[i]).catch(() => null); if (!im || !im.width) return;
       gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, tex[i]);
       gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL, gl.NONE);
-      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, im);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, im); if (im.close) im.close();
       for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
       born[i] = performance.now(); wake();
     };
     await Promise.all([put(0), put(N - 1)]); if (!t0) t0 = performance.now();
-    await Promise.all(NAMES.map((_, i) => i && i < N - 1 ? put(i) : 0)); if (!t1) t1 = Math.max(performance.now(), t0 + 1000); wake();
+    await Promise.all(NAMES.map((_, i) => i && i < N - 1 ? put(i) : 0)); if (!t1) t1 = Math.max(performance.now(), t0 + 1000); wake(); dispatchEvent(new Event('jindo:lamps'));
   }
 
   /* ---- the light ---- */
@@ -127,7 +127,12 @@
   layout(); addEventListener('resize', () => { layout(); wake(); }); addEventListener('scroll', wake, { passive: true });
   addEventListener('hashchange', wake); document.addEventListener('visibilitychange', wake); new MutationObserver(wake).observe(sec, { attributes: true, attributeFilter: ['class'] });
   if (gl) {
-    build(); load();
+    build();
+    let lit = false;                                 // the lamps are downloaded only for chapter 01, and leave the graphics card with it
+    addEventListener('jindo:chapter', (e) => {
+      if (e.detail === 'story') { if (!lit) { lit = true; load(); } }
+      else if (lit && t1) { lit = false; tex.forEach((x, i) => { gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, x); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, 1, 1, 0, gl.RGB, gl.UNSIGNED_BYTE, new Uint8Array(3)); }); }
+    });
     cv.addEventListener('webglcontextlost', (e) => { e.preventDefault(); prog = null; }); cv.addEventListener('webglcontextrestored', () => { build(); load(); });
   }
   wake();

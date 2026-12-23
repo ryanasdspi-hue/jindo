@@ -96,6 +96,7 @@
     prevLink();
     endPanel();
     updNext();
+    JindoLoad.open(c.id);
   }
   // a click between chapters: fade to the paper colour, swap, fade back in
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;

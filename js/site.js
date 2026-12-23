@@ -31,79 +31,20 @@
   const hudBox = $('#hud'), routesSvg = $('#routes'), rail = $('#rail'), railMark = $('.rail__mark');
   const railItems = $$('.rail li');
   const state = { t: T0 };
-  let man = null, anchors = null, imgs = [], drawn = -1, filmST = null;
+  const man = window.JINDO_CLIPS.film;
+  let anchors = null, filmST = null;
 
   /* ---------- frames ---------- */
-  // First choice: js/reel.js, the 1600px film as short video clips decoded while scrolling. The opening frame is a
-  // sharp still (film/first.webp), so nothing blurry is ever shown.
-  // Fallback for browsers without WebCodecs: two sets of picture frames, a light 480px set (film/s) that covers the
-  // whole film and a 1280px set (film/f) fetched just ahead of where the visitor is reading.
-  let reel = null, first = null;
-  const src = (i, low) => (low ? man.pattern.replace('film/f/', 'film/s/') : man.pattern).replace('{i}', String(i).padStart(man.pad, '0')) + (man.v ? '?v=' + man.v + 'b' : '');
-  const lows = []; let queue = [], busy = 0; const MAXQ = 8;
-  function load(i, low) {
-    const arr = low ? lows : imgs; if (arr[i]) return;
-    const im = new Image(); im.decoding = 'async'; busy++;
-    const done = () => { busy--; pump(); };
-    im.onload = () => { im.ok = true; done(); if (drawn < 0 || Math.abs(i - (state.t - T0) * man.fps) < 2) draw(true); };
-    im.onerror = done;
-    im.src = src(i, low); arr[i] = im;
-  }
-  function pump() {
-    if (!man || reel) return;
-    const c = Math.round((state.t - T0) * man.fps);
-    for (let d = 0; d < 3 && busy < MAXQ; d++) for (const j of [c + d, c - d]) if (j >= 0 && j < man.count && !lows[j] && !imgs[j]) load(j, true);
-    if (filmSeen) for (let d = 0; d < 36 && busy < MAXQ; d++) for (const j of d < 3 ? [c + d, c - d] : [c + d]) if (j >= 0 && j < man.count && !imgs[j] && busy < MAXQ) load(j, false);
-    while (busy < MAXQ && queue.length) { const [j, low] = queue.shift(); if (!(low ? lows : imgs)[j]) load(j, low); }
-  }
-  let filmSeen = false, preStarted = false;
-  async function startReel() {           // true when the video film runs
-    if (!window.JindoReel) return false;
-    reel = await JindoReel.start(man, (i) => { if (i < 0) { reel = null; loadAll(); } else if (drawn !== want() || Math.abs(i - drawn) < 1) draw(true); }).catch(() => null);
-    if (!reel) return false;
-    reel.want(want(), 1);
-    const more = () => setTimeout(() => reel && reel.rest(), 1200);
-    if (document.readyState === 'complete') more(); else addEventListener('load', more, { once: true });
-    return true;
-  }
+  // js/reel.js always has a picture for every moment of the film: a tiny one at once, a light one soon after, then the sharp one.
+  const reel = JindoReel.open('film').on(() => draw());
   const want = () => Math.min(man.count - 1, Math.max(0, Math.round((state.t - T0) * man.fps)));
-  function loadAll() {
-    if (!filmSeen) {
-      const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); filmSeen = true; loadAll(); } }, { rootMargin: '150% 0px' });
-      io.observe(canvas);
-      // once the first screen is done, quietly fetch the light set so chapter 01 is ready when it is opened
-      const pre = () => { if (preStarted || filmSeen) return; preStarted = true; queue = []; for (const step of [4, 1]) for (let i = 0; i < man.count; i += step) queue.push([i, true]); pump(); };
-      if (document.readyState === 'complete') setTimeout(pre, 800); else addEventListener('load', () => setTimeout(pre, 800), { once: true });
-      return;
-    }
-    queue = [];
-    for (const step of [4, 1]) for (let i = 0; i < man.count; i += step) if (!lows[i]) queue.push([i, true]);
-    for (const step of [2, 1]) for (let i = 0; i < man.count; i += step) queue.push([i, false]);
-    pump();
-  }
-  function pick(i) {                     // sharp frame within one step, else the light frame nearest, else anything
-    for (const j of [i, i - 1, i + 1]) if (imgs[j] && imgs[j].ok) return imgs[j];
-    for (let d = 0; d < man.count; d++) {
-      for (const j of [i - d, i + d]) { if (lows[j] && lows[j].ok) return lows[j]; if (imgs[j] && imgs[j].ok) return imgs[j]; }
-    }
-    return null;
-  }
-  let drawnIm = null, asked = -1;
-  function draw(force) {
-    if (!man) return;
-    if (busy < MAXQ) pump();
+  let first = null, drawnIm = null, asked = -1;
+  function draw() {
     const w = want();
-    if (reel) {
-      if (w !== asked) { reel.want(w, w >= asked ? 1 : -1); asked = w; }
-      const b = reel.best(w);
-      if (b) { if (b[0] !== drawnIm) { ctx.drawImage(b[0], 0, 0, canvas.width, canvas.height); drawnIm = b[0]; } drawn = b[1]; window.__film = { want: w, shown: b[1], sharp: true, reel: true }; }
-      return tagFor(state.t);
-    }
-    const im = w === 0 && first && !(imgs[0] && imgs[0].ok) ? first : pick(w);
-    if (!im || (im === drawnIm && !force)) return;
-    ctx.drawImage(im, 0, 0, canvas.width, canvas.height);
-    drawnIm = im; drawn = w;
-    window.__film = { want: w, sharp: !im.src.includes('/film/s/') };
+    if (w !== asked) { reel.want(w, w >= asked ? 1 : -1); asked = w; }
+    let b = reel.best(w);
+    if (first && w < 3 && (!b || b[2] !== 'sharp')) b = [first, 0, 'sharp'];
+    if (b && b[0] !== drawnIm) { drawnIm = b[0]; ctx.imageSmoothingQuality = 'high'; ctx.drawImage(b[0], 0, 0, canvas.width, canvas.height); window.__film = { want: w, shown: b[1], kind: b[2] }; }
     tagFor(state.t);
   }
 
@@ -277,35 +218,24 @@
     tick();
     addEventListener('resize', () => { HUD.forEach(h => h.w = 0); requestAnimationFrame(track); });
     (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => ScrollTrigger.refresh());
-    loadFilm().catch(e => { console.warn('Film data did not load', e); document.documentElement.classList.add('no-film'); });
+    canvas.width = man.width; canvas.height = man.height;
+    startFilm();
   }
-  // Opened straight from disk (file://) fetch is blocked, so the same data also ships as film/data.js
-  const offline = () => new Promise(res => {
-    if (window.__JINDO_FILM) return res(window.__JINDO_FILM);
-    const s = document.createElement('script'); s.src = 'film/data.js';
-    s.onload = () => res(window.__JINDO_FILM || null); s.onerror = () => res(null);
-    document.head.appendChild(s);
-  });
-  async function loadFilm() {
-    let pack = null;
-    try {
-      const r = await fetch('film/manifest.json', { cache: 'no-cache' });
-      if (!r.ok) throw new Error('manifest ' + r.status);
-      man = await r.json();
-    } catch (e) {
-      pack = await offline();
-      if (!pack) throw e;
-      man = pack.manifest;
-    }
-    const big = man.reel || man;
-    canvas.width = big.width; canvas.height = big.height;
-    tagFor(0);
-    const still = new Image(); still.onload = () => { first = still; if (drawn < 0 && want() < 3) ctx.drawImage(still, 0, 0, canvas.width, canvas.height); };
-    still.src = 'film/first.webp';
-    startReel().then((ok) => { if (!ok) loadAll(); else draw(true); });
-    if (pack) { anchors = pack.anchors; track(); return; }
-    const a = await fetch(man.anchors + (man.v ? '?v=' + man.v + 'b' : '')).catch(() => null);
-    if (a && a.ok) { anchors = await a.json(); track(); }
+  // The film is downloaded only while chapter 01 is open, and after the opening has its light; scrolling asks for it at once.
+  function startFilm() {
+    let begun = false;
+    const begin = () => {
+      if (begun || JindoLoad.chapter !== 'story') return; begun = true;
+      const still = new Image(); still.onload = () => { first = still; draw(); }; still.src = 'film/first.webp';
+      reel.wake(); draw();
+      const points = location.protocol === 'file:'       // from disk fetch() is refused, so the same data also ships as a script
+        ? new Promise((res) => { const s = document.createElement('script'); s.src = 'film/data.js'; s.onload = () => res(window.__JINDO_ANCHORS); s.onerror = () => res(null); document.head.appendChild(s); })
+        : JindoLoad.json(man.anchors + '?v=' + man.v);
+      points.then((a) => { anchors = a; track(); reel.rest(); }).catch(() => reel.rest());
+    };
+    addEventListener('jindo:lamps', begin, { once: true });
+    addEventListener('scroll', () => { if (scrollY > innerHeight * 0.08) begin(); }, { passive: true });
+    addEventListener('jindo:chapter', (e) => { if (e.detail !== 'story') return reel.sleep(); if (begun) { drawnIm = null; reel.wake(); draw(); } else setTimeout(begin, 6000); });
   }
   boot();
 })();

@@ -21,7 +21,7 @@
   if (team) {
     const addBio = (li, bio) => { if (bio) li.append(el('p', bio)); };
     const ph = C.photos || {};
-    const photo = (src, alt, w, h) => Object.assign(el('img'), { src, alt, width: w, height: h, decoding: 'async' });
+    const photo = (src, alt, w, h) => { const im = Object.assign(el('img'), { alt, width: w, height: h, decoding: 'async', loading: 'lazy' }); if (src) im.src = src; return im; };
     if (ph.group) {
       const f = el('figure', '', 'crew-photo rv'), g = photo(ph.group, 'The five students of the JindoMed team in white lab coats.', 2560, 1440);
       if (ph.groupSmall) { g.srcset = `${ph.groupSmall} 1280w, ${ph.group} 2560w`; g.sizes = '100vw'; }
@@ -30,7 +30,7 @@
       team.before(f);
     }
     const all = [...team.children].every((li) => ph[li.dataset.name]);
-    if (all) { team.classList.add('has-photos'); for (const li of team.children) li.prepend(photo(ph[li.dataset.name], `${li.dataset.name}, ${$('span', li).textContent}`, 880, 1100)); }
+    if (all) { team.classList.add('has-photos'); for (const li of team.children) { const src = ph[li.dataset.name], im = photo('', `${li.dataset.name}, ${$('span', li).textContent}`, 880, 1100); im.sizes = '(max-width: 820px) 45vw, 18vw'; im.srcset = `${src.replace('.webp', '-s.webp')} 480w, ${src} 880w`; im.src = src; li.prepend(im); } }
     for (const li of team.children) addBio(li, (C.bios || {})[li.dataset.name]);
     const c = C.coach || {};
     if (c.name) {
