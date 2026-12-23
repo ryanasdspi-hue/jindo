@@ -8,23 +8,16 @@
   const T0 = 4, FILM = 47;    // the scroll film runs from second 4 to second 47; the page's own opening (js/opening.js) comes before it
   const SCROLL_SCREENS = 6.9; // viewports of scroll for the whole film
 
-  /* Labels drawn in the page and pinned to points inside the picture.
-     `a` is an anchor name from film/anchors.json, or [polyline, 0..1]. */
+  /* Labels pinned to points inside the picture. `a` is a name in JINDO_CLIPS.film.track: one position per film frame, null where
+     the point can't be seen. `mid` centres the label on its point, `above` puts it on top of the point, `down` that share of the picture below it. Labels and lines are always placed for the frame that is on the canvas, never for the scroll
+     position, so they can't end up on another picture. */
   const HUD = [
-    { a: 'robot_center', t: [5.2, 8.4], text: 'JindoBase · Design model', dx: 18, dy: -34 },
-    { a: 'clamp_center', t: [9.4, 12.1], text: 'Lift post · 1 of 2', dx: 22, dy: -30 },
-    { a: 'tablet_center', t: [14.4, 19.2], card: ['Request · Ward 4B', 'Bed transfer to Imaging', 'Waiting for a crew and a lift'], dx: 20, dy: -76 },
-    { a: 'beam_far', t: [22.4, 26], text: 'End beam · Contact', cls: 'hud--ok', dx: 20, dy: -30 },
-    { a: 'lift_A_door', t: [29, 36.4], text: 'Lift A · Two beds queued', cls: 'hud--warn', dx: 14, dy: -34 },
-    { a: 'lift_B_door', t: [30.2, 36.4], text: 'Lift B · Booked', cls: 'hud--ok', dx: 14, dy: -34 },
-    { a: ['route_rejected_A', 0.8], t: [38.4, 44.6], text: 'Route 01 · Rejected', cls: 'hud--warn', dx: 12, dy: -30 },
-    { a: ['route_rejected_side', 0.75], t: [39.2, 44.6], text: 'Route 02 · Rejected', cls: 'hud--warn', dx: 12, dy: 10 },
-    { a: ['route_selected', 0.55], t: [40, 44.6], text: 'Route 03 · Released', cls: 'hud--ok', dx: 14, dy: -30 },
-  ];
-  const ROUTES = [
-    { key: 'route_selected', cls: 'r-sel', draw: [28, 33], hide: 45 },
-    { key: 'route_rejected_A', cls: 'r-rej', show: [38, 44.8] },
-    { key: 'route_rejected_side', cls: 'r-rej', show: [38.8, 44.8] },
+    { a: 'robot', t: [5.2, 8.4], text: 'JindoBase · Design model', mid: 1, down: .052 },
+    { a: 'post', t: [9.4, 12.1], text: 'Lift post · 1 of 2', dx: 22, dy: -30 },
+    { a: 'screen', t: [14.4, 19.2], card: ['Request · Ward 4B', 'Bed transfer to Imaging', 'Waiting for a lift'], dx: 20, dy: -76 },
+    { a: 'liftA', t: [28.6, 45.4], text: 'Lift A · Two beds waiting', short: 'Lift A · Busy', cls: 'hud--warn', mid: 1, above: 1 },
+    { a: 'liftB', t: [29.6, 45.4], text: 'Lift B · Booked', cls: 'hud--ok', mid: 1, above: 1 },
+    { a: 'zone', t: [38, 45.4], text: 'Robot · Stop zone', cls: 'hud--ok', mid: 0 },
   ];
 
   const stage = $('.film__stage'), frame = $('#frame'), canvas = $('#reel'), ctx = canvas.getContext('2d');
@@ -32,19 +25,20 @@
   const railItems = $$('.rail li');
   const state = { t: T0 };
   const man = window.JINDO_CLIPS.film;
-  let anchors = null, filmST = null;
+  let filmST = null;
 
   /* ---------- frames ---------- */
   // js/reel.js always has a picture for every moment of the film: a tiny one at once, a light one soon after, then the sharp one.
   const reel = JindoReel.open('film').on(() => draw());
-  const want = () => Math.min(man.count - 1, Math.max(0, Math.round((state.t - T0) * man.fps)));
-  let first = null, drawnIm = null, asked = -1;
+  // Film second -> frame. Not a straight line: the film rests on some shots while their text is read.
+  const want = () => { const m = man.time; let i = 1; while (i < m.length - 1 && state.t > m[i][0]) i++; const [a, x] = m[i - 1], [b, y] = m[i]; return Math.round(x + (y - x) * Math.min(1, Math.max(0, (state.t - a) / (b - a)))); };
+  let first = null, drawnIm = null, shown = -1, asked = -1;
   function draw() {
     const w = want();
     if (w !== asked) { reel.want(w, w >= asked ? 1 : -1); asked = w; }
     let b = reel.best(w);
     if (first && w < 3 && (!b || b[2] !== 'sharp')) b = [first, 0, 'sharp'];
-    if (b && b[0] !== drawnIm) { drawnIm = b[0]; ctx.imageSmoothingQuality = 'high'; ctx.drawImage(b[0], 0, 0, canvas.width, canvas.height); window.__film = { want: w, shown: b[1], kind: b[2] }; }
+    if (b && b[0] !== drawnIm) { drawnIm = b[0]; shown = b[1]; ctx.imageSmoothingQuality = 'high'; ctx.drawImage(b[0], 0, 0, canvas.width, canvas.height); window.__film = { want: w, shown, kind: b[2] }; track(); }
     tagFor(state.t);
   }
 
@@ -60,15 +54,15 @@
   /* ---------- tracking ---------- */
   const lerp = (a, b, k) => a + (b - a) * k;
   const fade = (t, a, b, e = 0.35) => Math.max(0, Math.min(1, (t - a) / e, (b - t) / e));
-  function sample(arr, f) {            // arr[frame] = [x, y, vis]
-    const i = Math.min(arr.length - 1, Math.max(0, f)), i0 = Math.floor(i), i1 = Math.min(arr.length - 1, i0 + 1), k = i - i0;
-    const v0 = arr[i0][2] ?? 1, v1 = arr[i1][2] ?? 1;
-    if (!v0 || !v1) { const a = v0 ? arr[i0] : arr[i1]; return [a[0], a[1], v0 && k < 0.5 || v1 && k >= 0.5 ? 1 : 0]; }   // never slide towards a padded point
-    return [lerp(arr[i0][0], arr[i1][0], k), lerp(arr[i0][1], arr[i1][1], k), 1];
+  let focus = .5, focusY = .5;         // which part of a picture stays in view when it is cropped: the lifts and the bed on phones, the robot under the bed
+  function aim() {
+    const plan = shown >= man.track.floor.from, narrow = frame.offsetWidth / frame.offsetHeight < 1.5, k = plan ? 0 : Math.max(0, Math.min(1, (shown - 222) / 12));      // k: the camera comes round to the front of the robot
+    const f = !narrow ? .5 : plan ? .115 : shown < 58 ? .8 : lerp(.5, .82, k), y = plan ? .35 : shown > 100 && shown < 156 ? .85 : lerp(.5, 1, k);
+    if (f !== focus || y !== focusY) { focus = f; focusY = y; canvas.style.objectPosition = `${f * 100}% ${y * 100}%`; }
   }
   function fit() {                     // object-fit: cover, as the canvas is shown
     const w = frame.offsetWidth, h = frame.offsetHeight, s = Math.max(w / man.width, h / man.height);
-    return { s, ox: (w - man.width * s) / 2, oy: (h - man.height * s) / 2 };
+    return { s, ox: (w - man.width * s) * focus, oy: (h - man.height * s) * focusY };
   }
   const px = (m, n) => [m.ox + n[0] * man.width * m.s, m.oy + n[1] * man.height * m.s];
 
@@ -80,40 +74,49 @@
       else el.textContent = h.text;
       hudBox.appendChild(el); h.el = el;
     });
-    ROUTES.forEach(r => {
+    for (const [k, cls] of [['zone', 'r-zone'], ['rej', 'r-rej'], ['sel', 'r-sel']]) {
       const p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-      p.setAttribute('class', r.cls); p.style.opacity = 0;
-      routesSvg.appendChild(p); r.el = p;
-    });
+      p.setAttribute('class', cls); p.style.opacity = 0; routesSvg.appendChild(p); lines[k] = p;
+    }
   }
+  const lines = {};
+  const along = (l, u) => { const i = Math.min(l.length - 1, Math.max(0, u)), a = Math.floor(i), b = Math.min(l.length - 1, a + 1); return [lerp(l[a][0], l[b][0], i - a), lerp(l[a][1], l[b][1], i - a)]; };
+  const part = (l, a, b) => { const o = []; for (let u = a; u < b; u += 1) o.push(along(l, u)); o.push(along(l, b)); return o; };
   function track() {
-    if (!anchors) return;
-    const t = state.t, f = (t - T0) * anchors.fps, m = fit();
-    const fi = Math.min(anchors.count - 1, Math.max(0, Math.round(f)));
-    HUD.forEach(h => {
-      const o = fade(t, h.t[0], h.t[1]);
-      if (o <= 0) { if (h.on) { h.el.style.opacity = 0; h.on = false; } return; }
-      let n;
-      if (Array.isArray(h.a)) { const line = (anchors.polylines[h.a[0]] || [])[fi] || []; n = line[Math.round((line.length - 1) * h.a[1])]; }
-      else if (anchors.anchors[h.a]) n = sample(anchors.anchors[h.a], f);
-      if (!n) { h.el.style.opacity = 0; return; }   // this shot has no such point
-      const p = px(m, n), fw = frame.offsetWidth, fh = frame.offsetHeight;
-      const off = p[0] < -4 || p[0] > fw + 4 || p[1] < -4 || p[1] > fh + 4;   // the point is cropped out of this layout
-      h.el.style.opacity = (n[2] === 0 || off ? 0 : o);
-      if (!h.w) h.w = h.el.offsetWidth;
-      const x = Math.max(8, Math.min(p[0] + h.dx, frame.offsetWidth - h.w - 8));   // keep the label inside the picture
-      const y = Math.max(8, Math.min(p[1] + h.dy, fh - h.el.offsetHeight - 8));
-      h.el.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0)`;
-      h.on = true;
-    });
-    ROUTES.forEach(r => {
-      const o = r.draw ? (t >= r.draw[0] && t < r.hide ? Math.min(1, (r.hide - t) / 0.4) : 0) : fade(t, r.show[0], r.show[1]);
-      if (o <= 0) { if (r.on) { r.el.style.opacity = 0; r.on = false; } return; }
-      let line = (anchors.polylines[r.key] || [])[fi] || [];
-      if (line.length < 2) { r.el.style.opacity = 0; return; }
-      if (r.draw) line = line.slice(0, Math.max(2, Math.ceil(line.length * Math.min(1, (t - r.draw[0]) / (r.draw[1] - r.draw[0])))));
-      r.el.setAttribute('d', 'M' + line.map(n => px(m, n).map(v => v.toFixed(1)).join(' ')).join('L'));
-      r.el.style.opacity = o; r.on = true;
+    if (shown < 0) return;
+    aim();
+    const t = state.t, m = fit(), T = man.track, fw = frame.offsetWidth, fh = frame.offsetHeight;
+    // the routes are drawn on the floor of the plan view: floor.h holds, for each frame, how that floor lies in the picture
+    const fl = T.floor, k = shown - fl.from, h = fl.h[k], cur = {};
+    if (h) {
+      const on = (p) => { const w = h[6] * p[0] + h[7] * p[1] + 1; return [(h[0] * p[0] + h[1] * p[1] + h[2]) / w, (h[3] * p[0] + h[4] * p[1] + h[5]) / w]; };
+      const path = (l) => l.map(n => px(m, on(n)).map(v => v.toFixed(1)).join(' ')).join('L');
+      const go = fl.go[k], end = fl.sel.length - 1, a = fl.across;
+      const drawn = go + (end - go) * Math.min(1, Math.max(0, (t - 28.4) / 3));      // the booked route, from the bed to the lift door
+      lines.sel.setAttribute('d', 'M' + path(part(fl.sel, go, Math.max(go + .1, drawn)))); lines.rej.setAttribute('d', 'M' + path(fl.rej));
+      const p = along(fl.sel, go + .6), q = along(fl.sel, Math.min(end, go + 9)), off = (c, s) => [c[0] + a[0] * s, c[1] + a[1] * s];
+      lines.zone.setAttribute('d', 'M' + path([off(p, -.62), off(q, -1), off(q, 1), off(p, .62)]) + 'Z');
+      cur.zone = on(off(along(fl.sel, go + 4), 1.1));
+    }
+    const out = fade(t, 27, 45.6);
+    lines.sel.style.opacity = h && t > 28.4 ? out : 0;
+    lines.rej.style.opacity = h ? fade(t, 30.4, 45.6) : 0;
+    lines.zone.style.opacity = h ? fade(t, 37.6, 45.6) : 0;
+    const small = fw < 1080; let taken = 0;                         // right edge of the label over lift A
+    HUD.forEach(l => {
+      if (l.short && l.small !== small) { l.small = small; l.el.textContent = small ? l.short : l.text; l.w = 0; }
+      const o = fade(t, l.t[0], l.t[1]), n = o > 0 && (cur[l.a] || (T[l.a] || [])[shown]);
+      if (!n) { if (l.on !== false) { l.el.style.opacity = 0; l.on = false; } return; }
+      if (!l.w) l.w = l.el.offsetWidth;
+      const p = px(m, n), lh = l.el.offsetHeight, over = l.card ? fh * .3 : 4;                       // the request card belongs to a monitor just above the picture
+      const off = p[0] < -4 || p[0] > fw + 4 || p[1] < -over || p[1] > fh + 4;                       // the point is cropped out of this layout
+      l.el.style.opacity = off ? 0 : o;
+      let x = Math.max(8, Math.min(p[0] + (l.dx || 0) - (l.mid ? l.w / 2 : 0), fw - l.w - 8));       // keep the label inside the picture
+      if (l.a === 'liftA' && !off) taken = x + l.w;
+      if (l.a === 'liftB' && taken) x = Math.max(x, taken + 6);
+      const beside = l.a === 'zone' && x < p[0] - 6 ? 40 : 0;    // no room beside it (phones): below it
+      const y = Math.max(8, Math.min(p[1] + (l.dy || 0) + beside + (l.down || 0) * man.height * m.s - (l.above ? lh : 0), fh - lh - 8));
+      l.el.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0)`; l.on = true;
     });
   }
 
@@ -131,13 +134,12 @@
   function tick() { draw(); track(); chrome(filmST ? filmST.progress < 1 : true); }
 
   /* ---------- the film timeline ---------- */
-  function buildFilm(mobile) {
+  function buildFilm({ mobile, low, side }) {
     // vw/vh units on both ends of every tween, so a resize needs no re-measuring
     const full = { left: '0vw', top: '0vh', width: '100vw', height: '100vh' };
-    const A = mobile ? { left: '6vw', top: '11vh', width: '88vw', height: '40vh' }
-                     : { left: '17.4vw', top: '14.2vh', width: '76.6vw', height: '58.5vh' };
-    const B = mobile ? { top: '47vh', height: '44vh' } : { top: '34vh', height: '60vh' };
-    const B2 = mobile ? B : { top: '40vh', height: '54vh' };
+    const A = side ? { left: '4vw', top: '23vh', width: '50vw', height: '68vh' } : mobile ? { left: '6vw', top: '11vh', width: '88vw', height: '40vh' }
+            : { left: '17.4vw', top: low ? '15vh' : '14.2vh', width: '76.6vw', height: low ? '48vh' : '58.5vh' };
+    const B = side ? A : mobile ? { top: '34vh', height: '48vh' } : low ? { top: '29.5vh', height: '66vh' } : { top: '27.5vh', height: '67vh' };
 
     const tl = gsap.timeline({
       defaults: { ease: 'none' },
@@ -153,8 +155,8 @@
     tl.to('.film__scrim', { opacity: 0, duration: 1.2 }, at(11.6));
     tl.to('.film__paper', { opacity: 1, duration: 0.7 }, at(12.4));
     tl.fromTo(frame, full, { ...A, duration: 1.5, ease: 'power2.inOut', immediateRender: false }, at(12.4));
+    if (mobile && !side) tl.to(frame, { height: '58vh', duration: .8, ease: 'power2.inOut' }, at(19.3));      // the grip has no list under it: a taller picture instead
     tl.to(frame, { ...B, duration: 1.2, ease: 'power2.inOut' }, at(26.3));
-    if (!mobile) tl.to(frame, { ...B2, duration: 0.9, ease: 'power2.inOut' }, at(36.6));
     tl.to(frame, { ...full, duration: 1.5, ease: 'power2.in' }, at(45));
     tl.to('.film__wash', { opacity: 1, duration: 1.5 }, at(45.5));
 
@@ -174,6 +176,7 @@
   }
   // Opened straight from disk (file://) browsers refuse CSS masks, so show the logo file itself
   if (location.protocol === 'file:') $$('.nav__logo, .foot__logo').forEach(e => { e.style.cssText = 'mask:none;-webkit-mask:none;background:url(img/logo.webp) left center/contain no-repeat'; });
+  addEventListener('jindoSecond', e => { if (filmST) scrollTo(0, filmST.start + (filmST.end - filmST.start) * (e.detail - T0) / (FILM - T0)); });      // links from other chapters into the film
   $$('[data-seek]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); seek(+a.dataset.seek); }));
 
   /* ---------- sections below the film ---------- */
@@ -202,6 +205,16 @@
     });
   }
 
+  // A resized window or a turned phone changes the length of the film in pixels: stay at the same moment of it.
+  function keepPlace() {
+    let p = 0, size = innerWidth + 'x' + innerHeight;
+    addEventListener('scroll', () => { if (size === innerWidth + 'x' + innerHeight && filmST) p = scrollY > filmST.end ? 0 : filmST.progress; }, { passive: true });
+    ScrollTrigger.addEventListener('refresh', () => {
+      const now = innerWidth + 'x' + innerHeight; if (now === size) return; size = now;
+      if (p > 0 && filmST && JindoLoad.chapter === 'story') scrollTo(0, filmST.start + p * (filmST.end - filmST.start));
+    });
+  }
+
   /* ---------- boot ---------- */
   function boot() {
     // Everything that does not need the film data is built first, so a failed fetch never blanks the page
@@ -210,13 +223,14 @@
     if (reduce) $$('.tile__draw svg').forEach(s => { s.pauseAnimations(); s.setCurrentTime(2); });
     railItems.forEach(li => { li.style.top = (Math.max(0, +li.dataset.at - T0) / (FILM - T0) * 100) + '%'; });
     const mm = gsap.matchMedia();
-    mm.add({ mobile: '(max-width: 860px)', desktop: '(min-width: 860.01px)' }, c => { buildFilm(c.conditions.mobile); });
+    mm.add({ side: '(max-width: 960px) and (max-height: 500px)', mobile: '(max-width: 860px)', low: '(min-width: 860.01px) and (max-height: 820px)', desktop: '(min-width: 860.01px)' }, c => { buildFilm(c.conditions); });
+    keepPlace();
     buildViews();
     const nav = $('#nav');
     ScrollTrigger.create({ start: 0, end: 'max', onUpdate: s => nav.classList.toggle('is-away', s.direction > 0 && filmST && filmST.progress >= 1) });
     buildReveals();
     tick();
-    addEventListener('resize', () => { HUD.forEach(h => h.w = 0); requestAnimationFrame(track); });
+    addEventListener('resize', () => { HUD.forEach(h => { h.w = 0; }); requestAnimationFrame(track); });
     (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => ScrollTrigger.refresh());
     canvas.width = man.width; canvas.height = man.height;
     startFilm();
@@ -228,10 +242,7 @@
       if (begun || JindoLoad.chapter !== 'story') return; begun = true;
       const still = new Image(); still.onload = () => { first = still; draw(); }; still.src = 'film/first.webp';
       reel.wake(); draw();
-      const points = location.protocol === 'file:'       // from disk fetch() is refused, so the same data also ships as a script
-        ? new Promise((res) => { const s = document.createElement('script'); s.src = 'film/data.js'; s.onload = () => res(window.__JINDO_ANCHORS); s.onerror = () => res(null); document.head.appendChild(s); })
-        : JindoLoad.json(man.anchors + '?v=' + man.v);
-      points.then((a) => { anchors = a; track(); reel.rest(); }).catch(() => reel.rest());
+      setTimeout(() => reel.rest(), 1500);
     };
     addEventListener('jindo:lamps', begin, { once: true });
     addEventListener('scroll', () => { if (scrollY > innerHeight * 0.08) begin(); }, { passive: true });

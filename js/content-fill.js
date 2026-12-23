@@ -36,7 +36,7 @@
     if (c.name) {
       const li = el('li', '', 'crew__coach'); li.append(el('b', c.name), el('span', c.role || 'Coach')); addBio(li, c.bio);
       team.append(li); team.classList.add('has-coach');
-      $('#team h2').textContent = 'Five students and a coach.';
+      $('#people h2').textContent = 'Five students and a coach.';
     }
   }
 

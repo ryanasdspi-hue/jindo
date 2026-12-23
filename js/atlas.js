@@ -7,7 +7,7 @@
   const upright = () => innerHeight > innerWidth * 1.15;
 
   /* ---- small drawings in the cards ---- */
-  const ASSETS = { I1: 'img/atlas/ui/i1.svg', I2: 'img/atlas/ui/i2.svg', I3: 'img/atlas/ui/i3.svg', I4: 'img/atlas/ui/i4.svg?v=2' };
+  const ASSETS = { I1: 'img/atlas/ui/i1.svg?v=3', I2: 'img/atlas/ui/i2.svg?v=3', I3: 'img/atlas/ui/i3.svg?v=3', I4: 'img/atlas/ui/i4.svg?v=3' };
   $$('[data-asset]').forEach((el) => { const src = ASSETS[el.dataset.asset]; if (!src) return; const m = document.createElement('img'); m.loading = 'lazy'; m.src = src; m.alt = ''; el.textContent = ''; el.appendChild(m); });
 
   /* ---- reveal on enter ---- */
@@ -23,8 +23,8 @@
       const d = Math.min(devicePixelRatio || 1, 2, Math.max(1, 1920 / cw)), W = cw * d | 0, H = ch * d | 0;
       if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; shown = null; }
       const b = reel.best(i); if (!b || b[0] === shown) return; shown = b[0];
-      const s = Math.max(W / b[0].width, H / b[0].height), w = b[0].width * s, h = b[0].height * s;
-      ctx.imageSmoothingQuality = 'high'; ctx.drawImage(b[0], (W - w) / 2, (H - h) / 2, w, h);
+      const tall = H > W, s = tall ? W * 1.06 / b[0].width : Math.max(W / b[0].width, H / b[0].height), w = b[0].width * s, h = b[0].height * s;      // upright screens show the whole robot
+      ctx.imageSmoothingQuality = 'high'; if (tall) { ctx.fillStyle = '#E3E3E1'; ctx.fillRect(0, 0, W, H); } ctx.drawImage(b[0], (W - w) / 2, (H - h) * (tall ? .42 : .5), w, h);
       window.__turn = { want: i, shown: b[1], kind: b[2] };
     };
     reel.on(paint);
@@ -35,8 +35,11 @@
 
   /* ---- scroll: one eased value per pinned scene ---- */
   const prog = (el) => { const r = el.getBoundingClientRect(), span = r.height - innerHeight; return span > 0 ? clamp(-r.top / span) : 0; };
+  // one short line for each thing the robot does
+  const lines = $$('#seqB [data-at]').map((e) => [e, ...e.dataset.at.split(',').map(Number)]);
+  const say = (p) => lines.forEach(([e, a, b]) => e.classList.toggle('on', p >= a && p < b));
   const scenes = [
-    { el: $('#seqB'), v: 0, run(p) { turn.draw(clamp(p / .96)); } },
+    { el: $('#seqB'), v: 0, run(p) { turn.draw(clamp(p / .96)); say(p); } },
   ].filter((s) => s.el);
   const nav = $('.nav'), darkZones = () => [...$$('.dark')].some((e) => { const r = e.getBoundingClientRect(); return r.top <= 30 && r.bottom > 30; });
   let last = performance.now();
@@ -88,15 +91,22 @@
   faces.forEach((el) => fio.observe(el));
 
   /* ---- live embeds load only when they are near the screen ---- */
-  const lio = new IntersectionObserver((es) => es.forEach((e) => { const f = e.target; if (e.isIntersecting && !f.src) JindoLoad.frame(f, (w) => !!w.document.querySelector('#hero')); }), { rootMargin: '120% 0px' });
+  const lio = new IntersectionObserver((es) => es.forEach((e) => { const f = e.target; if (e.isIntersecting && !f.src && f.isConnected) JindoLoad.frame(f, (w) => !!w.document.querySelector('#hero')); }), { rootMargin: '120% 0px' });
   $$('iframe.live').forEach((f) => lio.observe(f));
+
+  // on narrow screens the planner says how tall it is
+  addEventListener('message', (e) => { const h = e.data && e.data.jindoHeight, b = $('#cloud .plan'), f = $('iframe', b); if (h === undefined || !f || e.source !== f.contentWindow) return; b.style.height = h > 300 && h < 3000 ? h + 'px' : ''; });
 
   /* ---- drawers ---- */
   // drawers live inside <main>; making <main> inert would also freeze them, so move them out first
   const dwHost = $('.atlas--drawers'); if (dwHost && dwHost.closest('main')) document.body.appendChild(dwHost);
   let trigger = null; const page = [$('main'), $('.nav'), $('#film'), $('#mission'), $('#contact')].filter(Boolean);
-  const close = (fromPop) => { const o = $('.drawer.open'); if (!o) return; if (fromPop !== true && history.state && history.state.dr) { history.back(); return; } o.classList.remove('open'); document.documentElement.style.overflow = ''; page.forEach((e) => e.inert = false); if (trigger) { trigger.setAttribute('aria-expanded', 'false'); trigger.focus({ preventScroll: true }); trigger = null; } };
-  $$('[data-open]').forEach((b) => { b.setAttribute('aria-haspopup', 'dialog'); b.setAttribute('aria-expanded', 'false'); b.onclick = () => { const d = $('#' + b.dataset.open); setTimeout(() => $$('.slot.face', d).forEach((el) => { fio.unobserve(el); fio.observe(el); }), 60); trigger = b; b.setAttribute('aria-expanded', 'true'); d.classList.add('open'); if (!(history.state && history.state.dr)) history.pushState(Object.assign({}, history.state, { dr: d.id }), '', location.href); document.documentElement.style.overflow = 'hidden'; page.forEach((e) => e.inert = true); $('.x', d).focus({ preventScroll: true }); }; });
+  // closing hides the overlay at once and then steps back in the history; the page stays where it was
+  let keepY = 0;
+  const close = (fromPop) => { const o = $('.drawer.open'); if (!o) return; o.classList.remove('open'); const back = fromPop !== true && history.state && history.state.dr; document.documentElement.style.overflow = ''; page.forEach((e) => e.inert = false); if (trigger) { trigger.setAttribute('aria-expanded', 'false'); trigger.focus({ preventScroll: true }); trigger = null; }
+    const stay = () => { if (Math.abs(scrollY - keepY) > 1) scrollTo({ top: keepY, behavior: 'instant' }); };
+    stay(); if (back) { addEventListener('popstate', () => { stay(); requestAnimationFrame(() => { stay(); history.scrollRestoration = 'auto'; }); }, { once: true }); history.back(); } else history.scrollRestoration = 'auto'; };
+  $$('[data-open]').forEach((b) => { b.setAttribute('aria-haspopup', 'dialog'); b.setAttribute('aria-expanded', 'false'); b.onclick = () => { const d = $('#' + b.dataset.open); setTimeout(() => $$('.slot.face', d).forEach((el) => { fio.unobserve(el); fio.observe(el); }), 60); trigger = b; keepY = scrollY; b.setAttribute('aria-expanded', 'true'); d.classList.add('open'); history.scrollRestoration = 'manual'; if (!(history.state && history.state.dr)) history.pushState(Object.assign({}, history.state, { dr: d.id }), '', location.href); document.documentElement.style.overflow = 'hidden'; page.forEach((e) => e.inert = true); $('.x', d).focus({ preventScroll: true }); }; });
   $$('[data-close]').forEach((b) => b.onclick = close); addEventListener('keydown', (e) => e.key === 'Escape' && close());
   addEventListener('popstate', () => { if ($('.drawer.open') && !(history.state && history.state.dr)) close(true); });
   // Esc also works while focus is inside a viewer frame (same origin)
@@ -104,7 +114,13 @@
 
   /* ---- Inside: still views; the 3D model loads only when its drawer opens ---- */
   $$('#inside .ins-tabs button').forEach((b) => b.onclick = () => { $$('#inside .ins-tabs button').forEach((o) => o.setAttribute('aria-selected', String(o === b))); const im = $('#inside .ins-fig img'); im.src = 'img/inside-' + b.dataset.v + '.webp'; im.alt = 'JindoBase design model, ' + b.textContent.toLowerCase(); });
-  $$('[data-open="d-3d"]').forEach((b) => b.addEventListener('click', () => { const f = $('#d-3d iframe'); if (f && !f.src) { f.addEventListener('load', () => [400, 1500, 3500].forEach((d) => setTimeout(() => f.contentWindow && f.contentWindow.postMessage({ jindoMode: 'explode' }, '*'), d)), { once: true }); f.src = f.dataset.src; } }));
+  // the viewer opens in the view that is chosen on the page
+  $$('[data-open="d-3d"]').forEach((b) => b.addEventListener('click', () => {
+    const v = b.closest('#inside') ? $('#inside [aria-selected="true"]').dataset.v : 'assembly', f = $('#d-3d iframe'), show = (w) => w && w.postMessage({ jindoMode: v }, '*');
+    if (f.src) return show(f.contentWindow);
+    const n = f.cloneNode(); n.src = f.dataset.src; n.style.backgroundImage = `url(img/inside-${v}.webp)`;      // a new frame, so that it adds no step to the history
+    n.addEventListener('load', () => [400, 1500, 3500].forEach((d) => setTimeout(() => show(n.contentWindow), d)), { once: true }); f.replaceWith(n);
+  }));
   $$('.simx .hs').forEach((h) => h.addEventListener('click', () => { const on = !h.classList.contains('on'); $$('.simx .hs').forEach((o) => o.classList.remove('on')); h.classList.toggle('on', on); }));
   addEventListener('jindo:next', (e) => { if (e.detail === 'cloud') ['xray', 'assembly'].forEach((v) => { new Image().src = 'img/inside-' + v + '.webp'; }); });
 

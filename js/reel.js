@@ -15,7 +15,7 @@ window.JindoReel = (() => {
   function make(C) {
     const n = C.count, ver = '?v=' + C.v, lastFile = C.files.length - 1, listeners = [];
     const tiny = [], light = new Map(), lightBm = new Map(), sharp = new Map(), files = [], asked = {};
-    let target = 0, dir = 1, awake = false, ahead = false, mode = null, dec = null, busy = false, fails = 0, loading = 0;
+    let target = 0, dir = 1, awake = false, ahead = false, mode = null, dec = null, busy = false, fails = 0, loading = 0, spare = false;
     const tell = (i) => listeners.forEach((f) => f(i));
     const near = (map, i, max) => { let b = -1, d = max + 1; for (const k of map.keys()) { const e = Math.abs(k - i); if (e < d) { d = e; b = k; } } return b < 0 ? null : [b, d]; };
     const trim = (map, keep) => { if (map.size > keep) [...map.keys()].sort((a, b) => Math.abs(b - target) - Math.abs(a - target)).slice(0, map.size - keep).forEach((k) => { const v = map.get(k); if (v.close) v.close(); map.delete(k); }); };
@@ -30,13 +30,14 @@ window.JindoReel = (() => {
         l.push(['file', c], ['light', 1], ['file', c + dir], ['file', c - dir]);
         if (ahead) for (let d = 2; d <= lastFile; d++) l.push(['file', c + d], ['file', c - d]);
       } else if (!disk) l.push(['light', 1]);
+      if (mode === 'clip' && !disk && spare && !files.some(Boolean)) for (let d = 5; d >= 0; d--) l.unshift(['pic', target + d * dir]);      // no clip gets through: single pictures meanwhile
       if (mode === 'pictures') for (let d = 0; d < 20; d++) { l.push(['pic', target + d * dir]); if (d && d < 5) l.push(['pic', target - d * dir]); }
       return l;
     }
     function load() {
       if (!awake) return;
       for (const [kind, k] of plan()) {
-        if (loading >= (mode === 'pictures' ? 6 : 2)) return;
+        if (loading >= (mode === 'pictures' || spare ? 6 : 2)) return;
         const id = kind + k; if (asked[id] || (kind === 'file' && (k < 0 || k > lastFile)) || (kind === 'pic' && (k < 0 || k >= n))) continue;
         asked[id] = true; loading++;
         get(kind, k).catch(() => { setTimeout(() => { asked[id] = false; load(); }, 4000); }).finally(() => { loading--; load(); });
@@ -105,6 +106,7 @@ window.JindoReel = (() => {
         if (all) { let o = 0; C.files.forEach((_, f) => { let len = 0; for (let i = f * C.seg; i < Math.min(n, (f + 1) * C.seg); i++) len += C.sizes[i]; files[f] = all.subarray(o, o + len); o += len; }); }
       }
       mode = ok ? 'clip' : 'pictures'; load(); work();
+      if (ok && !disk) setTimeout(() => { if (!files.some(Boolean)) { spare = true; load(); } }, 9000);
     }
     function drop() { for (const m of [sharp, lightBm]) { m.forEach((v) => v.close && v.close()); m.clear(); } for (const k of Object.keys(asked)) if (k.startsWith('pic')) delete asked[k]; if (dec && dec.state !== 'closed') dec.close(); dec = null; }
 

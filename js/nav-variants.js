@@ -7,9 +7,9 @@
   const CH = [
     { id: 'story', n: '01', t: 'One bed move', sel: ['#open', '#film'], img: 'film/f/0072.webp', line: 'How one transfer is meant to work, from the request to arrival. A scroll story.' },
     { id: 'robot', n: '02', t: 'The robot', sel: ['#seqB', '#dock', '#inside', '#structure', '#face'], img: 'img/pics/dock-s.webp', line: 'JindoBase, the design model.' },
-    { id: 'cloud', n: '03', t: 'JindoCloud', sel: ['#cloud'], img: 'film/f/0431.webp', line: 'The planner, live in your browser.' },
-    { id: 'team', n: '04', t: 'Market and team', sel: ['#market', '#team', '.film-cta', '#specs', '#faq'], img: 'img/team/group-2s.webp', line: 'Who would buy it, what else exists, the plan, and the people behind it.' },
-    { id: 'contact', n: '05', t: 'About', sel: ['#contact'], img: null, line: '' },
+    { id: 'cloud', n: '03', t: 'JindoCloud', sel: ['#cloud'], img: 'film/f/0324.webp', line: 'The planner, live in your browser.' },
+    { id: 'team', n: '04', t: 'Market and team', sel: ['#market', '#people', '.film-cta', '#specs', '#faq'], img: 'img/team/group-2s.webp', line: 'Who would buy it, what else exists, the plan, and the people behind it.' },
+    { id: 'contact', n: '05', t: 'About', sel: ['#contact'], img: 'img/pics/transfer.webp', line: '' },
   ];
   const WORD = ['one', 'two', 'three', 'four', 'five'];
   const els = (c) => c.sel.flatMap((s) => $$(s));
@@ -23,7 +23,7 @@
   .nv-bar button{font:inherit;font-size:14px;color:#4A505C;background:none;border:0;padding:10px 16px;border-radius:999px;cursor:pointer;white-space:nowrap}
   .nv-bar button b{font-family:"Plex Mono",monospace;font-weight:400;font-size:10.5px;opacity:.6;margin-right:7px}
   .nv-bar button.on{background:#063170;color:#fff}
-  .nv-bar .nv-prog{position:absolute;left:0;bottom:-1px;height:3px;background:#2275D1;width:0;transition:width .2s}
+  .nv-prog{position:fixed;left:0;top:70px;z-index:71;pointer-events:none;height:3px;background:#2275D1;width:0;transition:width .2s}
   .nv-bar .nv-count{margin-left:auto;font-family:"Plex Mono",monospace;font-size:11px;letter-spacing:.1em;color:#4A505C}
   .nv-next{position:fixed;right:3vw;bottom:28px;z-index:70;background:#063170;color:#fff;border:0;padding:15px 22px;font:500 15px Inter,system-ui,sans-serif;cursor:pointer;opacity:0;pointer-events:none;transform:translateY(10px);transition:.35s}
   .nv-next.show{opacity:1;pointer-events:auto;transform:none}
@@ -74,6 +74,8 @@
   @media (prefers-reduced-motion:reduce){.nv-end *{animation:none!important;opacity:1!important}.nv-end .tick path{stroke-dashoffset:0}}
   @media (max-width:820px){.nv-end .up .th{width:84px}}
   @media (max-width:820px){.nv-end h2{font-size:42px}}
+  @media (max-height:660px){.nv-end{padding:96px 5vw 40px}.nv-end .tick{width:44px;height:44px;margin-bottom:14px}.nv-end h2{font-size:clamp(38px,6vw,72px)}.nv-end .up{margin-top:34px}}
+  @media (max-height:520px){.nv-end{padding:92px 5vw 24px}.nv-end .tick{display:none}.nv-end h2{font-size:38px}.nv-end .sub{margin-top:8px;font-size:15px}.nv-end .up{margin-top:20px}.nv-end .up .th{width:84px}.nv-end .row{margin-top:8px}}
   `;
   document.head.appendChild(css);
 
@@ -81,34 +83,36 @@
   const refresh = () => { window.dispatchEvent(new Event('resize')); if (window.ScrollTrigger) ScrollTrigger.refresh(); };
 
   /* ---------- one chapter on screen ---------- */
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let cur = null;
+  // narrow screens: the bar scrolls sideways, keep the open chapter in the middle of it
+  const inView = () => { const b = $('.nv-bar .on'), br = b && b.parentNode; if (b && br.scrollWidth > br.clientWidth) br.scrollLeft = b.offsetLeft - (br.clientWidth - b.offsetWidth) / 2; };
   function show(id, scrollTarget, how) {
     const c = CH.find((x) => x.id === id) || CH[0];
     cur = c;
     CH.forEach((x) => els(x).forEach((e) => e.classList.toggle('nv-off', x !== c)));
     $('#rail') && $('#rail').classList.toggle('nv-off', c.id !== 'story');
-    $$('.nv-bar [data-ch]').forEach((b) => b.classList.toggle('on', b.dataset.ch === c.id));
+    $$('.nv-bar [data-ch]').forEach((b) => { const on = b.dataset.ch === c.id; b.classList.toggle('on', on); on ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'); }); [0, 400, 1200].forEach((ms) => setTimeout(inView, ms));
     const cnt = $('.nv-count'); if (cnt) cnt.textContent = `${c.n} of 0${CH.length}`;
     if (how === 'first') history.replaceState({ nv: c.id }, '', location.pathname + location.search);
     else if (how !== 'pop') history[how === 'replace' || location.hash === '#' + c.id ? 'replaceState' : 'pushState']({ nv: c.id }, '', '#' + c.id);
     window.scrollTo(0, 0); refresh();
-    requestAnimationFrame(() => { refresh(); if (scrollTarget) scrollTarget.scrollIntoView(); });
+    requestAnimationFrame(() => { refresh(); if (scrollTarget && scrollTarget.id === 'film') dispatchEvent(new CustomEvent('jindoSecond', { detail: 15 })); else if (scrollTarget) scrollTarget.scrollIntoView(); });      // the film starts out of the dark opening: go to its first scene with words
     prevLink();
     endPanel();
     updNext();
     JindoLoad.open(c.id);
   }
   // a click between chapters: fade to the paper colour, swap, fade back in
-  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let veil = null, moving = false;
+  let veil = null, moving = false, wish = null;
   function go(id, target) {
-    if (moving) return;
+    if (moving) { wish = [id, target]; return; }         // a second click during the fade counts
     if (calm) return show(id, target);
     if (!veil) { veil = document.createElement('div'); veil.className = 'nv-veil'; document.body.appendChild(veil); }
     moving = true; void veil.offsetWidth; veil.classList.add('on');
     setTimeout(() => {
       show(id, target);
-      requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(() => { veil.classList.remove('on'); moving = false; }, 60)));
+      requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(() => { moving = false; if (wish && wish[0] !== cur.id) { const w = wish; wish = null; return go(...w); } wish = null; veil.classList.remove('on'); }, 60)));
     }, 300);
   }
   // at the top of chapters 02 to 05: the way back to the one before
@@ -159,21 +163,39 @@
     e.preventDefault(); e.stopPropagation(); if (c === cur) show(c.id, t); else go(c.id, t);
   }, true);
 
+  // A turned phone or a new window width makes the pages longer or shorter: stay at what was in the middle of the screen.
+  // (Chapter 01 does the same by the second of its film, js/site.js.)
+  function keepPlace() {
+    let mark = null, w = innerWidth, timer = 0;
+    const note = () => {
+      if (innerWidth !== w || !cur || cur.id === 'story' || $('.drawer.open')) return;
+      let e = document.elementFromPoint(innerWidth / 2, innerHeight / 2); if (!e) return;
+      e = e.closest('#seqB') || e; if (!e.closest('main')) return;
+      const r = e.getBoundingClientRect(); mark = [e, r.height ? (innerHeight / 2 - r.top) / r.height : 0, cur];
+    };
+    const back = () => { if (!mark || mark[2] !== cur) return; const [e, k] = mark, r = e.getBoundingClientRect(); if (r.height) scrollTo(0, scrollY + r.top + r.height * k - innerHeight / 2); };
+    addEventListener('scroll', () => { clearTimeout(timer); timer = setTimeout(note, 140); }, { passive: true });
+    addEventListener('resize', () => {
+      if (innerWidth === w) return; w = innerWidth; clearTimeout(timer);
+      const m = mark; [60, 350, 900].forEach((ms) => setTimeout(() => { if (innerWidth === w && mark === m) { back(); inView(); clearTimeout(timer); } }, ms)); setTimeout(note, 1200);
+    });
+  }
+
   function bar() {
     const b = document.createElement('div'); b.className = 'nv-bar';
     const l = logo(); l.onclick = () => go(CH[0].id); b.appendChild(l);
     CH.forEach((c) => { const t = document.createElement('button'); t.dataset.ch = c.id; t.innerHTML = `<b>${c.n}</b>${c.t}`; t.onclick = () => go(c.id); b.appendChild(t); });
     const n = document.createElement('span'); n.className = 'nv-count'; b.appendChild(n);
-    const p = document.createElement('i'); p.className = 'nv-prog'; b.appendChild(p);
-    document.body.appendChild(b);
+    const p = document.createElement('i'); p.className = 'nv-prog';
+    document.body.appendChild(b); document.body.appendChild(p);
     const nx = document.createElement('button'); nx.className = 'nv-next'; nx.onclick = nextChapter; document.body.appendChild(nx);
-    addEventListener('scroll', updNext, { passive: true }); addEventListener('resize', updNext);
+    addEventListener('scroll', updNext, { passive: true }); addEventListener('resize', updNext); keepPlace();
   }
 
   addEventListener('popstate', (e) => {
     if ($('.drawer.open')) return;
     const h = location.hash.slice(1);
-    if (!h) return show(CH[0].id, null, 'pop');
+    if (!h) { if (cur !== CH[0]) show(CH[0].id, null, 'pop'); return; }
     if (CH.some((c) => c.id === h)) { if (!cur || cur.id !== h) { $('.nv-bar').classList.remove('nv-off'); show(h, null, 'pop'); } return; }
     const t = document.getElementById(h), c = t && chapterOf(t);
     if (c && c !== cur) { $('.nv-bar').classList.remove('nv-off'); show(c.id, t, 'pop'); }
@@ -184,7 +206,7 @@
       const room = document.documentElement.scrollHeight - innerHeight > 200;
       const top = scrollY < 60;
       const hero = cur && cur.id === 'story';            // chapter 01 opens with its own button over a dark picture
-      c.classList.toggle('show', room && top && cur && cur.id !== 'contact' && cur.id !== 'cloud');
+      c.classList.toggle('show', room && top && cur && (cur.id === 'story' || cur.id === 'robot'));
       c.classList.toggle('light', !!hero);
     };
     addEventListener('scroll', upd, { passive: true }); addEventListener('resize', upd);
@@ -197,7 +219,7 @@
       show('robot', $('#face'), 'replace');
       if (h === 'd-faces') requestAnimationFrame(() => $('[data-open="d-faces"]').click());
     } else if (CH.some((c) => c.id === h)) show(h, null, 'replace');
-    else show(CH[0].id, null, 'first');
+    else { const t = h && document.getElementById(h), c = t && chapterOf(t); c ? show(c.id, t, 'replace') : show(CH[0].id, null, 'first'); }
     cue();
   }
   if (document.readyState === 'loading') addEventListener('DOMContentLoaded', start); else start();

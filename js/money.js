@@ -40,16 +40,17 @@
 
   // JindoCloud: US$10,195 per hospital per year (R20) is a model assumption, not a quoted price
   const h = $('#mo-h'), hn = $('#mo-hn'), hv = $('#mo-hv');
-  const calc = () => { const n = +h.value; hn.textContent = n; hv.textContent = m(n * 10194.9); h.style.setProperty('--p', ((n - 1) / 59 * 100) + '%'); };
+  const calc = () => { const n = +h.value; hn.textContent = n; hn.nextSibling.textContent = n === 1 ? ' hospital' : ' hospitals'; hv.textContent = m(n * 10194.9); h.style.setProperty('--p', ((n - 1) / 59 * 100) + '%'); };
   h.addEventListener('input', calc); calc();
 
   // use of funds: shares of the ask, which is the average total cost of 2027 and 2028 (B48)
   const F = [['kits', 52, 'Robots and site packages', 'Building JindoBase units and preparing the site packages for the first hospitals.', 3305143],
-    ['mkt', 42, 'Marketing and agencies', 'Hospital sales through agencies, paid as a share of revenue.', 2673862],
-    ['rd', 6, 'R&D, salaries and rent', 'Planned team: five engineers in R&D, six other staff, one office.', 387031]];
+    ['mkt', 45, 'Selling and administration', 'Hospital sales through agencies, paid as a share of revenue, plus six staff and one office.', 2850999],
+    ['rd', 3, 'R&D', 'Salaries of five engineers.', 209895]];
   const fw = $('.mo-funds'), fd = $('.mo-fd');
-  fw.innerHTML = F.map(([k, p, t]) => `<button role="listitem" class="${k}" style="flex:${p}" data-f="${k}"><b>${p}%</b><span>${t}</span></button>`).join('');
-  const fpick = (k) => { const f = F.find((x) => x[0] === k); fw.querySelectorAll('button').forEach((b) => b.classList.toggle('on', b.dataset.f === k)); fd.innerHTML = `<b>${f[2]} · about ${m(f[4])}.</b> ${f[3]}`; };
+  fw.innerHTML = F.map(([k, p, t]) => `<button role="listitem" class="${k}" style="flex:${p}" data-f="${k}"><b>${p}%</b></button>`).join('');
+  const fpick = (k) => { const f = F.find((x) => x[0] === k); fw.querySelectorAll('button').forEach((b) => b.classList.toggle('on', b.dataset.f === k)); fd.innerHTML = `<b>${f[2]}.</b> ${f[3]}`; };
+  const lg = document.createElement('ul'); lg.className = 'mo-lg'; lg.innerHTML = F.map(([k, p, t, , v]) => `<li><i class="${k}"></i><span>${t}</span><b>${m(v)}</b></li>`).join(''); fw.after(lg);
   fw.addEventListener('click', (e) => { const b = e.target.closest('[data-f]'); if (b) fpick(b.dataset.f); });
   fw.addEventListener('mouseover', (e) => { const b = e.target.closest('[data-f]'); if (b) fpick(b.dataset.f); });
   fpick('kits');

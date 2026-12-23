@@ -8,7 +8,7 @@
   const A = 24, B = 11, G = 176, SLAB = 7, TICK = 0.3;       // tile half-width, half-height, floor gap (units), seconds per tick
   const C = { ink: '#0A2350', blue: '#2275D1', mist: '#8AA6C6', mistD: '#6F88A9', line: '#D6DCE4', red: '#D3262B', white: '#FFFFFF', porc: '#EEEDEB', graphite: '#3F4652' };
   const view = { drop: [0, 0, 0], lifts: 0, ents: 0, s: 1, ox: 0, oy: 0, w: 0, h: 0 };
-  let dpr = 1, running = false, tick = 0, frac = 0, last = 0, hover = null, featured = null, lastAuto = 0, doneCount = 0, blockCount = 0, jobSeq = 0;
+  let dpr = 1, running = false, tick = 0, frac = 0, last = 0, hover = null, featured = null, lastAuto = 0, doneCount = 0, blockCount = 0, jobSeq = 0, asked = 0;
 
   /* ---------- names ---------- */
   const DEPT = ['ER', 'CT 1', 'CT 2', 'MRI', 'X-ray', 'Lab', 'Endoscopy', 'Dialysis', 'OR 1', 'OR 2', 'OR 3', 'ICU', 'Recovery', 'Cath lab', 'Ultrasound', 'Pharmacy'];
@@ -28,7 +28,7 @@
   function request(from, to, opt) {
     opt = opt || {};
     const occ = occupied(); occ.delete(from);
-    if (from === to || occ.has(to) || jobs.some((j) => j.from === from) || beds.some((b) => b.node === from)) return null;
+    if (from === to || occ.has(to) || jobs.some((j) => j.from === from || j.to === from) || beds.some((b) => b.node === from)) return null;
     const j = { id: ++jobSeq, from, to, urgent: !!opt.urgent, state: 'ask', born: performance.now(), plan: null, robot: null, alts: null };
     opt.urgent ? jobs.unshift(j) : jobs.push(j);
     beds.push({ job: j, node: from, born: performance.now(), gone: 0 });
@@ -205,27 +205,35 @@
   const floorLab = ['<b>1F</b>Emergency · Imaging · OR', '<b>2F</b>Wards', '<b>3F</b>Wards'].map((h) => el('lab floor', h));
   const liftLab = LIFT_X.map((_, i) => el('lab lift', 'Lift ' + 'ABCD'[i]));
   const altLab = LIFT_X.map(() => el('alt'));
-  const chip = el('chip');
+  const note = document.getElementById('mapNote');      // phones: the same words under the map
+  const chip = el('chip'), full = el('chip busy'); let busy = null;
+  const inside = (d, x) => Math.max(6, Math.min(x, cv.clientWidth - d.offsetWidth - 8));      // keep it on the map
   const put = (d, p, dx, dy) => { d.style.transform = `translate(${p[0] / dpr + (dx || 0)}px,${p[1] / dpr + (dy || 0)}px)`; };
   function drawLabels(now) {
     floorLab.forEach((d, f) => { d.style.opacity = view.drop[f]; put(d, iso(0, H, f, 0), -8, 18); d.style.textAlign = 'right'; d.style.marginLeft = '-260px'; d.style.width = '260px'; });
     liftLab.forEach((d, i) => { d.style.opacity = view.lifts; put(d, iso(LIFT_X[i] + 0.5, 3.5, F - 1, 46 * view.lifts), -26, -36); });
-    const j = featured;
+    const j = featured, at = [];
     altLab.forEach((d, i) => {
       const on = j && j.state === 'decide' && j.alts && j.alts[i] && now - j.decidedAt > 250;
       d.classList.toggle('show', !!on); if (!on) return;
       const win = i === j.plan.lift, mine = j.plan.end - j.plan.carryFrom, st = j.alts[i].cost;
       d.classList.toggle('win', win);
-      d.textContent = 'ABCD'[i] + (win ? ' · ' + mine * 2 + ' s ✓' : st < mine ? ' · booked' : ' · ' + st * 2 + ' s');
-      const fa = P.xy(j.from).f, fb = P.xy(j.to).f; put(d, iso(LIFT_X[i] + 0.5, 3.5, (fa + fb) / 2, 0), 10, -8 + (i % 2) * 20);
+      d.textContent = 'ABCD'[i] + (win ? ' · ' + mine * 2 + ' s · best' : st < mine ? ' · booked' : ' · ' + st * 2 + ' s');
+      const fa = P.xy(j.from).f, fb = P.xy(j.to).f; at.push([d, iso(LIFT_X[i] + 0.5, 3.5, (fa + fb) / 2, 0)]);
     });
+    // the lifts stand close together: spread the notes so that none covers another
+    let low = -1e9; at.sort((a, b) => a[1][1] - b[1][1]).forEach(([d, p]) => { const y = Math.max(p[1] / dpr - 8, low + 25); low = y; put(d, [inside(d, p[0] / dpr + 10) * dpr, y * dpr]); });
     if (j && j.state !== 'done') {
       const b = beds.find((x) => x.job === j), p = b ? bedPos(b) : cell(j.from), s = iso(p.x, p.y, p.f, 14);
       const left = j.plan ? Math.max(0, j.plan.end - tick) * 2 : 0, L = j.plan && j.plan.lift >= 0 ? 'Lift ' + 'ABCD'[j.plan.lift] : 'same floor';
-      const txt = { ask: j.urgent ? 'Emergency request' : 'Request received', decide: 'Comparing lifts, booking the route', go: j.robot ? j.robot.id + ' on its way · ' + L + ' booked' : '', carry: 'Moving · ' + L + ' · arrives in ' + left + ' s' }[j.state];
-      chip.innerHTML = '<b><i></i>' + roomName(j.from) + ' → ' + roomName(j.to) + '</b>' + txt;
-      chip.classList.toggle('urgent', j.urgent); chip.classList.add('show'); put(chip, s, -22, -64);
+      const txt = { ask: !robots.some((r) => !r.job) ? 'All six robots are busy, this one is next' : j.urgent ? 'Emergency request' : 'Request received', decide: 'Comparing lifts, booking the route', go: j.robot ? j.robot.id + ' on its way · ' + L + ' booked' : '', carry: 'Moving · ' + L + ' · ' + left + ' simulated s left' }[j.state];
+      chip.innerHTML = '<b><i></i>' + roomName(j.from) + ' → ' + roomName(j.to) + '</b>' + txt; if (note && note.innerHTML !== chip.innerHTML) note.innerHTML = chip.innerHTML;
+      chip.classList.toggle('urgent', j.urgent); chip.classList.add('show'); const x = inside(chip, s[0] / dpr - 22); chip.style.setProperty('--tip', Math.max(8, Math.min(chip.offsetWidth - 18, s[0] / dpr - x - 4)) + 'px'); put(chip, [x * dpr, Math.max(s[1] - 64 * dpr, 80 * dpr)]);
     } else chip.classList.remove('show');
+    if (busy && now - busy.t < 2200) {
+      const c = cell(busy.n), s = iso(c.x, c.y, c.f, 14); full.innerHTML = '<b>' + roomName(busy.n) + ' is busy</b>Pick another room'; full.classList.add('show');
+      const x = inside(full, s[0] / dpr - 22); full.style.setProperty('--tip', Math.max(8, Math.min(full.offsetWidth - 18, s[0] / dpr - x - 4)) + 'px'); put(full, [x * dpr, Math.max(s[1] - 64 * dpr, 80 * dpr)]);
+    } else full.classList.remove('show');
   }
 
   /* ---------- frame ---------- */
@@ -272,7 +280,7 @@
   cv.addEventListener('click', (e) => {
     const n = pick(e); if (n == null || !running) return;
     const occ = occupied(), f = P.xy(n).f, pool = P.rooms.filter((r) => !occ.has(r) && (f === 0 ? P.xy(r).f > 0 : P.xy(r).f === 0));
-    if (pool.length) request(n, rnd(pool), { feature: true });
+    if (!pool.length || !request(n, rnd(pool), { feature: true })) { busy = { n, t: performance.now() }; }
   });
   window.addEventListener('resize', resize);
   seed(); resize(); requestAnimationFrame((t) => { last = t; frame(t); });
@@ -280,7 +288,7 @@
   window.JindoMap = {
     view, resize,
     start() { running = true; lastAuto = performance.now() - 1500; autoRequest(true, false); },
-    ask() { return autoRequest(true, true); },
+    ask() { asked++; return autoRequest(true, asked % 3 === 0); },                                   // every third one is urgent
     fast(n) { for (let i = 0; i < n; i++) { dispatch(performance.now() + 5000); step(); } },
     get stats() { return { done: doneCount, booked: P.bookings, block: blockCount, tick }; }
   };

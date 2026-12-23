@@ -8,6 +8,9 @@
   body { margin:0; background:#000; height:100vh; overflow:hidden }
   .plate { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:min(128vw,228vh); aspect-ratio:2; background:url(portrait.webp) center / cover }
   canvas { position:absolute; left:36.5%; top:57.6%; width:27%; height:18%; mix-blend-mode:screen }
+  /* the light bar is off in normal use and lights up only in an emergency */
+  .plate::after { content:''; position:absolute; left:35.05%; top:80.5%; width:29.9%; height:4.6%; border-radius:99px; background:#64404a; mix-blend-mode:multiply }
+  body[data-state=emergency] .plate::after { display:none }
 </style>
 </head>
 <body data-view="portrait" role="img">

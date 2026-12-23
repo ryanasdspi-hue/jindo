@@ -62,8 +62,8 @@ body:not(.on-film) .nav{padding-bottom:22px;background:linear-gradient(var(--pap
 .rail__mark{position:absolute;left:-3px;top:-6px;width:12px;height:40px;border:1px solid currentColor;border-right:0;color:var(--blue);will-change:transform,height}
 .on-film .rail__mark{color:#fff}
 .rail ol{position:absolute;inset:0}
-.rail li{position:absolute;left:24px;white-space:nowrap;font-family:var(--mono);font-size:10px;letter-spacing:.03em;opacity:.5;transition:opacity .3s,color .3s}
-.rail li i{display:block;font-style:normal;font-size:8px;opacity:.7;margin-bottom:3px}
+.rail li{position:absolute;left:24px;white-space:nowrap;font-family:var(--mono);font-size:12px;letter-spacing:0;opacity:.62;transition:opacity .3s,color .3s}
+.rail li i{display:block;font-style:normal;font-size:10.5px;opacity:.8;margin-bottom:1px}
 .rail li.is-on{opacity:1;color:var(--blue)}
 .on-film .rail li.is-on{color:#fff}
 
@@ -76,14 +76,15 @@ body:not(.on-film) .nav{padding-bottom:22px;background:linear-gradient(var(--pap
 .film__routes{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .film__routes path{fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
 .film__routes .r-sel{stroke:var(--blue);filter:drop-shadow(0 0 6px rgba(34,117,209,.55))}
-.film__routes .r-rej{stroke:#d98a5c;stroke-width:2;stroke-dasharray:2 7}
+.film__routes .r-rej{stroke:#d9713a;stroke-width:2.5;stroke-dasharray:1 7}
+.film__routes .r-zone{fill:rgba(34,117,209,.2);stroke:rgba(34,117,209,.65);stroke-width:1.5}
 .film__hud{position:absolute;inset:0;pointer-events:none;z-index:2}
 .film__routes,.film__tag{z-index:2}
-.hud{position:absolute;left:0;top:0;font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;color:#fff;background:rgba(20,26,34,.62);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);padding:.6em .9em;opacity:0;will-change:transform,opacity}
+.hud{position:absolute;left:0;top:0;font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;color:#fff;background:rgba(20,26,34,.78);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);padding:.6em .9em;opacity:0;will-change:transform,opacity}
 .hud::before{content:"";display:inline-block;width:5px;height:5px;margin-right:.8em;background:currentColor;vertical-align:.08em}
 .hud--card{padding:1em 1.2em 1.1em;min-width:190px}
 .hud--card b{display:block;font-family:var(--sans);font-size:13px;font-weight:500;letter-spacing:0;text-transform:none;margin:.5em 0 .35em}
-.hud--card small{font-size:8.5px;opacity:.6}
+.hud--card small{font-size:11px;letter-spacing:0;text-transform:none;opacity:.85}
 .hud--warn::before{background:#e9a16f}
 .hud--ok::before{background:#7fb4f0}
 .film__tag{position:absolute;right:14px;bottom:12px;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#fff;background:rgba(20,26,34,.55);padding:.5em .8em}
@@ -96,7 +97,7 @@ body:not(.on-film) .nav{padding-bottom:22px;background:linear-gradient(var(--pap
 
 .ch{position:absolute;left:var(--L);right:var(--R);display:grid;grid-template-columns:minmax(0,1.42fr) minmax(0,1fr);column-gap:9vw;align-items:start;opacity:0;visibility:hidden;will-change:opacity,transform}
 .ch--a{top:76.5vh}
-.ch--b{top:10.5vh;grid-template-columns:minmax(0,2.3fr) minmax(0,1fr)}
+.ch--b{top:max(10.5vh,92px);grid-template-columns:1fr}
 .ch .label{margin-bottom:14px}
 .ch h2{font-weight:400;font-size:clamp(24px,min(3.05vw,5.1vh),46px);line-height:1.07;letter-spacing:-.03em;text-wrap:balance}
 .ch--a h2{font-size:clamp(22px,min(2.75vw,4.6vh),42px)}
@@ -105,6 +106,8 @@ body:not(.on-film) .nav{padding-bottom:22px;background:linear-gradient(var(--pap
 .ch__side--list li::before{content:"";position:absolute;left:0;top:.55em;width:6px;height:6px;background:var(--c)}
 .ch__side b{color:var(--ink);font-weight:600}
 .k-red{--c:#e0703f}.k-blue{--c:var(--blue)}.k-mist{--c:#e3b85a}
+
+@media (min-width:860.01px) and (max-height:820px){.ch--a{top:66vh}.ch--a .ch__side{margin-top:0;line-height:1.45}.ch__side--list li{margin-bottom:8px}.ch h2{font-size:clamp(22px,min(2.9vw,4.7vh),40px)}.ch .label{margin-bottom:8px}}
 
 /* sections */
 .sec{position:relative;padding:0 var(--R) 0 var(--pad)}
@@ -200,7 +203,7 @@ body:not(.on-film) .nav{padding-bottom:22px;background:linear-gradient(var(--pap
   .nav__links{gap:16px;font-size:10px}.nav__logo{width:104px;height:28px}
   .hero{top:auto;bottom:11vh;right:var(--pad)}
   .ch,.ch--b{grid-template-columns:1fr}
-  .ch--a{top:54vh}.ch--b{top:11vh}
+  .ch--a{top:54vh}.ch--b{top:max(11vh,92px)}
   .ch__side{margin-top:16px}
   .sec__head{display:block}.sec__note{margin-top:16px}
   .mosaic{grid-template-columns:1fr 1fr}
@@ -212,6 +215,11 @@ body:not(.on-film) .nav{padding-bottom:22px;background:linear-gradient(var(--pap
   .target{margin-top:0!important}
   .mission,.contact__card{grid-template-columns:1fr;gap:40px}
   .faces__field{grid-template-columns:1fr 1fr}
+}
+@media (max-width:960px) and (max-height:500px){
+  .rail{display:none}
+  .ch,.ch--a,.ch--b{top:92px;left:57vw;right:4vw;grid-template-columns:1fr}
+  .ch h2,.ch--a h2{font-size:21px}.ch__side{margin-top:12px;font-size:12px;line-height:1.4}.ch__side--list li{margin-bottom:6px}
 }
 @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}}
 
@@ -225,6 +233,12 @@ body:not(.on-film) .nav{padding-bottom:22px;background:linear-gradient(var(--pap
 .views__media figure{position:absolute;inset:0;margin:0;opacity:0;transition:opacity .7s ease}
 .views__media figure.is-on{opacity:1}
 .team{padding-bottom:12vh}
+
+@media (max-width:860px){.ch[data-n=grip]{top:72vh}.hud{font-size:10px;letter-spacing:.03em}}
+@media (max-width:960px) and (max-height:500px){.ch[data-n=grip]{top:92px}.hud{font-size:9.5px;letter-spacing:.02em;padding:.5em .7em}}
+@media (max-height:500px){.on-film .film__tag{bottom:auto;top:86px}}
+@media (max-width:860px){.film__tag{font-size:9px}}
+@media (max-height:500px){.film__tag{bottom:auto;top:12px}.on-film .film__tag{top:86px}}
 </style>
 <script>document.documentElement.classList.add("js")</script>
 <style>/* Jindo — single-page product site. Written from scratch; fonts are local. */
@@ -760,6 +774,53 @@ html.dawn-on .nv-scroll{display:none}
 /* while the 3D model is still loading: the same model as a picture (visor/inspect.html shows it too) */
 .atlas .drawer--3d.open iframe{background:#E3E3E1 url(img/inside-explode.webp) center/cover no-repeat}
 body:has(.drawer.open) .nv-prev{visibility:hidden}
+
+/* ---------- after the review of 23 December ---------- */
+.atlas #seqB{height:360vh}
+.atlas #seqB .says p{position:absolute;right:var(--pad);bottom:clamp(64px,13vh,130px);width:min(30ch,44vw);margin:0;font-size:clamp(16px,1.35vw,21px);line-height:1.45;color:#3a3b3f;opacity:0;transform:translateY(12px);transition:opacity .35s,transform .5s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+.atlas #seqB .says p.on{opacity:1;transform:none}
+.atlas #seqB .says b{display:block;margin-bottom:.3em;font:400 clamp(30px,3.3vw,56px)/1.05 var(--serif);letter-spacing:-.03em;color:#063170}
+@media(orientation:portrait){.atlas #seqB{height:300vh}.atlas #seqB .says p{left:var(--pad);right:var(--pad);bottom:auto;top:62%;width:auto}}
+.atlas #market{padding-top:max(16vh,176px)}
+.contact{padding-top:max(16vh,176px)!important}
+.atlas #people .crew-photo{margin-top:clamp(26px,3vw,44px)}
+.atlas #cloud .card p{color:#b4b6bc;font-size:14px;line-height:1.45;max-width:32ch;margin-top:6px}
+.atlas #cloud .card h3{margin-top:16px;font-size:clamp(17px,1.35vw,21px)}
+.atlas #cloud .card .slot{aspect-ratio:5/4;border-radius:8px;overflow:hidden;background:#1c1e22}
+.atlas #cloud .card .slot img{width:100%;height:100%;object-fit:cover;display:block}
+@media(min-width:1000px){.atlas #cloud .car-track{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;padding-right:0}.atlas #cloud .card{width:auto}}
+.atlas .car-note{margin:22px 0 0;font-size:13px;color:#9a9ba0}
+.atlas .simx .hs{display:grid;place-items:center;line-height:1}.atlas .simx .hs b{font-weight:600}
+.atlas .drawer .panel>img{display:block;width:100%;height:auto;margin:6px 0 24px;border-radius:8px}
+.atlas .drawer--3d .x{left:auto;right:16px;transform:none;top:11px;padding:10px 18px}
+.atlas .mo-funds{height:52px}.atlas .mo-funds button{justify-content:center;opacity:1}.atlas .mo-funds .rd{min-width:44px;padding:8px 4px;text-align:center}
+.atlas .mo-lg{list-style:none;margin:14px 0 0;padding:0}
+.atlas .mo-lg li{display:grid;grid-template-columns:12px 1fr auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--j-rule);font-size:15px;color:var(--j-text)}
+.atlas .mo-lg i{width:12px;height:12px;border-radius:3px}.atlas .mo-lg b{font-weight:500;color:var(--j-deep);font-variant-numeric:tabular-nums}
+.atlas .mo-lg .kits{background:var(--j-deep)}.atlas .mo-lg .mkt{background:var(--j-blue)}.atlas .mo-lg .rd{background:var(--j-graphite)}
+.atlas .mo-two .eyebrow{font-size:11px;margin:0 0 14px}
+.atlas .mk-swipe{display:none;font-size:13px;color:#5f6064;margin:0 0 6px}@media(max-width:760px){.atlas .mk-swipe{display:block}}
+.contact__p{position:relative;margin:clamp(28px,4vw,60px) 0 0}.contact__p img{display:block;width:100%;height:auto;border-radius:6px}
+.contact__p figcaption{position:absolute;right:16px;bottom:12px;font:11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#fff;background:rgba(20,26,34,.6);padding:.5em .8em}
+@media(max-width:820px){.contact__p img{aspect-ratio:4/3;object-fit:cover}}
+@media(max-width:820px){html .nv-bar{scrollbar-width:none}.nv-bar::-webkit-scrollbar{display:none}}
+.atlas .money .mo-lg i.kits{background:var(--j-deep)}
+.atlas .mo-two{align-items:start}
+@media(orientation:landscape){.atlas #seqB .says b{white-space:nowrap}}
+@media(max-width:1000px){.atlas .mo-calc label b{font-size:22px}.atlas .mo-calc label{font-size:14px}.atlas .mo-calc label span{white-space:nowrap}}
+
+/* ---------- after the second review ---------- */
+.atlas #seqB .says p{transition:opacity .1s,transform .5s cubic-bezier(.2,.8,.2,1)}
+.atlas #seqB .says p.on{transition:opacity .3s .13s,transform .5s cubic-bezier(.2,.8,.2,1)}
+@media(orientation:landscape){.atlas #seqB .says p{width:max-content;max-width:44vw}}
+.atlas #dock .body,.atlas #face .body,.atlas #cloud .cols .body{font-size:clamp(15px,1.15vw,18px);line-height:1.5;max-width:36ch}
+.atlas #cloud .sec.dark>.cols{column-gap:clamp(28px,4vw,72px)}
+.atlas #money{scroll-margin-top:100px}
+@media(min-width:821px) and (max-width:1023px){.atlas .mo-chart{padding-bottom:86px}}
+@media(max-width:820px){.atlas .mk-table table{border-collapse:separate;border-spacing:0}.atlas .mk-table th:first-child{position:sticky;left:0;z-index:1;width:128px;min-width:128px;max-width:128px;padding-left:0;background:#fff;box-shadow:1px 0 0 #dcdbd7}}
+.atlas .drawer:not(.drawer--3d) .x{position:sticky;top:0;z-index:3;float:right;right:auto;margin:-14px -14px 0 0;background:#fff;border-radius:8px}
+@media(max-width:960px) and (max-height:500px){.dawn p{max-width:24em;font-size:14px;line-height:1.45}}
+body:has(.drawer.open) .nv-prog{visibility:hidden}
 </style>
 </head>
 <body class="on-film">
@@ -769,7 +830,7 @@ body:has(.drawer.open) .nv-prev{visibility:hidden}
   <nav class="nav__links" aria-label="Primary">
     <a href="#seqB">Robot</a>
     <a href="#cloud">JindoCloud</a>
-    <a href="#team">Team</a>
+    <a href="#people">Team</a>
     <a href="#contact">About</a>
   </nav>
 </header>
@@ -778,7 +839,7 @@ body:has(.drawer.open) .nv-prev{visibility:hidden}
   <div class="rail__ticks" aria-hidden="true"></div>
   <div class="rail__mark" aria-hidden="true"></div>
   <ol>
-    <li data-at="4"><a href="#film" data-seek="4.5"><i>00</i>The Corridor</a></li>
+    <li data-at="4"><a href="#film" data-seek="6.6"><i>00</i>The Corridor</a></li>
     <li data-at="13.5"><a href="#film" data-seek="15"><i>01</i>The Handoff</a></li>
     <li data-at="20"><a href="#film" data-seek="21.5"><i>02</i>The Grip</a></li>
     <li data-at="27"><a href="#film" data-seek="29"><i>03</i>The Plan</a></li>
@@ -825,7 +886,7 @@ body:has(.drawer.open) .nv-prev{visibility:hidden}
       </ul>
     </article>
 
-    <article class="ch ch--a" data-in="20.2" data-out="26.2">
+    <article class="ch ch--a" data-n="grip" data-in="20.2" data-out="26.2">
       <div class="ch__main">
         <p class="label">02 / The Grip</p>
         <h2>JindoBase is designed to slide under the stretcher and hold its frame at both ends.</h2>
@@ -835,14 +896,14 @@ body:has(.drawer.open) .nv-prev{visibility:hidden}
     <article class="ch ch--b" data-in="27.6" data-out="36.6">
       <div class="ch__main">
         <p class="label">03 / The Plan</p>
-        <h2>JindoCloud is designed to book corridors and lifts before the bed starts to move.</h2>
+        <h2>JindoCloud is designed to book the corridor and the lift ahead of the bed.</h2>
       </div>
     </article>
 
     <article class="ch ch--b" data-in="37.4" data-out="44.8">
       <div class="ch__main">
         <p class="label">04 / Two Jobs</p>
-        <h2>The robot must detect obstacles and stop on its own. JindoCloud does the planning.</h2>
+        <h2>JindoCloud plans the route. The robot itself must see what is in the way, and stop.</h2>
       </div>
     </article>
 
@@ -853,7 +914,13 @@ body:has(.drawer.open) .nv-prev{visibility:hidden}
 <main class="atlas" id="detail">
 <!-- 3 · SEQUENCE B — extend + turn, then shrinks to a card -->
 <section class="seq" id="seqB">
-  <div class="pin"><div class="frame"><canvas data-seq="B" role="img" aria-label="Rendered design model of JindoBase extending and turning"></canvas><span class="tag mono">Design model</span></div></div>
+  <div class="pin"><div class="frame"><canvas data-seq="B" role="img" aria-label="Rendered design model of JindoBase extending and turning"></canvas><span class="tag mono">Design model</span></div>
+    <div class="says">
+      <p data-at="0,.17"><b>JindoBase</b>Folded, it is 1,300 mm long and 103 mm high.</p>
+      <p data-at=".19,.4"><b>One end slides out</b>By up to 600 mm, to fit the stretcher.</p>
+      <p data-at=".43,.61"><b>About 1,900 mm</b>Fully extended, with a clamp at each end.</p>
+      <p data-at=".86,1.1"><b>Design targets</b>Not measurements. The full-size robot has not been built.</p>
+    </div></div>
 </section>
 
 <!-- 4 · DOCKING — assets C, D -->
@@ -882,13 +949,13 @@ body:has(.drawer.open) .nv-prev{visibility:hidden}
   <div class="ins-foot rv"><button class="ins-open" data-open="d-3d">Open in 3D <i>→</i></button></div>
 </section>
 <section class="sec dark pic" id="structure">
-  <h2 class="rv" style="--i:1">Quiet outside. The work is underneath.</h2>
+  <h2 class="rv" style="--i:1">A clamp at each end. One end slides out.</h2>
   <figure class="pic__f rv"><img src="img/pics/under.webp" alt="Design model: JindoBase extended, both clamps raised, stop button on top" width="2560" height="1280" loading="lazy" decoding="async">
-    <i class="mk" style="left:83.3%;top:37.5%">1</i><i class="mk" style="left:83.3%;top:73%">2</i><i class="mk" style="left:42%;top:45%">3</i><i class="mk" style="left:34.8%;top:40%">4</i><span class="tag mono">Design model</span></figure>
+    <i class="mk" style="left:84.6%;top:36.6%">1</i><i class="mk" style="left:83%;top:65.4%">2</i><i class="mk" style="left:44%;top:54.4%">3</i><i class="mk" style="left:34.6%;top:42%">4</i><span class="tag mono">Design model</span></figure>
   <ol class="keys">
-    <li class="rv"><b>1</b>Jaws meet the bar from below and outside.</li>
-    <li class="rv"><b>2</b>Steering sits right under each clamp.</li>
-    <li class="rv"><b>3</b>One end slides out by up to 600&nbsp;mm to fit the frame.</li>
+    <li class="rv"><b>1</b>The jaws close on the end bar of the bed frame, from below and from outside.</li>
+    <li class="rv"><b>2</b>The driven wheels sit right under each clamp.</li>
+    <li class="rv"><b>3</b>Rails let one end slide out by up to 600&nbsp;mm.</li>
     <li class="rv"><b>4</b>The emergency stop button sits on top.</li>
   </ol>
   <div class="tiles rv"><button class="tile" data-open="d-safe">Safety by design <i>+</i></button></div>
@@ -898,7 +965,7 @@ body:has(.drawer.open) .nv-prev{visibility:hidden}
 
 <!-- 7 · JINDOCLOUD — asset J revealed in tiles, assets I -->
 <section id="cloud">
-  <div class="plan"><iframe class="live" data-src="cloud/embed.html?nointro&focus&v=5" title="A simplified JindoCloud planner running in this page: three floors, four lifts, six robots"></iframe></div>
+  <div class="plan"><iframe class="live" data-src="cloud/embed.html?nointro&focus&v=7" title="A simplified JindoCloud planner running in this page: three floors, four lifts, six robots"></iframe></div>
   <div class="sec dark">
     <div class="cols">
       <div class="l">
@@ -915,22 +982,23 @@ body:has(.drawer.open) .nv-prev{visibility:hidden}
     </div>
     <div class="car" data-car>
       <div class="car-track">
-        <div class="card over"><div class="slot" data-asset="I1"><span>I1 · screen · live map</span></div><div class="cap"><h3>Live map</h3><p>Robots, reserved segments, lift queues.</p></div></div>
-        <div class="card over"><div class="slot" data-asset="I2"><span>I2 · screen · why this route</span></div><div class="cap"><h3>Why this route</h3><p>Every choice is shown with its reason.</p></div></div>
-        <div class="card over"><div class="slot" data-asset="I3"><span>I3 · screen · task timeline</span></div><div class="cap"><h3>Task timeline</h3><p>Each wait is recorded, start to finish.</p></div></div>
-        <div class="card over"><div class="slot" data-asset="I4"><span>I4 · screen · experiments</span></div><div class="cap"><h3>Experiments</h3><p>Central planning against baselines, in simulation.</p></div></div>
+        <div class="card"><div class="slot" data-asset="I1"></div><h3>Live map</h3><p>Where every robot is, and which corridors and lifts are booked.</p></div>
+        <div class="card"><div class="slot" data-asset="I2"></div><h3>Why this route</h3><p>Every choice is shown with its reason.</p></div>
+        <div class="card"><div class="slot" data-asset="I3"></div><h3>Task timeline</h3><p>Each step and each wait is recorded.</p></div>
+        <div class="card"><div class="slot" data-asset="I4"></div><h3>Experiments</h3><p>The same requests, run with our planner and with simpler ones.</p></div>
       </div>
       <div class="car-nav"><span class="dots"><i></i></span><button data-prev aria-label="Previous cards">Previous</button><button data-next aria-label="Next cards">Next</button></div>
     </div>
+    <p class="car-note">Interface designs with made-up data.</p>
     <div class="tiles"><button class="tile" data-open="d-algo">The planner, explained <i>+</i></button><button class="tile" data-open="d-sim">What is simulated <i>+</i></button></div>
     <div class="simx">
-      <div class="rv"><h3>Simulator</h3><p>A simulated hospital with live robots, lifts and a transfer queue.</p>
+      <div class="rv"><h3>Simulator</h3><p>A simulated hospital with moving robots, lifts and a transfer queue.</p>
         <a class="tile blue" href="https://rayatletin.github.io/jindomed-simulator/" target="_blank" rel="noopener">Open the full simulator <i>↗</i></a></div>
       <figure class="rv"><a href="https://rayatletin.github.io/jindomed-simulator/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="img/jindocloud-simulator.webp" alt="JindoCloud simulator: one bed transfer on its way to pickup" width="1600" height="660" loading="lazy" decoding="async"></a>
-        <button class="hs" style="left:44%;top:4.3%" aria-label="Scenarios"><b>1</b><span>Pick a scenario: morning peak, a lift reroute, an emergency.</span></button>
-        <button class="hs" style="left:33.5%;top:61%" aria-label="Progress"><b>2</b><span>Each move goes queued, to pickup, docking, in transit, arrived.</span></button>
+        <button class="hs" style="left:36.6%;top:-1.2%" aria-label="Scenarios"><b>1</b><span>Pick a scenario: morning peak, a lift reroute, an emergency.</span></button>
+        <button class="hs" style="left:22.5%;top:57%" aria-label="Progress"><b>2</b><span>Each move goes queued, to pickup, docking, in transit, arrived.</span></button>
         <button class="hs low" style="left:56%;top:75%" aria-label="Auto dispatch"><b>3</b><span>JindoCloud picks the robot and shows why.</span></button>
-        <button class="hs edge" style="left:93%;top:35%" aria-label="Queue"><b>4</b><span>The live queue of bed moves.</span></button>
+        <button class="hs edge" style="left:98.2%;top:35%" aria-label="Queue"><b>4</b><span>The live queue of bed moves.</span></button>
       </figure>
     </div>
   </div>
@@ -950,6 +1018,7 @@ body:has(.drawer.open) .nv-prev{visibility:hidden}
   <p class="mk-who rv">Nurses, porters and doctors would use it. Hospital management would buy it.</p>
 
   <h3 class="mk-h rv">What else is out there</h3>
+  <p class="mk-swipe" aria-hidden="true">Swipe the table to see more →</p>
   <div class="mk-table rv" role="region" aria-label="Comparison with other approaches" tabindex="0"><table>
     <thead><tr><th></th><th>Moves the bed itself</th><th>Plans lifts and corridors for a fleet</th><th>Uses the hospital's own beds</th></tr></thead>
     <tbody>
@@ -965,8 +1034,8 @@ body:has(.drawer.open) .nv-prev{visibility:hidden}
 
   <h3 class="mk-h rv">What we can show you today</h3>
   <div class="mk-made">
-    <button class="rv" data-open="d-3d"><b>01</b><strong>3D design model</strong><span>Turn it, take it apart, look inside.</span><em>Open the model ↗</em></button>
-    <button class="rv" style="--i:1" data-open="d-app"><b>02</b><strong>Nurse app prototype</strong><span>Covers one request, from ask to arrival.</span><em>About the app ↗</em></button>
+    <button class="rv" data-open="d-3d"><b>01</b><strong>3D design model</strong><span>Turn it, take it apart, look inside.</span><em>Open the model →</em></button>
+    <button class="rv" style="--i:1" data-open="d-app"><b>02</b><strong>Nurse app prototype</strong><span>Covers one request, from ask to arrival.</span><em>See a screen →</em></button>
     <a class="rv" style="--i:2" href="#cloud"><b>03</b><strong>Web simulation</strong><span>JindoCloud books lifts and corridors for six robots.</span><em>Go to JindoCloud →</em></a>
   </div>
   <p class="mk-note rv">All three run on screen. The full-size robot has not been built.</p>
@@ -998,7 +1067,7 @@ body:has(.drawer.open) .nv-prev{visibility:hidden}
       <div class="mo-ask">
         <p class="eyebrow">The ask</p>
         <p class="mo-big">US$6.37M <span>for 12.39%</span></p>
-        <p>US$6,366,037 for 12.39% implies a 2027 post-money valuation of US$51,380,239 in our model. The amount is the average of our modelled 2027 and 2028 annual costs, not the two-year total. A full-size prototype and hospital pilots come first. They are not in this amount and still have to be costed.</p>
+        <p>US$6,366,037 for 12.39% implies a 2027 post-money valuation of US$51,380,239 in our model. The amount is the average of our modelled 2027 and 2028 annual costs, not the two-year total. A full-size prototype and hospital pilots come first. They are not in this amount and still have to be costed, so any delay moves the whole forecast.</p>
         <p class="mo-split">How those planned costs split in our model.</p>
         <div class="mo-funds" role="list"></div>
         <p class="mo-fd" aria-live="polite"></p>
@@ -1009,7 +1078,7 @@ body:has(.drawer.open) .nv-prev{visibility:hidden}
 </section>
 
 <!-- 9 · NUMBERS + 10 · TEAM -->
-<section class="sec" id="team">
+<section class="sec" id="people">
   <div class="team-head">
     <h2 class="rv">Five students.</h2>
     <p class="body rv" style="--i:1">Conrad Challenge 2026–2027, Cyber-Technology &amp; Security.</p>
@@ -1095,9 +1164,9 @@ body:has(.drawer.open) .nv-prev{visibility:hidden}
       <details><summary>What have you made so far?</summary><p>A 3D design model of the robot, a clickable prototype of the nurse app, and a web simulation of the planner. The full-size robot has not been built, and nothing has been tested in a hospital.</p></details>
       <details><summary>Does it work with every stretcher?</summary><p>No. It is designed for profiled stretcher types: models whose frame has been measured and recorded. Fitting under a bed does not mean the clamps can hold it, and holding has not been tested.</p></details>
       <details><summary>Is the planner a new algorithm?</summary><p>No. Each part is a published method. Our work is combining them for a hospital, with lifts and corridors as bookable resources.</p></details>
-      <details><summary>Where do the results come from?</summary><p>This website shows no performance results. The simulation results in our Innovation Brief come from our own simulator with assumed demand. They are not hospital measurements.</p></details>
+      <details><summary>Where do the results come from?</summary><p>This website shows no performance results. Results in our submission come from our own simulator with assumed demand. They are not hospital measurements.</p></details>
       <details><summary>Who decides clinical matters?</summary><p>People do. The app asks a nurse to confirm clinical points and never chooses them.</p></details>
-      <details><summary>Was AI used?</summary><p>Yes. Claude (Anthropic) helped with code and text drafts. OpenAI Codex helped with the 3D model, render scripts and the display animations. Materials use the lizi-pbr-skill material workflow. Every tool is listed in our references.</p></details>
+      <details><summary>Was AI used?</summary><p>Yes. Claude (Anthropic) helped with code and text drafts. OpenAI Codex helped with the 3D model, render scripts and the display animations. Materials use the lizi-pbr-skill material workflow. The full list goes in with our submission.</p></details>
     </div></div>
   </div>
 </section>
@@ -1107,14 +1176,15 @@ body:has(.drawer.open) .nv-prev{visibility:hidden}
   <div class="contact__card">
     <div>
       <h2 class="display">About us<span class="dot">.</span></h2>
-      <p>JindoMed is a student team entering the Conrad Challenge 2026–2027, Cyber-Technology and Security.</p>
+      <p>JindoMed is a student team entering the Conrad Challenge 2026–2027, Cyber-Technology &amp; Security.</p>
       <p id="mail" hidden></p>
     </div>
     <div class="contact__note">
       <p class="label">What you are looking at</p>
-      <p>JindoBase is a design model. The full-size robot has not been built, and nothing has been tested in a hospital. Robot and hospital pictures are computer renders. We used AI tools: Claude (Anthropic) for code and text drafts, and OpenAI Codex for the 3D model, render scripts and display animations, with the lizi-pbr-skill material workflow. They are listed in our reference list.</p>
+      <p>JindoBase is a design model. The full-size robot has not been built, and nothing has been tested in a hospital. Robot and hospital pictures are computer renders. We used AI tools: Claude (Anthropic) for code and text drafts, and OpenAI Codex for the 3D model, render scripts and display animations, with the lizi-pbr-skill material workflow. The full list goes in with our submission.</p>
     </div>
   </div>
+  <figure class="contact__p"><img src="img/pics/about.webp" alt="Rendered hospital: JindoBase extended under a stretcher" width="1600" height="720" loading="lazy" decoding="async"><figcaption>Design model</figcaption></figure>
   <div class="docs" id="docs" hidden>
     <p class="label">Read more</p>
     <div class="docs__list"></div>
@@ -1127,7 +1197,7 @@ body:has(.drawer.open) .nv-prev{visibility:hidden}
 
 <div class="atlas atlas--drawers">
 <!-- drawers -->
-<div class="drawer drawer--3d" id="d-3d"><div class="scrim" data-close></div><div class="panel" role="dialog" aria-modal="true" aria-label="JindoBase 3D design model" tabindex="-1"><button class="x" data-close>Close ×</button><iframe data-src="visor/inspect.html?full&amp;v=5" title="JindoBase 3D design model: assembled, see-through and exploded views, with a parts list"></iframe></div></div>
+<div class="drawer drawer--3d" id="d-3d"><div class="scrim" data-close></div><div class="panel" role="dialog" aria-modal="true" aria-label="JindoBase 3D design model" tabindex="-1"><button class="x" data-close>Close ×</button><iframe data-src="visor/inspect.html?full&amp;v=6" title="JindoBase 3D design model: assembled, see-through and exploded views, with a parts list"></iframe></div></div>
 <div class="drawer drawer--wide" id="d-faces"><div class="scrim" data-close></div><div class="panel" role="dialog" aria-modal="true" aria-labelledby="d-faces-t" tabindex="-1"><button class="x" data-close>Close ×</button><h3 id="d-faces-t">One screen, three signals.</h3><p>Preview the 4.58-inch display on the front of JindoBase.</p>
   <div class="car" data-car>
     <div class="car-track">
@@ -1152,27 +1222,27 @@ body:has(.drawer.open) .nv-prev{visibility:hidden}
     <div class="car-nav"><span class="dots"><i></i></span><button data-prev aria-label="Previous signal">Previous</button><button data-next aria-label="Next signal">Next</button></div>
   </div>
 </div></div>
-<div class="drawer" id="d-dock"><div class="scrim" data-close></div><div class="panel" role="dialog" aria-modal="true" aria-labelledby="d-dock-t" tabindex="-1"><button class="x" data-close>Close ×</button><h3 id="d-dock-t">How it holds the bed.</h3><p>The robot is designed to line up under the frame and extend by up to 600 mm, until both clamp posts are just outside the two end cross-bars. The posts rise, then close inward.</p><p>A padded L-shaped jaw closes against the side of each bar. A V-shaped seat meets the bar from below. The bed&rsquo;s castors keep carrying the weight.</p><p>The model shows first contact only. Grip strength still needs a physical test.</p><p>Design target: the clamps stay closed if power is lost, and staff can release them by hand. The lock and the release are not designed in detail yet.</p></div></div>
+<div class="drawer" id="d-dock"><div class="scrim" data-close></div><div class="panel" role="dialog" aria-modal="true" aria-labelledby="d-dock-t" tabindex="-1"><button class="x" data-close>Close ×</button><h3 id="d-dock-t">How it holds the bed.</h3><img src="img/pics/clamp.webp" alt="Design model: the clamp of JindoBase, raised from the robot and closed on the end of the bed frame" width="1200" height="840" loading="lazy" decoding="async"><p>The robot is designed to line up under the frame and extend by up to 600 mm, until both clamp posts are just outside the two end cross-bars. The posts rise, then close inward.</p><p>A padded L-shaped jaw closes against the side of each bar. A V-shaped seat meets the bar from below. The bed&rsquo;s castors keep carrying the weight.</p><p>The model shows first contact only. Grip strength still needs a physical test.</p><p>Design target: the clamps stay closed if power is lost, and staff can release them by hand. The lock and the release are not designed in detail yet.</p></div></div>
 <div class="drawer" id="d-safe"><div class="scrim" data-close></div><div class="panel" role="dialog" aria-modal="true" aria-labelledby="d-safe-t" tabindex="-1"><button class="x" data-close>Close ×</button><h3 id="d-safe-t">Safety by design.</h3><p>Stopping and taking over are separate functions: emergency stop, protective stop, pause, manual take-over and release.</p><p>If the robot meets an obstacle, it is designed to stop locally. JindoCloud then holds it or plans another route.</p><p>If the network fails, the robot must still detect obstacles and stop on its own. That has not been tested yet. Driving around a temporary obstacle inside a cleared segment is a plan, not something we have built.</p><p>These are design targets and have not been verified.</p></div></div>
-<div class="drawer" id="d-app"><div class="scrim" data-close></div><div class="panel" role="dialog" aria-modal="true" aria-labelledby="d-app-t" tabindex="-1"><button class="x" data-close>Close ×</button><h3 id="d-app-t">The nurse app.</h3><p>A clickable prototype, not connected to a robot or a hospital.</p><p>Staff enter the bed ID, destination and priority, without a patient name. They confirm that the patient is ready and the brakes are released, approve the departure, follow the location and arrival time, and accept the handover.</p></div></div>
-<div class="drawer" id="d-algo"><div class="scrim" data-close></div><div class="panel" role="dialog" aria-modal="true" aria-labelledby="d-algo-t" tabindex="-1"><button class="x" data-close>Close ×</button><h3 id="d-algo-t">The planner, explained.</h3><p>Urgent requests come first. The Hungarian algorithm pairs the remaining jobs with eligible robots, taking bed type and availability into account.</p><p>Space-time A* looks for a path and a time slot. Corridors and junctions are reserved over a rolling window, and plans are updated as traffic changes. Before each segment the robot asks for clearance.</p><p>Estimated crowding and lift queues feed into the travel time. Cameras are read-only.</p><p>Each part is a published method. We do not claim a new algorithm.</p></div></div>
-<div class="drawer" id="d-sim"><div class="scrim" data-close></div><div class="panel" role="dialog" aria-modal="true" aria-labelledby="d-sim-t" tabindex="-1"><button class="x" data-close>Close ×</button><h3 id="d-sim-t">What is simulated.</h3><p>The planner on this page is a simplified version: three floors, four bed lifts, six robots. It shows how routes and lifts are booked. It is not the source of the results in our Innovation Brief.</p><p>The full simulator is a separate web page. In both, demand, lift traffic and timings are assumptions, not hospital data.</p></div></div>
+<div class="drawer" id="d-app"><div class="scrim" data-close></div><div class="panel" role="dialog" aria-modal="true" aria-labelledby="d-app-t" tabindex="-1"><button class="x" data-close>Close ×</button><h3 id="d-app-t">The nurse app.</h3><img src="img/pics/app.webp" alt="Nurse app prototype: three bed requests and a readiness check before departure" width="772" height="730" loading="lazy" decoding="async"><p>A clickable prototype, not connected to a robot or a hospital. The data in the picture are made up.</p><p>Staff enter the bed ID, destination and priority, without a patient name. They confirm that the patient is ready and the brakes are released, approve the departure, follow the location and arrival time, and accept the handover.</p></div></div>
+<div class="drawer" id="d-algo"><div class="scrim" data-close></div><div class="panel" role="dialog" aria-modal="true" aria-labelledby="d-algo-t" tabindex="-1"><button class="x" data-close>Close ×</button><h3 id="d-algo-t">The planner, explained.</h3><p>JindoCloud is designed to take urgent requests first. The Hungarian algorithm then pairs the remaining jobs with eligible robots, taking bed type and availability into account.</p><p>Space-time A* looks for a path and a time slot. Corridors and junctions are to be reserved over a rolling window, and plans updated as traffic changes. Before each segment the robot is to ask for clearance.</p><p>Estimated crowding and lift queues are meant to feed into the travel time.</p><p>Each part is a published method. We do not claim a new algorithm.</p></div></div>
+<div class="drawer" id="d-sim"><div class="scrim" data-close></div><div class="panel" role="dialog" aria-modal="true" aria-labelledby="d-sim-t" tabindex="-1"><button class="x" data-close>Close ×</button><h3 id="d-sim-t">What is simulated.</h3><p>The planner on this page is a simplified version: three floors, four bed lifts, six robots. It shows how routes and lifts are booked. It is not the source of the results in our submission.</p><p>The full simulator is a separate web page. In both, demand, lift traffic and timings are assumptions, not hospital data.</p></div></div>
 
 </div>
 
-<script src="js/clips.js?v=s1"></script>
-<script src="js/blur.js?v=s1"></script>
-<script src="js/load.js?v=s1"></script>
-<script src="js/reel.js?v=s1"></script>
-<script src="js/opening.gain.js?v=2"></script>
-<script src="js/opening.js?v=s1"></script>
+<script src="js/blur.js?v=s4"></script>
+<script src="js/load.js?v=s4"></script>
+<script src="js/opening.gain.js?v=s4"></script>
+<script src="js/opening.js?v=s4"></script>
+<script src="js/clips.js?v=s4"></script>
+<script src="js/reel.js?v=s4"></script>
 <script src="js/content.js?v=4"></script>
-<script src="js/content-fill.js?v=s1"></script>
+<script src="js/content-fill.js?v=s4"></script>
 <script src="vendor/gsap.min.js"></script>
 <script src="vendor/ScrollTrigger.min.js"></script>
-<script src="js/site.js?v=s1"></script>
-<script src="js/atlas.js?v=s1"></script>
-<script src="js/money.js?v=r9"></script>
-<script src="js/nav-variants.js?v=s1"></script>
+<script src="js/site.js?v=s4"></script>
+<script src="js/atlas.js?v=s4"></script>
+<script src="js/money.js?v=s4"></script>
+<script src="js/nav-variants.js?v=s4"></script>
 </body>
 </html>

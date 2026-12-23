@@ -84,7 +84,7 @@ a{color:inherit}
 .chip b{display:block;font:600 13px var(--sans);color:var(--ink);letter-spacing:-.005em}
 .chip i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--blue);margin-right:7px;vertical-align:1px}
 .chip.urgent i{background:var(--red)}
-.chip::after{content:"";position:absolute;left:18px;bottom:-5px;width:10px;height:10px;background:inherit;transform:rotate(45deg)}
+.chip::after{content:"";position:absolute;left:var(--tip,18px);bottom:-5px;width:10px;height:10px;background:inherit;transform:rotate(45deg)}
 .alt{position:absolute;left:0;top:0;white-space:nowrap;padding:4px 8px;border-radius:6px;font:500 10.5px/1.2 var(--mono);letter-spacing:.04em;background:#fff;color:var(--mist-deep);box-shadow:0 0 0 1px var(--line);opacity:0;transition:opacity .3s,color .3s,background .3s}
 .alt.show{opacity:1}
 .alt.win{background:var(--blue);color:#fff;box-shadow:none}
@@ -123,3 +123,5 @@ a{color:inherit}
   .intro{display:none}
   .rv{opacity:1;transform:none}
 }
+
+.chip.busy{z-index:3;background:#0A2350;color:#c9d3e4}.chip.busy b{color:#fff}

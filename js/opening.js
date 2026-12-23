@@ -66,15 +66,20 @@
     NAMES.forEach((_, i) => { tex[i] = gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, tex[i]); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, 1, 1, 0, gl.RGB, gl.UNSIGNED_BYTE, new Uint8Array(3)); });
   }
   const born = NAMES.map(() => Infinity);
+  const TINY = window.JINDO_TINY || {}, tiny = async (n) => { const im = new Image(); im.src = 'data:image/webp;base64,' + TINY[n]; await im.decode(); return window.createImageBitmap && !disk ? createImageBitmap(im, { colorSpaceConversion: 'none', premultiplyAlpha: 'none' }) : im; };
   async function load() {
-    const put = async (i) => {
-      const im = await picture(NAMES[i]).catch(() => null); if (!im || !im.width) return;
+    const sharp = new Set();
+    const put = async (i, small) => {
+      const im = await (small ? tiny : picture)(NAMES[i]).catch(() => null); if (!im || !im.width) return;
+      if (small && sharp.has(i)) return; if (!small) sharp.add(i);
       gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, tex[i]);
       gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL, gl.NONE);
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, im); if (im.close) im.close();
       for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
       born[i] = performance.now(); wake();
     };
+    // small versions of all lamps travel with the script, so the light can come on at once; the sharp ones replace them one by one
+    if (Object.keys(TINY).length === N) Promise.all(NAMES.map((_, i) => put(i, true))).then(() => { if (!t0) t0 = performance.now(); if (!t1) t1 = t0 + 250; wake(); });
     await Promise.all([put(0), put(N - 1)]); if (!t0) t0 = performance.now();
     await Promise.all(NAMES.map((_, i) => i && i < N - 1 ? put(i) : 0)); if (!t1) t1 = Math.max(performance.now(), t0 + 1000); wake(); dispatchEvent(new Event('jindo:lamps'));
   }
@@ -133,6 +138,7 @@
       if (e.detail === 'story') { if (!lit) { lit = true; load(); } }
       else if (lit && t1) { lit = false; tex.forEach((x, i) => { gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, x); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, 1, 1, 0, gl.RGB, gl.UNSIGNED_BYTE, new Uint8Array(3)); }); }
     });
+    if (/^$|^#(story|top|open|film)$/.test(location.hash)) { lit = true; load(); }                 // chapter 01 is opening: do not wait for the other scripts
     cv.addEventListener('webglcontextlost', (e) => { e.preventDefault(); prog = null; }); cv.addEventListener('webglcontextrestored', () => { build(); load(); });
   }
   wake();

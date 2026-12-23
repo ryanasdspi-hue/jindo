@@ -58,6 +58,9 @@
     requestAnimationFrame(() => f.classList.add('on'));
   }   // inside the main site: show the finished picture at once
 
+  // narrow screens: tell the page around this one how tall the planner is, so that nothing is cut off
+  if (parent !== window) { const tall = () => { try { parent.postMessage({ jindoHeight: innerWidth <= 900 ? Math.ceil(q('#hero').getBoundingClientRect().height) : 0 }, '*'); } catch (e) {} }; new ResizeObserver(tall).observe(q('#hero')); addEventListener('resize', tall); }
+
   /* ---------- nav ---------- */
   ScrollTrigger.create({ start: 40, onUpdate: (s) => q('#nav').classList.toggle('scrolled', s.scroll() > 40) });
 

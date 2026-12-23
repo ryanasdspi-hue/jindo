@@ -39,16 +39,16 @@ window.JindoLoad = (() => {
 
   /* ---- pages inside the page: load again until the page inside says it is there ---- */
   function frame(f, there) {
-    let k = 0; const src = f.dataset.src;
-    const ok = () => { try { return there(f.contentWindow); } catch (e) { return false; } };
-    const go = () => { f.src = src + (k ? (src.includes('?') ? '&' : '?') + 'try=' + k : ''); setTimeout(() => { if (!ok() && ++k < 5) go(); }, 15000 + 8000 * k); };
+    let k = 0; const src = f.dataset.src;                // every try is a new frame: changing the address of an old one would add a step to the history
+    const ok = () => { if (location.protocol === 'file:') return true; try { return there(f.contentWindow); } catch (e) { return false; } };
+    const go = () => { const n = f.cloneNode(); n.src = src + (k ? (src.includes('?') ? '&' : '?') + 'try=' + k : ''); f.replaceWith(n); f = n; setTimeout(() => { if (!ok() && ++k < 5) go(); }, 15000 + 8000 * k); };
     go();
   }
 
   /* ---- chapters: js/nav-variants.js says which one is open ---- */
   const LATER = {                                        // the first things a chapter shows
     robot: ['img/pics/dock.webp', 'img/inside-explode.webp', 'img/pics/under.webp'],
-    cloud: ['cloud/embed.html?nointro&focus&v=5', 'cloud/css/site.css?v=5', 'cloud/js/planner.js', 'cloud/js/map.js?v=r4', 'cloud/js/site.js?v=r5'],
+    cloud: ['cloud/embed.html?nointro&focus&v=7', 'cloud/css/site.css?v=6', 'cloud/js/planner.js', 'cloud/js/map.js?v=r7', 'cloud/js/site.js?v=r7'],
     team: ['img/team/group-2s.webp', 'img/pics/transfer.webp'],
   };
   const ORDER = ['story', 'robot', 'cloud', 'team', 'contact'], fetched = new Set();
