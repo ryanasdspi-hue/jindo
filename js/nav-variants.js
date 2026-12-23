@@ -6,9 +6,9 @@
 
   const CH = [
     { id: 'story', n: '01', t: 'How it works', sel: ['#open', '#film'], img: 'film/f/0072.webp', line: 'How one transfer is meant to work, from the request to arrival. A scroll story.' },
-    { id: 'robot', n: '02', t: 'The robot', sel: ['#seqB', '#dock', '#inside', '#structure', '#face'], img: 'img/pics/dock-s.webp', line: 'JindoBase, the design model.' },
-    { id: 'cloud', n: '03', t: 'JindoCloud', sel: ['#cloud'], img: 'film/f/0324.webp', line: 'The planner, live in your browser.' },
-    { id: 'team', n: '04', t: 'Market and team', sel: ['#market', '#people', '.film-cta', '#specs', '#faq'], img: 'img/team/group-2s.webp', line: 'Who would buy it, what else exists, the plan, and the people behind it.' },
+    { id: 'robot', n: '02', t: 'The robot', s: 'Robot', sel: ['#seqB', '#dock', '#inside', '#structure', '#face'], img: 'img/pics/dock-s.webp', line: 'JindoBase, the design model.' },
+    { id: 'cloud', n: '03', t: 'JindoCloud', s: 'Cloud', sel: ['#cloud'], img: 'film/f/0324.webp', line: 'The planner, live in your browser.' },
+    { id: 'team', n: '04', t: 'Market and team', s: 'Market', sel: ['#market', '#people', '.film-cta', '#specs', '#faq'], img: 'img/team/group-2s.webp', line: 'Who would buy it, what else exists, the plan, and the people behind it.' },
     { id: 'contact', n: '05', t: 'About', sel: ['#contact'], img: 'img/pics/transfer.webp', line: '' },
   ];
   const WORD = ['one', 'two', 'three', 'four', 'five'];
@@ -29,7 +29,9 @@
   .nv-next.show{opacity:1;pointer-events:auto;transform:none}
   html.nv-c #nav{display:none!important}
   html.nv-c #rail{top:96px}
-  @media (max-width:820px){.nv-bar{overflow-x:auto;padding:0 12px}.nv-bar img{margin-right:10px}.nv-bar .nv-count{display:none}.nv-bar button{padding:9px 11px;font-size:13px}}
+  @media (max-width:820px){.nv-bar{overflow-x:auto;padding:0 12px}.nv-bar img{margin-right:10px}.nv-bar .nv-count{display:none}.nv-bar button{padding:9px 11px;font-size:13px}.nv-bar button b{display:none}}
+  .nv-bar .sh{display:none}
+  @media (max-width:640px){.nv-bar{justify-content:space-between;gap:0;padding:0 10px}.nv-bar img{display:none}.nv-bar button{padding:10px clamp(6px,2.4vw,16px);font-size:clamp(12px,3.6vw,15px)}.nv-bar .lg{display:none}.nv-bar .sh{display:inline}}
   .nv-next{display:none!important}
   /* shared buttons */
   .nv-btn{--bg:#063170;display:inline-flex;align-items:center;gap:14px;font:500 16px Inter,system-ui,sans-serif;color:#fff;background:var(--bg);border:0;border-radius:999px;padding:8px 8px 8px 26px;cursor:pointer;transition:background .3s,transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s;box-shadow:0 10px 26px rgba(6,49,112,.18)}
@@ -184,7 +186,7 @@
   function bar() {
     const b = document.createElement('div'); b.className = 'nv-bar';
     const l = logo(); l.onclick = () => go(CH[0].id); b.appendChild(l);
-    CH.forEach((c) => { const t = document.createElement('button'); t.dataset.ch = c.id; t.innerHTML = `<b>${c.n}</b>${c.t}`; t.onclick = () => go(c.id); b.appendChild(t); });
+    CH.forEach((c) => { const t = document.createElement('button'); t.dataset.ch = c.id; t.setAttribute('aria-label', c.t); t.innerHTML = `<b>${c.n}</b>` + (c.s ? `<span class="lg">${c.t}</span><span class="sh">${c.s}</span>` : c.t); t.onclick = () => go(c.id); b.appendChild(t); });
     const n = document.createElement('span'); n.className = 'nv-count'; b.appendChild(n);
     const p = document.createElement('i'); p.className = 'nv-prog';
     document.body.appendChild(b); document.body.appendChild(p);
