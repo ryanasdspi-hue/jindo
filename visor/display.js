@@ -36,18 +36,14 @@
     }
     if(mode==='smile'){
       const u=s.waiting===true&&Number.isFinite(seconds)?Math.sin(seconds*Math.PI/2.4):0;
-      // Retain the smile used in the film. Waiting moves it by at most 5 px.
+      // Two simple crescent eyes, as in the earlier film renders. Waiting moves them by at most 5 px.
       c.translate(30.46,-.1-5*u);
       for(const sign of [-1,1]){
         c.save();c.scale(sign,1);c.translate(175,0);
         c.beginPath();c.moveTo(-60,-10);c.bezierCurveTo(-37,-76,37,-76,60,-10);
-        c.strokeStyle='#60decc';c.lineWidth=30;c.stroke();
-        c.lineCap='butt';
-        for (let x of [78,104])line([[x,45],[x+13,71]],'#f678b2',10);
+        c.strokeStyle='#f0faff';c.lineWidth=26;c.stroke();
         c.restore();
       }
-      c.fillStyle='#f678b2';c.beginPath();c.ellipse(0,20.5,46.4,48.7,0,0,Math.PI);c.fill();
-      c.fillStyle='#fce2ee';c.beginPath();c.ellipse(0,52.7,22.5,9,0,0,Math.PI*2);c.fill();
     }else if(mode==='charging'){
       const n=cells(s.battery);
       line([[-284,-104],[-367,13],[-309,13],[-333,100],[-232,-25],[-292,-25],[-262,-104]],'#ffd470',0,true);

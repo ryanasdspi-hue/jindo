@@ -10,7 +10,7 @@
      seq: { dir, count, ext, pad }  ->  dir/0000.webp … ; add dirV for the portrait set. */
   const ASSETS = {
     seq: { B: { dir: 'img/atlas/b', count: 160, ext: 'webp', pad: 4, face: true }, E: { dir: 'img/atlas/e', count: 4, ext: 'webp', pad: 4 }, G: { dir: 'img/atlas/g', count: 60, ext: 'webp', pad: 4, bg: '#000', face: true }, K: { dir: 'img/atlas/k2', count: 60, ext: 'webp', pad: 4, bg: '#000', face: true } },
-    img: { A: 'img/atlas/a/still.webp', L1: 'img/atlas/fill/l1.webp', L2: 'img/atlas/fill/l2.webp', L3: 'img/atlas/fill/l3.webp', L4: 'img/atlas/fill/l4.webp', M: 'img/atlas/fill/m2.webp', C1: 'img/atlas/white/c1.webp', C2: 'img/atlas/white/c2.webp', C3: 'img/atlas/white/c3.webp', D1: 'img/atlas/white/d1.webp', D2: 'img/atlas/white/d2.webp', F1: 'img/atlas/fill/f1b.webp', F2: 'img/atlas/fill/f2.webp', F3: 'img/atlas/fill/f3.webp', F4: 'img/atlas/fill/f4b.webp', F5: 'img/atlas/fill/f5b.webp', A2: 'img/atlas/b/0118.webp', I1: 'img/atlas/ui/i1.svg', I2: 'img/atlas/ui/i2.svg', I3: 'img/atlas/ui/i3.svg', I4: 'img/atlas/ui/i4.svg' },          // 'A': 'img/atlas/a.mp4', 'L1': 'img/atlas/l1.webp', …
+    img: { A: 'img/atlas/a/still.webp', L1: 'img/atlas/fill/l1.webp', L2: 'img/atlas/fill/l2.webp', L3: 'img/atlas/fill/l3.webp', L4: 'img/atlas/fill/l4.webp', M: 'img/atlas/fill/m2.webp', C1: 'img/atlas/white/c1.webp', C2: 'img/atlas/white/c2.webp', C3: 'img/atlas/white/c3.webp', D1: 'img/atlas/white/d1.webp', D2: 'img/atlas/white/d2.webp', F1: 'img/atlas/fill/f1b.webp', F2: 'img/atlas/fill/f2.webp', F3: 'img/atlas/fill/f3.webp', F4: 'img/atlas/fill/f4b.webp', F5: 'img/atlas/fill/f5b.webp', A2: 'img/atlas/b/0118.webp', I1: 'img/atlas/ui/i1.svg', I2: 'img/atlas/ui/i2.svg', I3: 'img/atlas/ui/i3.svg', I4: 'img/atlas/ui/i4.svg?v=2' },          // 'A': 'img/atlas/a.mp4', 'L1': 'img/atlas/l1.webp', …
     // stills that show the robot's face: the live display is drawn onto them (map: facemap.json entry)
     face: { M: { map: ['stills', 'M'] }, F4: { map: ['stills', 'F4'] }, F5: { map: ['stills', 'M'], img: 'M', crop: [0.6, 0.5, 0.98, 1] }, A2: { map: ['B', 118], blackout: true } },
     mosaic: 'img/atlas/fill/j.webp'      // 'img/atlas/j.webp'
@@ -174,7 +174,7 @@
   const prog = (el) => { const r = el.getBoundingClientRect(), span = r.height - innerHeight; return span > 0 ? clamp(-r.top / span) : 0; };
   const scenes = [
     { el: $('#story'), v: 0, run(p) { const st = $('#strip'), w = st.scrollWidth, end = innerWidth - w - innerWidth * .08; st.style.transform = `translate3d(${lerp(innerWidth * .78, end, ss(0, .86, p))}px,-50%,0)`; $('#closing').classList.toggle('on', p > .8); } },
-    { el: $('#seqB'), v: 0, run(p) { seqs.B.draw(clamp(p / .84)); const t = ss(.86, 1, p), f = $('#seqB .frame'); f.style.clipPath = `inset(${t * 22}% ${t * 52}% ${t * 22}% ${t * 4}%)`; f.style.transform = `scale(${1 - t * .12})`; } },
+    { el: $('#seqB'), v: 0, run(p) { seqs.B.draw(clamp(p / .96)); } },
     { el: $('#seqE'), v: 0, n: 0, mode: '', run(p) { const m = p < .22 ? 'assembly' : p < .58 ? 'xray' : 'explode', f = $('#seqE iframe'); if (m !== this.mode) { this.mode = m; $$('#seqE .modes span').forEach((e) => e.classList.toggle('on', e.dataset.m === m)); this.n = 0; } if (f && f.contentWindow && f.src && this.n++ % 20 === 0) f.contentWindow.postMessage({ jindoMode: m }, '*'); } },
     { el: $('#seqG'), v: 0, run(p) { seqs.G.draw(p); const d = ss(.1, .9, p) * innerHeight * .035; $('#seqG .eyebrow').style.opacity = 1 - ss(.05, .3, p); $('#seqG .big.a').style.transform = `translate3d(0,${-d}px,0)`; $('#seqG .big.b').style.transform = `translate3d(0,${d}px,0)`; } },
     { el: $('#cloud .mos') || $('#cloud .plan'), v: 0, run(p) { mos(p); } },
@@ -197,6 +197,7 @@
     const tr = $('.car-track', c), dot = $('.dots i', c), step = () => ($('.card', tr).offsetWidth + 6);
     $('[data-prev]', c).onclick = () => tr.scrollBy({ left: -step(), behavior: reduce ? 'auto' : 'smooth' });
     $('[data-next]', c).onclick = () => tr.scrollBy({ left: step(), behavior: reduce ? 'auto' : 'smooth' });
+    const fits = () => { $('.car-nav', c).style.visibility = tr.scrollWidth - tr.clientWidth > 2 ? '' : 'hidden'; }; new ResizeObserver(fits).observe(tr);   // all cards already on screen: no Previous/Next
     tr.addEventListener('scroll', () => { const m = tr.scrollWidth - tr.clientWidth; dot.style.transform = `translateX(${m > 0 ? tr.scrollLeft / m * 96 : 0}px)`; }, { passive: true });
   });
 

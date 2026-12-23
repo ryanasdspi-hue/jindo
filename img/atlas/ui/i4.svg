@@ -18,11 +18,11 @@
 <rect x='56' y='535' width='788' height='360' rx='6' fill='#1F2125' stroke='#2E3137'/>
 <text x='84' y='572' font-family='IBM Plex Mono,Menlo,monospace' font-size='17' fill='#8C8F96' text-anchor='start' font-weight='400'>Urgent wait, by method</text>
 <text x='84' y='620' font-family='Inter,Helvetica,Arial,sans-serif' font-size='25' fill='#ECECEA' text-anchor='start' font-weight='400'>Central planning</text>
-<rect x='84' y='636' width='250' height='18' rx='9' fill='#2275D1'/>
+<rect x='84' y='636' width='470' height='18' rx='9' fill='#2275D1'/>
 <text x='84' y='706' font-family='Inter,Helvetica,Arial,sans-serif' font-size='25' fill='#ECECEA' text-anchor='start' font-weight='400'>Baseline A</text>
 <rect x='84' y='722' width='470' height='18' rx='9' fill='#2E3137'/>
 <text x='84' y='792' font-family='Inter,Helvetica,Arial,sans-serif' font-size='25' fill='#ECECEA' text-anchor='start' font-weight='400'>Baseline B</text>
-<rect x='84' y='808' width='560' height='18' rx='9' fill='#2E3137'/>
-<text x='84' y='872' font-family='Inter,Helvetica,Arial,sans-serif' font-size='19' fill='#8C8F96' text-anchor='start' font-weight='400'>Bars show layout only. Results are reported in the brief, with their limits.</text>
+<rect x='84' y='808' width='470' height='18' rx='9' fill='#2E3137'/>
+<text x='84' y='872' font-family='Inter,Helvetica,Arial,sans-serif' font-size='19' fill='#8C8F96' text-anchor='start' font-weight='400'>Layout only, so all bars are the same length. No results are shown here.</text>
 <text x='56' y='950' font-family='IBM Plex Mono,Menlo,monospace' font-size='15' fill='#8C8F96' letter-spacing='1'>INTERFACE DESIGN · ILLUSTRATIVE DATA</text>
 </svg>

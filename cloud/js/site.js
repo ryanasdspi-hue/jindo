@@ -1,5 +1,5 @@
 /* Page motion: intro heartbeat, hero build, headline that follows the live planner,
-   the face that watches the pointer, scroll reveals. GSAP + ScrollTrigger. */
+   the steady smile, scroll reveals. GSAP + ScrollTrigger. */
 (function () {
   gsap.registerPlugin(ScrollTrigger);
   const M = window.JindoMap, q = (s, r) => (r || document).querySelector(s), qa = (s, r) => [...(r || document).querySelectorAll(s)];
@@ -69,19 +69,11 @@
   qa('.rv').forEach((el) => gsap.to(el, { opacity: 1, y: 0, duration: 1.1, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 86%' } }));
   qa('.num').forEach((el) => { const o = { v: 0 }; gsap.to(o, { v: +el.dataset.to, duration: 1.6, ease: 'power2.out', onUpdate: () => (el.textContent = Math.round(o.v)), scrollTrigger: { trigger: el, start: 'top 88%' } }); });
 
-  /* ---------- the face: drives in, blinks, watches the pointer ---------- */
+  /* ---------- the face: drives in and keeps one steady smile (see DISPLAY.md) ---------- */
   const eyes = q('#eyes'), body = q('#faceBody'), stageEl = q('#faceStage');
   if (eyes) {
     gsap.from(body, { x: 520, opacity: 0, duration: 1.6, ease: 'power3.out', scrollTrigger: { trigger: stageEl, start: 'top 78%' } });
     gsap.from('#bar', { scaleX: 0, transformOrigin: '50% 50%', duration: 0.9, delay: 0.9, ease: 'power2.out', scrollTrigger: { trigger: stageEl, start: 'top 78%' } });
-    gsap.set('.eye', { transformOrigin: '50% 80%' });
-    const blink = () => { gsap.to('.eye', { scaleY: 0.08, duration: 0.07, yoyo: true, repeat: 1, ease: 'power1.in' }); gsap.delayedCall(2.4 + Math.random() * 3, blink); };
-    gsap.delayedCall(2, blink);
-    const ex = gsap.quickTo(eyes, 'x', { duration: 0.5, ease: 'power3.out' }), ey = gsap.quickTo(eyes, 'y', { duration: 0.5, ease: 'power3.out' });
-    window.addEventListener('pointermove', (e) => {
-      const r = stageEl.getBoundingClientRect(), dx = (e.clientX - (r.left + r.width / 2)) / (window.innerWidth / 2), dy = (e.clientY - (r.top + r.height * 0.55)) / (window.innerHeight / 2);
-      ex(gsap.utils.clamp(-1, 1, dx) * 46); ey(gsap.utils.clamp(-1, 1, dy) * 12);
-    });
     gsap.to('#bar', { opacity: 0.62, duration: 1.3, yoyo: true, repeat: -1, ease: 'sine.inOut' });
   }
 

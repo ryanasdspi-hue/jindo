@@ -3,15 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Jindo | Hospital bed transfers, planned as one</title>
+<title>JindoMed | A robot and a planner for hospital bed transfers</title>
 <meta name="description" content="Jindo is a student design for hospital bed transfers: JindoBase, a low robot designed to grip and move profiled stretcher types, and JindoCloud, the scheduler that decides who goes, which way, and when.">
 <link rel="preload" href="fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/playfair-display-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/ibm-plex-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/site.css?v=m3">
+<link rel="preload" href="open/smile.webp?v=2" as="fetch" crossorigin="anonymous" fetchpriority="high">
+<link rel="stylesheet" href="css/site.css?v=m4">
 <script>document.documentElement.classList.add("js")</script>
 <link rel="stylesheet" href="css/atlas.css?v=m1">
-<link rel="stylesheet" href="css/merged.css?v=r4">
+<link rel="stylesheet" href="css/merged.css?v=r15">
 </head>
 <body class="on-film">
 
@@ -21,7 +22,7 @@
     <a href="#seqB">Robot</a>
     <a href="#cloud">JindoCloud</a>
     <a href="#team">Team</a>
-    <a href="#contact">Contact<span aria-hidden="true"> ↗</span></a>
+    <a href="#contact">About</a>
   </nav>
 </header>
 
@@ -29,7 +30,7 @@
   <div class="rail__ticks" aria-hidden="true"></div>
   <div class="rail__mark" aria-hidden="true"></div>
   <ol>
-    <li data-at="0"><a href="#film" data-seek="0"><i>00</i>Opening</a></li>
+    <li data-at="4"><a href="#film" data-seek="4.5"><i>00</i>The Corridor</a></li>
     <li data-at="13.5"><a href="#film" data-seek="15"><i>01</i>The Handoff</a></li>
     <li data-at="20"><a href="#film" data-seek="21.5"><i>02</i>The Grip</a></li>
     <li data-at="27"><a href="#film" data-seek="29"><i>03</i>The Plan</a></li>
@@ -38,6 +39,18 @@
 </nav>
 
 <main id="top">
+
+<section class="dawn" id="open" aria-label="Opening">
+  <div class="dawn__stage">
+    <canvas class="dawn__light" aria-hidden="true"></canvas>
+    <div class="dawn__copy">
+      <h1>JindoMed</h1>
+      <p>JindoBase, a low robot designed to move the hospital&rsquo;s own stretchers. JindoCloud, the planner that books the way.</p>
+      <a class="dawn__go" href="#film" data-seek="15">See one transfer <i aria-hidden="true">&darr;</i></a>
+    </div>
+    <span class="dawn__tag">Design model</span>
+  </div>
+</section>
 
 <section class="film" id="film" aria-label="One transfer, start to finish">
   <div class="film__stage">
@@ -51,21 +64,16 @@
       <div class="film__scrim"></div>
     </div>
 
-    <div class="hero" id="hero">
-      <h1>Every bed move,<br>planned as one.</h1>
-      <p>A low robot that moves the hospital&rsquo;s own beds, and a planner that books the way.</p>
-      <a class="btn btn--light" href="#film" data-seek="15">See one transfer <span aria-hidden="true">↘</span></a>
-    </div>
 
     <article class="ch ch--a" data-in="14" data-out="19.4">
       <div class="ch__main">
         <p class="label">01 / The Handoff</p>
-        <h2>Moving one patient takes five parties and a chain of phone calls.</h2>
+        <h2>Moving one patient takes far more than pushing the bed.</h2>
       </div>
       <ul class="ch__side ch__side--list">
-        <li class="k-red">A nurse, a porter, a dispatcher, a lift and a receiving ward all have to <b>line up</b>.</li>
-        <li class="k-blue">The delay sits in the <b>coordination</b>, not in the pushing.</li>
-        <li class="k-mist">Nobody sees the <b>whole building</b> at once.</li>
+        <li class="k-red">A nurse, a porter, a dispatcher, a lift and a receiving ward may all have to <b>line up</b>.</li>
+        <li class="k-blue">In 50 transfers observed at one hospital, transport with the patient averaged 9.3 of 77 staff minutes. That is the <b>move itself</b>.</li>
+        <li class="k-mist">It is hard for anyone to see the <b>whole building</b> at once.</li>
       </ul>
     </article>
 
@@ -86,7 +94,7 @@
     <article class="ch ch--b" data-in="37.4" data-out="44.8">
       <div class="ch__main">
         <p class="label">04 / Two Jobs</p>
-        <h2>The robot keeps itself safe. JindoCloud does the planning.</h2>
+        <h2>The robot must detect obstacles and stop on its own. JindoCloud does the planning.</h2>
       </div>
     </article>
 
@@ -101,16 +109,17 @@
 </section>
 
 <!-- 4 · DOCKING — assets C, D -->
-<section class="sec" id="dock">
+<section class="sec pic" id="dock">
   <div class="cols">
     <div class="l">
       <h2 class="rv" style="--i:1">The hospital keeps its beds.</h2>
     </div>
     <div class="r">
-      <p class="body rv">JindoBase rolls under the stretcher and holds both ends. Under, out, in.</p>
+      <p class="body rv">JindoBase is designed to slide under a stretcher, extend, and hold the frame at both ends. The bed still rolls on its own castors.</p>
       <div class="tiles rv"><button class="tile" data-open="d-dock">How it holds <i>+</i></button></div>
     </div>
   </div>
+  <figure class="pic__f rv"><img src="img/pics/dock.webp" alt="Design model: JindoBase under a stretcher, extended, with a clamp raised at each end of the frame" width="2560" height="1280" loading="lazy" decoding="async"><span class="tag mono">Design model</span></figure>
 </section>
 
 <!-- 5 · INSIDE — still views; the interactive model opens only when asked for -->
@@ -124,39 +133,35 @@
   <figure class="ins-fig rv"><img src="img/inside-explode.webp" alt="JindoBase design model, exploded" width="1600" height="900" loading="lazy" decoding="async"><span class="tag mono">Design model</span></figure>
   <div class="ins-foot rv"><button class="ins-open" data-open="d-3d">Open in 3D <i>→</i></button></div>
 </section>
-<section class="sec" id="structure">
-  <div class="cols">
-    <div class="l">
-      <h2 class="rv" style="--i:1">Quiet outside. The work is underneath.</h2>
-    </div>
-    <div class="r">
-      <ul class="points">
-        <li class="rv"><b>01</b>Jaws meet the bar from below and outside.</li>
-        <li class="rv"><b>02</b>Steering sits right under the load.</li>
-        <li class="rv"><b>03</b>The body stretches to fit the bed.</li>
-        <li class="rv"><b>04</b>The emergency stop button sits on top.</li>
-      </ul>
-      <div class="tiles rv"><button class="tile" data-open="d-safe">Safety by design <i>+</i></button></div>
-    </div>
-  </div>
+<section class="sec dark pic" id="structure">
+  <h2 class="rv" style="--i:1">Quiet outside. The work is underneath.</h2>
+  <figure class="pic__f rv"><img src="img/pics/under.webp" alt="Design model: JindoBase extended, both clamps raised, stop button on top" width="2560" height="1280" loading="lazy" decoding="async">
+    <i class="mk" style="left:83.3%;top:37.5%">1</i><i class="mk" style="left:83.3%;top:73%">2</i><i class="mk" style="left:42%;top:45%">3</i><i class="mk" style="left:34.8%;top:40%">4</i><span class="tag mono">Design model</span></figure>
+  <ol class="keys">
+    <li class="rv"><b>1</b>Jaws meet the bar from below and outside.</li>
+    <li class="rv"><b>2</b>Steering sits right under each clamp.</li>
+    <li class="rv"><b>3</b>One end slides out by up to 600&nbsp;mm to fit the frame.</li>
+    <li class="rv"><b>4</b>The emergency stop button sits on top.</li>
+  </ol>
+  <div class="tiles rv"><button class="tile" data-open="d-safe">Safety by design <i>+</i></button></div>
 </section>
 
 <!-- 6 · SEQUENCE G — macro push-in on the display -->
 
 <!-- 7 · JINDOCLOUD — asset J revealed in tiles, assets I -->
 <section id="cloud">
-  <div class="plan"><iframe class="live" data-src="cloud/embed.html?nointro&focus" title="A simplified JindoCloud planner running in this page: three floors, four lifts, six robots"></iframe></div>
+  <div class="plan"><iframe class="live" data-src="cloud/embed.html?nointro&focus&v=4" title="A simplified JindoCloud planner running in this page: three floors, four lifts, six robots"></iframe></div>
   <div class="sec dark">
     <div class="cols">
       <div class="l">
         <h2 class="rv" style="--i:1">One request. The building lines itself up.</h2>
       </div>
       <div class="r">
-        <p class="body rv">Every corridor and every lift is booked for a slot of time.</p>
+        <p class="body rv">JindoCloud is designed to reserve corridors, junctions and lifts for a slot of time. Calling a lift needs an approved link to its controller. Without one, staff ride along.</p>
         <ul class="points">
-          <li class="rv"><b>01</b>Sends the robot that arrives first.</li>
-          <li class="rv"><b>02</b>Books the route ahead.</li>
-          <li class="rv"><b>03</b>Urgent calls go first.</li>
+          <li class="rv"><b>01</b>Urgent requests go first.</li>
+          <li class="rv"><b>02</b>The rest are matched to robots across the whole fleet, not one by one.</li>
+          <li class="rv"><b>03</b>The route is reserved before the bed leaves.</li>
         </ul>
       </div>
     </div>
@@ -187,14 +192,14 @@
 
 <!-- MARKET · who pays, who else, the plan, IP -->
 <section class="sec" id="market">
-  <h2 class="rv" style="--i:1">Hospitals can't hire their way out.</h2>
+  <h2 class="rv" style="--i:1">Hiring alone may not be enough.</h2>
   <div class="mk-stats">
-    <div class="rv"><b>77 min</b><span>Staff time per bed transfer in one US hospital study, 53 minutes of it nursing time.</span><small>Tajdari et al., HERD, 2026</small></div>
-    <div class="rv" style="--i:1"><b>11.1 million</b><span>Projected global shortfall of health workers by 2030.</span><small>World Health Organization, 2024 estimate</small></div>
+    <div class="rv"><b>77 min</b><span>Average staff time per transfer in 50 transfers observed at one 718-bed trauma hospital, including an average of 53 nursing minutes.</span><small>Tajdari et al., HERD, 2026</small></div>
+    <div class="rv" style="--i:1"><b>11.1 million</b><span>Projected global shortfall of health workers by 2030.</span><small>World Health Organization, 2026</small></div>
     <div class="rv" style="--i:2"><b>4,267</b><span>Grade 3 hospitals in China at the end of 2025, 1,975 of them Grade 3A (top tier).</span><small>National Health Commission, 2025 statistical bulletin</small></div>
-    <div class="rv" style="--i:3"><b>349</b><span>Grade 3 hospitals in Guangdong, our first market.</span><small>Nanfang Metropolis Daily, 2026</small></div>
+    <div class="rv" style="--i:3"><b>349</b><span>Grade 3 hospitals in Guangdong, our first market, at the end of 2025. Our model starts with 177 Grade 3A institutions, the count at the end of 2024.</span><small>Guangdong health authority figures: 2025 via 21st Century Business Herald, 2026; 2024 briefing, 2025</small></div>
   </div>
-  <p class="mk-who rv">Nurses and porters use it. The hospital buys it.</p>
+  <p class="mk-who rv">Nurses, porters and doctors would use it. Hospital management would buy it.</p>
 
   <h3 class="mk-h rv">What else is out there</h3>
   <div class="mk-table rv" role="region" aria-label="Comparison with other approaches" tabindex="0"><table>
@@ -202,6 +207,7 @@
     <tbody>
       <tr><th>Transport dispatch software<small>e.g. TeleTracking</small></th><td>No, staff push</td><td>Assigns staff, not robots</td><td>Yes</td></tr>
       <tr><th>Powered bed movers<small>e.g. MasterMover</small></th><td>With a person steering</td><td>No</td><td>Yes</td></tr>
+      <tr><th>Stretcher-moving robots<small>e.g. Rovex Rovi, hospital pilot since April 2026, no patients carried in it</small></th><td>Designed to, attaches to stretchers</td><td>Not clear from public information</td><td>Stretcher types not stated</td></tr>
       <tr><th>Hospital delivery robots<small>e.g. Aethon TUG</small></th><td>No, carts and supplies</td><td>Rides lifts, own carts only</td><td>No</td></tr>
       <tr><th>Robot fleet middleware<small>e.g. Open-RMF</small></th><td>No, software only</td><td>Yes, for robots that support it</td><td>Not applicable</td></tr>
       <tr class="us"><th>Jindo<small>design concept</small></th><td>Design goal</td><td>Design goal</td><td>Profiled stretcher types</td></tr>
@@ -212,118 +218,120 @@
   <h3 class="mk-h rv">What we can show you today</h3>
   <div class="mk-made">
     <button class="rv" data-open="d-3d"><b>01</b><strong>3D design model</strong><span>Turn it, take it apart, look inside.</span><em>Open the model ↗</em></button>
-    <button class="rv" style="--i:1" data-open="d-app"><b>02</b><strong>Nurse app prototype</strong><span>Tap through a request, from ask to arrival.</span><em>Try the app ↗</em></button>
+    <button class="rv" style="--i:1" data-open="d-app"><b>02</b><strong>Nurse app prototype</strong><span>Covers one request, from ask to arrival.</span><em>About the app ↗</em></button>
     <a class="rv" style="--i:2" href="#cloud"><b>03</b><strong>Web simulation</strong><span>JindoCloud books lifts and corridors for six robots.</span><em>Go to JindoCloud →</em></a>
   </div>
-  <p class="mk-note rv">All three run on screen. There is no physical robot yet.</p>
+  <p class="mk-note rv">All three run on screen. The full-size robot has not been built.</p>
 
   <div class="money rv" id="money">
     <div class="mo-head">
       <h3 class="mk-h">The money side.</h3>
-      <p>Robots are bought outright. JindoCloud costs <b>US$10,000</b> per hospital per month. Pick a year.</p>
+      <p>In our model a hospital buys the robots and a one-time site package, which covers JindoCloud setup, charging stations and lift integration. It then pays <b>US$10,195</b> a year for JindoCloud. Pick a year.</p>
     </div>
     <div class="mo-years" role="tablist" aria-label="Projection year"></div>
     <div class="mo-grid">
       <div class="mo-chart" aria-hidden="true"></div>
       <div class="mo-read" aria-live="polite">
-        <div><small>Revenue</small><b data-k="rev">–</b></div>
-        <div><small>Net profit</small><b data-k="net">–</b></div>
-        <div><small>Net margin</small><b data-k="mar">–</b></div>
+        <div><small>Projected revenue</small><b data-k="rev">–</b></div>
+        <div><small>Projected net profit</small><b data-k="net">–</b></div>
+        <div><small>Projected net margin</small><b data-k="mar">–</b></div>
         <ul class="mo-mix"></ul>
       </div>
     </div>
-    <p class="mo-fine">Projections from our 2026 financial model, starting in Guangdong. Not results.</p>
+    <p class="mo-fine">Projections from our 2026 financial model, starting in Guangdong. Not results. Net profit is after the income tax our model assumes. The model starts sales in 2027, and the full-size robot has not been built yet.</p>
 
     <div class="mo-two">
       <div class="mo-calc">
         <p class="eyebrow">JindoCloud, one hospital at a time</p>
-        <label for="mo-h"><span><b id="mo-hn">10</b> hospitals</span><span><b id="mo-hv">US$1.2M</b> a year</span></label>
+        <label for="mo-h"><span><b id="mo-hn">10</b> hospitals</span><span><b id="mo-hv">US$102k</b> a year</span></label>
         <input id="mo-h" type="range" min="1" max="60" value="10">
-        <p>Each hospital pays US$120,000 a year for JindoCloud, on top of the robots it buys.</p>
+        <p>The model charges each hospital US$10,195 a year for JindoCloud, on top of the robots and the site package it buys. This is an assumption in our model, not a quoted price.</p>
       </div>
       <div class="mo-ask">
         <p class="eyebrow">The ask</p>
-        <p class="mo-big">US$6.47M <span>for 11.8%</span></p>
-        <p>That values JindoMed at about US$55 million. It pays for a full-size prototype and a first ward pilot.</p>
+        <p class="mo-big">US$6.37M <span>for 12.39%</span></p>
+        <p>US$6,366,037 for 12.39% implies a 2027 post-money valuation of US$51,380,239 in our model. The amount is the average of our modelled 2027 and 2028 annual costs, not the two-year total. A full-size prototype and hospital pilots come first. They are not in this amount and still have to be costed.</p>
+        <p class="mo-split">How those planned costs split in our model.</p>
         <div class="mo-funds" role="list"></div>
         <p class="mo-fd" aria-live="polite"></p>
       </div>
     </div>
-    <p class="mo-fine">Planned: a patent on the clamp and copyright on the software. Nothing filed yet.</p>
+    <p class="mo-fine">After professional review, we plan to apply for a utility-model patent on the telescoping clamp and to register the copyright of the software.</p>
   </div>
 </section>
 
 <!-- 9 · NUMBERS + 10 · TEAM -->
 <section class="sec" id="team">
-  <div class="cols">
-    <div class="l">
-      <h2 class="rv">Five students and a coach.</h2>
-      <p class="body rv" style="margin-top:40px;--i:1">Conrad Challenge 2026–2027, Cyber-Technology &amp; Security.</p>
-    </div>
-    <div class="r">
-      <ul class="nums">
-        <li class="rv"><b>3</b><span>Things we have made so far, all on screen: a 3D design model, a clickable app prototype and a web simulation. There is no physical robot.</span></li>
-        <li class="rv"><b>103 mm</b><span>Design target for height, to pass under a stretcher frame. Not yet built or measured.</span></li>
-        <li class="rv"><b>5 → 1</b><span>Parties to line up by phone today, against one request.</span></li>
-      </ul>
-    </div>
+  <div class="team-head">
+    <h2 class="rv">Five students.</h2>
+    <p class="body rv" style="--i:1">Conrad Challenge 2026–2027, Cyber-Technology &amp; Security.</p>
   </div>
+  <ul class="crew rv">
+    <li data-name="Emma"><b>Emma</b><span>CEO</span></li>
+    <li data-name="Candice"><b>Candice</b><span>CMO</span></li>
+    <li data-name="Ryan"><b>Ryan</b><span>CFO</span></li>
+    <li data-name="Andy"><b>Andy</b><span>CTO</span></li>
+    <li data-name="Nicole"><b>Nicole</b><span>COO</span></li>
+  </ul>
   <div class="mvv">
     <div class="rv"><p class="eyebrow">Mission</p><p>Take the coordination out of moving a patient.</p></div>
     <div class="rv" style="--i:1"><p class="eyebrow">Vision</p><p>A hospital where a bed never waits for a phone call.</p></div>
     <div class="rv" style="--i:2"><p class="eyebrow">Values</p><p>Clinical decisions stay with people. Claims stay with evidence.</p></div>
   </div>
-  <div class="team">
-    <div class="slot member"><span><b>Emma</b>CEO<em class="bio">One-line bio to come</em></span></div><div class="slot member"><span><b>Andy</b>CTO<em class="bio">One-line bio to come</em></span></div><div class="slot member"><span><b>Ryan</b>CFO<em class="bio">One-line bio to come</em></span></div>
-    <div class="slot member"><span><b>Candice</b>CMO<em class="bio">One-line bio to come</em></span></div><div class="slot member"><span><b>Nicole</b>COO<em class="bio">One-line bio to come</em></span></div><div class="slot member"><span><b>Coach</b>Name and role to come<em class="bio">Adult coach</em></span></div>
-  </div>
 </section>
 
 <section class="film-cta">
-  <div class="slot" data-asset="A2"></div>
+  <img class="film-cta__p" src="img/pics/transfer.webp" alt="Rendered hospital: JindoBase moving a stretcher past a nurse station" width="1280" height="720" loading="lazy" decoding="async">
   <div class="t">
-    <h2 class="rv">Watch<br>the film.</h2>
+    <h2 class="rv">See one<br>transfer.</h2>
     
-    <div class="tiles rv" style="--i:2"><a class="tile blue" href="#film">Play <i>→</i></a></div>
+    <div class="tiles rv" style="--i:2"><a class="tile blue" href="#film">Scroll through it <i>→</i></a></div>
   </div>
 </section>
 
 <section class="sec" id="face">
   <div class="cols">
     <div class="l"><h2 class="rv">A smile on the move.</h2></div>
-    <div class="r"><p class="body rv">The smile stays on during a transfer. It changes only for charging or an emergency.</p><div class="tiles rv" style="margin-top:26px"><button class="tile blue" data-open="d-faces">See all three signals <i>+</i></button></div></div>
+    <div class="r"><p class="body rv">The smile stays on during a transfer. It changes only for charging or an emergency.</p><div class="tiles rv" style="margin-top:26px"><button class="tile blue" data-open="d-faces">Try the display <i>+</i></button></div></div>
+  </div>
+  <div class="signals">
+    <figure class="rv"><img src="img/pics/face-smile.webp" alt="The front display with two crescent smile eyes" width="1440" height="1080" loading="lazy" decoding="async"><figcaption><b>Smile</b>Awake, waiting or moving a bed.</figcaption></figure>
+    <figure class="rv" style="--i:1"><img src="img/pics/face-charging.webp" alt="The front display with a lightning bolt and three of five battery bars" width="1440" height="1080" loading="lazy" decoding="async"><figcaption><b>Charging</b>Five bars show the battery level.</figcaption></figure>
+    <figure class="rv" style="--i:2"><img src="img/pics/face-emergency.webp" alt="The front display with a red warning triangle and the word EMERGENCY" width="1440" height="1080" loading="lazy" decoding="async"><figcaption><b>Emergency</b>Stays on until the emergency clears.</figcaption></figure>
   </div>
   <div class="info2">
-    <div class="rv"><h3>The nurse app</h3><p>The nurse asks. The system does the rest.</p><button data-open="d-app">Explore the app <span>+</span></button></div>
-    <div class="rv" style="--i:1"><h3>People stay in charge</h3><p>Staff can stop or take over at any time.</p><button data-open="d-safe">Stop and take-over <span>+</span></button></div>
+    <div class="rv"><h3>The nurse app</h3><p>Staff ask for a move, approve the departure and confirm the arrival.</p><button data-open="d-app">About the app <span>+</span></button></div>
+    <div class="rv" style="--i:1"><h3>People stay in charge</h3><p>The design has staff approve every departure, and lets them stop or take over at any time.</p><button data-open="d-safe">Stop and take-over <span>+</span></button></div>
   </div>
 </section>
 
 <!-- 11 · DESIGN TARGETS -->
 <section class="sec" id="specs">
   <div class="cols">
-    <div class="l"><h2 class="rv">JindoBase design targets.</h2><p class="body rv" style="margin-top:28px;--i:1">Targets, not measurements.</p></div>
+    <div class="l"><h2 class="rv">JindoBase design targets.</h2><p class="body rv" style="margin-top:28px;--i:1">Targets, not measurements.</p><img class="rv specs__p" src="img/inside-assembly.webp" alt="JindoBase design model, folded" width="1600" height="900" loading="lazy" decoding="async"></div>
     <div class="r">
       <div class="acc">
         <details><summary>Dimensions &amp; weight.</summary><table>
-          <tr><td>Retracted size</td><td>About 1,300 × 280 × 103 mm (deck at 90 mm)</td></tr>
+          <tr><td>Folded size</td><td>1,300 × 280 × 103 mm in the G280 model (deck at 90 mm, stop button at 103 mm)</td></tr>
+          <tr><td>Height, open point</td><td>Revised from an earlier 130 mm target. Still needs structural checks and measurement</td></tr>
           <tr><td>Fully extended</td><td>About 1,900 mm</td></tr>
           <tr><td>Main body / end module</td><td>About 800 mm / about 500 mm</td></tr>
           <tr><td>Robot mass</td><td>About 50–70 kg (estimate)</td></tr></table></details>
         <details><summary>Docking.</summary><table>
-          <tr><td>Method</td><td>Telescopes to the frame length, clamps both end cross-bars from the outside in</td></tr>
-          <tr><td>Clamp posts</td><td>Two, rising about 90 mm, force-controlled</td></tr>
-          <tr><td>Stretchers</td><td>Profiled stretcher types only</td></tr></table></details>
+          <tr><td>Method</td><td>One end extends by up to 600 mm, then both clamps close inward on the end cross-bars</td></tr>
+          <tr><td>Clamp posts</td><td>Two, with 90 mm of travel in the model, force-controlled</td></tr>
+          <tr><td>Stretchers</td><td>Only types that have been measured and profiled. In our clearance study, 6 of 11 bed models allowed entry; it did not test clamping</td></tr></table></details>
         <details><summary>Drive.</summary><table>
           <tr><td>Steering modules</td><td>Two, one under each clamp post</td></tr>
           <tr><td>Wheels</td><td>Two driven PU wheels per module, plus support casters</td></tr>
           <tr><td>Motion</td><td>Arc turn, spin in place, sideways travel</td></tr>
-          <tr><td>Thresholds and gaps</td><td>Up to 15 mm</td></tr></table></details>
+          <tr><td>Thresholds and gaps</td><td>No figure yet. It needs a physical test</td></tr></table></details>
         <details><summary>Navigation.</summary><table>
           <tr><td>Localisation</td><td>Laser SLAM, with floor markers as correction points</td></tr>
-          <tr><td>Traffic</td><td>Moves only along the stretch JindoCloud has released</td></tr></table></details>
+          <tr><td>Traffic</td><td>Asks JindoCloud for clearance before each segment</td></tr>
+          <tr><td>Lifts</td><td>Need an approved interface. Without one, staff ride along</td></tr></table></details>
         <details><summary>Safety.</summary><table>
-          <tr><td>Stop</td><td>Emergency stop on the robot; staff can pause or take over</td></tr>
+          <tr><td>Stop</td><td>Emergency stop on the robot, independent of the network. Network-loss tests still to do</td></tr>
           <tr><td>Pinch protection</td><td>Telescoping and lifting stop when force exceeds a limit</td></tr>
           <tr><td>Power loss</td><td>Target: clamps hold without power. Lock not yet designed in detail</td></tr></table></details>
       </div>
@@ -336,12 +344,12 @@
   <div class="cols">
     <div class="l"><h2>Questions.</h2></div>
     <div class="r"><div class="acc">
-      <details><summary>What have you made so far?</summary><p>A 3D design model of the robot, a clickable prototype of the nurse app, and a web simulation of the planner. There is no physical robot or model yet, and nothing has been tested in a hospital.</p></details>
-      <details><summary>Does it work with every stretcher?</summary><p>No. It is designed for profiled stretcher types: models whose frame has been measured and recorded.</p></details>
+      <details><summary>What have you made so far?</summary><p>A 3D design model of the robot, a clickable prototype of the nurse app, and a web simulation of the planner. The full-size robot has not been built, and nothing has been tested in a hospital.</p></details>
+      <details><summary>Does it work with every stretcher?</summary><p>No. It is designed for profiled stretcher types: models whose frame has been measured and recorded. Fitting under a bed does not mean the clamps can hold it, and holding has not been tested.</p></details>
       <details><summary>Is the planner a new algorithm?</summary><p>No. Each part is a published method. Our work is combining them for a hospital, with lifts and corridors as bookable resources.</p></details>
-      <details><summary>Where do the results come from?</summary><p>From our own simulation with assumed demand. They are not hospital measurements.</p></details>
+      <details><summary>Where do the results come from?</summary><p>This website shows no performance results. The simulation results in our Innovation Brief come from our own simulator with assumed demand. They are not hospital measurements.</p></details>
       <details><summary>Who decides clinical matters?</summary><p>People do. The app asks a nurse to confirm clinical points and never chooses them.</p></details>
-      <details><summary>Was AI used?</summary><p>Yes. Claude (Anthropic) helped with code and text drafts. OpenAI Codex helped with the 3D model, render scripts and the display animations. Materials use the lizi-pbr-skill material workflow. Every tool is listed in our references, and the team reviewed and rewrote what it kept.</p></details>
+      <details><summary>Was AI used?</summary><p>Yes. Claude (Anthropic) helped with code and text drafts. OpenAI Codex helped with the 3D model, render scripts and the display animations. Materials use the lizi-pbr-skill material workflow. Every tool is listed in our references.</p></details>
     </div></div>
   </div>
 </section>
@@ -350,13 +358,18 @@
 <section class="contact" id="contact">
   <div class="contact__card">
     <div>
-      <h2 class="display">Get in touch<span class="dot">.</span></h2>
+      <h2 class="display">About us<span class="dot">.</span></h2>
       <p>JindoMed is a student team entering the Conrad Challenge 2026–2027, Cyber-Technology and Security.</p>
+      <p id="mail" hidden></p>
     </div>
     <div class="contact__note">
       <p class="label">What you are looking at</p>
-      <p>JindoBase is a design model. Nothing shown here has been built or tested in a hospital. Robot and hospital pictures are computer renders. We used AI tools: Claude (Anthropic) for code and text drafts, and OpenAI Codex for the 3D model, render scripts and display animations, with the lizi-pbr-skill material workflow. They are listed in our reference list.</p>
+      <p>JindoBase is a design model. The full-size robot has not been built, and nothing has been tested in a hospital. Robot and hospital pictures are computer renders. We used AI tools: Claude (Anthropic) for code and text drafts, and OpenAI Codex for the 3D model, render scripts and display animations, with the lizi-pbr-skill material workflow. They are listed in our reference list.</p>
     </div>
+  </div>
+  <div class="docs" id="docs" hidden>
+    <p class="label">Read more</p>
+    <div class="docs__list"></div>
   </div>
   <footer class="foot">
     <span class="foot__logo" aria-hidden="true"></span>
@@ -366,7 +379,7 @@
 
 <div class="atlas atlas--drawers">
 <!-- drawers -->
-<div class="drawer drawer--3d" id="d-3d"><div class="scrim" data-close></div><div class="panel" role="dialog" aria-modal="true" aria-label="JindoBase 3D design model" tabindex="-1"><button class="x" data-close>Close ×</button><iframe data-src="visor/inspect.html?full&amp;v=3" title="JindoBase 3D design model: assembled, see-through and exploded views, with a parts list"></iframe></div></div>
+<div class="drawer drawer--3d" id="d-3d"><div class="scrim" data-close></div><div class="panel" role="dialog" aria-modal="true" aria-label="JindoBase 3D design model" tabindex="-1"><button class="x" data-close>Close ×</button><iframe data-src="visor/inspect.html?full&amp;v=4" title="JindoBase 3D design model: assembled, see-through and exploded views, with a parts list"></iframe></div></div>
 <div class="drawer drawer--wide" id="d-faces"><div class="scrim" data-close></div><div class="panel" role="dialog" aria-modal="true" aria-labelledby="d-faces-t" tabindex="-1"><button class="x" data-close>Close ×</button><h3 id="d-faces-t">One screen, three signals.</h3><p>Preview the 4.58-inch display on the front of JindoBase.</p>
   <div class="car" data-car>
     <div class="car-track">
@@ -391,19 +404,24 @@
     <div class="car-nav"><span class="dots"><i></i></span><button data-prev aria-label="Previous signal">Previous</button><button data-next aria-label="Next signal">Next</button></div>
   </div>
 </div></div>
-<div class="drawer" id="d-dock"><div class="scrim" data-close></div><div class="panel" role="dialog" aria-modal="true" aria-labelledby="d-dock-t" tabindex="-1"><button class="x" data-close>Close ×</button><h3 id="d-dock-t">How it holds the bed.</h3><p>The robot lines up under the frame and extends until both clamp posts are just outside the two end cross-bars.</p><p>The posts rise with controlled force. The body retracts until the jaws touch the outside of the bars, then the seats lift the last few millimetres to sit under them.</p><p>Design target: the clamps stay closed if power is lost, and staff can release them by hand. The lock and the release are not designed in detail yet.</p></div></div>
-<div class="drawer" id="d-safe"><div class="scrim" data-close></div><div class="panel" role="dialog" aria-modal="true" aria-labelledby="d-safe-t" tabindex="-1"><button class="x" data-close>Close ×</button><h3 id="d-safe-t">Safety by design.</h3><p>Stopping and taking over are separate functions: emergency stop, protective stop, pause, manual take-over and release.</p><p>These are design targets and have not been verified.</p></div></div>
-<div class="drawer" id="d-app"><div class="scrim" data-close></div><div class="panel" role="dialog" aria-modal="true" aria-labelledby="d-app-t" tabindex="-1"><button class="x" data-close>Close ×</button><h3 id="d-app-t">The nurse app.</h3><p>Request a move, confirm the clinical points, follow progress. The app shows which robot, route and lift were chosen, and why.</p></div></div>
-<div class="drawer" id="d-algo"><div class="scrim" data-close></div><div class="panel" role="dialog" aria-modal="true" aria-labelledby="d-algo-t" tabindex="-1"><button class="x" data-close>Close ×</button><h3 id="d-algo-t">The planner, explained.</h3><p>Three layers. Dispatch assigns robots by predicted arrival time. Path planning reserves each segment and lift for a window of time. Execution releases only a short stretch ahead of each robot.</p><p>Each part is a published method. We do not claim a new algorithm.</p></div></div>
-<div class="drawer" id="d-sim"><div class="scrim" data-close></div><div class="panel" role="dialog" aria-modal="true" aria-labelledby="d-sim-t" tabindex="-1"><button class="x" data-close>Close ×</button><h3 id="d-sim-t">What is simulated.</h3><p>A three-floor hospital with four bed lifts. Demand, lift traffic and timings are assumptions, not hospital data.</p><p>Simulation results are reported as simulation results.</p></div></div>
+<div class="drawer" id="d-dock"><div class="scrim" data-close></div><div class="panel" role="dialog" aria-modal="true" aria-labelledby="d-dock-t" tabindex="-1"><button class="x" data-close>Close ×</button><h3 id="d-dock-t">How it holds the bed.</h3><p>The robot is designed to line up under the frame and extend by up to 600 mm, until both clamp posts are just outside the two end cross-bars. The posts rise, then close inward.</p><p>A padded L-shaped jaw closes against the side of each bar. A V-shaped seat meets the bar from below. The bed&rsquo;s castors keep carrying the weight.</p><p>The model shows first contact only. Grip strength still needs a physical test.</p><p>Design target: the clamps stay closed if power is lost, and staff can release them by hand. The lock and the release are not designed in detail yet.</p></div></div>
+<div class="drawer" id="d-safe"><div class="scrim" data-close></div><div class="panel" role="dialog" aria-modal="true" aria-labelledby="d-safe-t" tabindex="-1"><button class="x" data-close>Close ×</button><h3 id="d-safe-t">Safety by design.</h3><p>Stopping and taking over are separate functions: emergency stop, protective stop, pause, manual take-over and release.</p><p>If the robot meets an obstacle, it is designed to stop locally. JindoCloud then holds it or plans another route.</p><p>If the network fails, the robot must still detect obstacles and stop on its own. That has not been tested yet. Driving around a temporary obstacle inside a cleared segment is a plan, not something we have built.</p><p>These are design targets and have not been verified.</p></div></div>
+<div class="drawer" id="d-app"><div class="scrim" data-close></div><div class="panel" role="dialog" aria-modal="true" aria-labelledby="d-app-t" tabindex="-1"><button class="x" data-close>Close ×</button><h3 id="d-app-t">The nurse app.</h3><p>A clickable prototype, not connected to a robot or a hospital.</p><p>Staff enter the bed ID, destination and priority, without a patient name. They confirm that the patient is ready and the brakes are released, approve the departure, follow the location and arrival time, and accept the handover.</p></div></div>
+<div class="drawer" id="d-algo"><div class="scrim" data-close></div><div class="panel" role="dialog" aria-modal="true" aria-labelledby="d-algo-t" tabindex="-1"><button class="x" data-close>Close ×</button><h3 id="d-algo-t">The planner, explained.</h3><p>Urgent requests come first. The Hungarian algorithm pairs the remaining jobs with eligible robots, taking bed type and availability into account.</p><p>Space-time A* looks for a path and a time slot. Corridors and junctions are reserved over a rolling window, and plans are updated as traffic changes. Before each segment the robot asks for clearance.</p><p>Estimated crowding and lift queues feed into the travel time. Cameras are read-only.</p><p>Each part is a published method. We do not claim a new algorithm.</p></div></div>
+<div class="drawer" id="d-sim"><div class="scrim" data-close></div><div class="panel" role="dialog" aria-modal="true" aria-labelledby="d-sim-t" tabindex="-1"><button class="x" data-close>Close ×</button><h3 id="d-sim-t">What is simulated.</h3><p>The planner on this page is a simplified version: three floors, four bed lifts, six robots. It shows how routes and lifts are booked. It is not the source of the results in our Innovation Brief.</p><p>The full simulator is a separate web page. In both, demand, lift traffic and timings are assumptions, not hospital data.</p></div></div>
 
 </div>
 
+<script src="js/opening.gain.js?v=2"></script>
+<script src="js/opening.js?v=3"></script>
+<script src="js/content.js?v=4"></script>
+<script src="js/content-fill.js?v=2"></script>
 <script src="vendor/gsap.min.js"></script>
 <script src="vendor/ScrollTrigger.min.js"></script>
-<script src="js/site.js?v=m6"></script>
-<script src="js/atlas.js?v=m6"></script>
-<script src="js/money.js?v=r4"></script>
-<script src="js/nav-variants.js?v=r4d"></script>
+<script src="js/reel.js?v=2"></script>
+<script src="js/site.js?v=m10"></script>
+<script src="js/atlas.js?v=m8"></script>
+<script src="js/money.js?v=r9"></script>
+<script src="js/nav-variants.js?v=r11"></script>
 </body>
 </html>

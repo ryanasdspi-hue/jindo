@@ -5147,7 +5147,11 @@ function start(){
  ghost=new T.MeshBasicMaterial({color:0x7a93a5,transparent:true,opacity:.14,depthWrite:false,side:T.FrontSide});
  muted=new T.MeshBasicMaterial({color:0x6c8193,transparent:true,opacity:.075,depthWrite:false,side:T.FrontSide});
  axis=new T.Vector3(0,1,0);
- fetch('g280.glb.gz').then(r=>{if(!r.ok)throw new Error('model '+r.status);return r.arrayBuffer()})
+ // Opened straight from disk (file://) fetch is blocked, so the same model also ships as g280.data.js
+ const fromDisk=()=>new Promise((done,no)=>{const s=document.createElement('script');s.src='g280.data.js';
+  s.onload=()=>{const t=window.__JINDO_G280;if(!t)return no(new Error('model data missing'));delete window.__JINDO_G280;done(Uint8Array.from(atob(t),c=>c.charCodeAt(0)).buffer)};
+  s.onerror=()=>no(new Error('model data missing'));document.head.appendChild(s)});
+ (location.protocol==='file:'?fromDisk():fetch('g280.glb.gz').then(r=>{if(!r.ok)throw new Error('model '+r.status);return r.arrayBuffer()}))
   .then(buf=>{const u=new Uint8Array(buf);if(u[0]!==0x1f||!('DecompressionStream' in window))return buf;
    return new Response(new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()})
   .then(bin=>new T.GLTFLoader().parse(bin,'',gltf=>{try{attach(gltf.scene)}catch(error){fail(error)}},fail)).catch(fail)
@@ -5558,5 +5562,5 @@ function applySmile(object){
 <script>
 /* Embed layer for the Jindo site: the page tells the viewer which view to show. */
 addEventListener('message',e=>{const m=e.data;if(!m||!m.jindoMode)return;const b=document.querySelector('[data-mode="'+m.jindoMode+'"]');if(b&&b.getAttribute('aria-pressed')!=='true')b.click()});
-document.documentElement.lang='en';setTimeout(()=>dispatchEvent(new Event('resize')),1200);const L=document.getElementById('load');if(L)L.textContent='Loading the design model';
+document.documentElement.lang='en';setTimeout(()=>dispatchEvent(new Event('resize')),1200);const L=document.getElementById('load');if(L&&L.className!=='fail')L.textContent='Loading the design model';
 </script>

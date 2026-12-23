@@ -5,16 +5,15 @@
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  const FILM = 47;            // seconds of film mapped onto the pinned scroll
-  const SCROLL_SCREENS = 7.5; // viewports of scroll for the whole film
+  const T0 = 4, FILM = 47;    // the scroll film runs from second 4 to second 47; the page's own opening (js/opening.js) comes before it
+  const SCROLL_SCREENS = 6.9; // viewports of scroll for the whole film
 
   /* Labels drawn in the page and pinned to points inside the picture.
      `a` is an anchor name from film/anchors.json, or [polyline, 0..1]. */
   const HUD = [
-    { a: 'robot_center', t: [0.8, 4.2], text: 'JindoBase · Design model', dx: 18, dy: -34 },
-    { a: 'eye_left', t: [5.4, 8.6], text: 'Front display · Smile', dx: 22, dy: -44 },
+    { a: 'robot_center', t: [5.2, 8.4], text: 'JindoBase · Design model', dx: 18, dy: -34 },
     { a: 'clamp_center', t: [9.4, 12.1], text: 'Lift post · 1 of 2', dx: 22, dy: -30 },
-    { a: 'tablet_center', t: [14.4, 19.2], card: ['Request · Ward 4B', 'Bed transfer to Imaging', 'Waiting on four parties'], dx: 20, dy: -76 },
+    { a: 'tablet_center', t: [14.4, 19.2], card: ['Request · Ward 4B', 'Bed transfer to Imaging', 'Waiting for a crew and a lift'], dx: 20, dy: -76 },
     { a: 'beam_far', t: [22.4, 26], text: 'End beam · Contact', cls: 'hud--ok', dx: 20, dy: -30 },
     { a: 'lift_A_door', t: [29, 36.4], text: 'Lift A · Two beds queued', cls: 'hud--warn', dx: 14, dy: -34 },
     { a: 'lift_B_door', t: [30.2, 36.4], text: 'Lift B · Booked', cls: 'hud--ok', dx: 14, dy: -34 },
@@ -31,31 +30,43 @@
   const stage = $('.film__stage'), frame = $('#frame'), canvas = $('#reel'), ctx = canvas.getContext('2d');
   const hudBox = $('#hud'), routesSvg = $('#routes'), rail = $('#rail'), railMark = $('.rail__mark');
   const railItems = $$('.rail li');
-  const state = { t: 0 };
+  const state = { t: T0 };
   let man = null, anchors = null, imgs = [], drawn = -1, filmST = null;
 
   /* ---------- frames ---------- */
-  // Two sets of the same 564 frames: a light 480px set (film/s, about 1.7 MB in all) that arrives fast and
-  // covers the whole film, and the sharp 1280px set (film/f) fetched just ahead of where the visitor is reading.
-  // The canvas always shows the sharpest frame within one step of the scroll position, so it never jumps.
-  const src = (i, low) => (low ? man.pattern.replace('film/f/', 'film/s/') : man.pattern).replace('{i}', String(i).padStart(man.pad, '0')) + (man.v ? '?v=' + man.v : '');
+  // First choice: js/reel.js, the 1600px film as short video clips decoded while scrolling. The opening frame is a
+  // sharp still (film/first.webp), so nothing blurry is ever shown.
+  // Fallback for browsers without WebCodecs: two sets of picture frames, a light 480px set (film/s) that covers the
+  // whole film and a 1280px set (film/f) fetched just ahead of where the visitor is reading.
+  let reel = null, first = null;
+  const src = (i, low) => (low ? man.pattern.replace('film/f/', 'film/s/') : man.pattern).replace('{i}', String(i).padStart(man.pad, '0')) + (man.v ? '?v=' + man.v + 'b' : '');
   const lows = []; let queue = [], busy = 0; const MAXQ = 8;
   function load(i, low) {
     const arr = low ? lows : imgs; if (arr[i]) return;
     const im = new Image(); im.decoding = 'async'; busy++;
     const done = () => { busy--; pump(); };
-    im.onload = () => { im.ok = true; done(); if (drawn < 0 || Math.abs(i - state.t * man.fps) < 2) draw(true); };
+    im.onload = () => { im.ok = true; done(); if (drawn < 0 || Math.abs(i - (state.t - T0) * man.fps) < 2) draw(true); };
     im.onerror = done;
     im.src = src(i, low); arr[i] = im;
   }
   function pump() {
-    if (!man) return;
-    const c = Math.round(state.t * man.fps);
+    if (!man || reel) return;
+    const c = Math.round((state.t - T0) * man.fps);
     for (let d = 0; d < 3 && busy < MAXQ; d++) for (const j of [c + d, c - d]) if (j >= 0 && j < man.count && !lows[j] && !imgs[j]) load(j, true);
     if (filmSeen) for (let d = 0; d < 36 && busy < MAXQ; d++) for (const j of d < 3 ? [c + d, c - d] : [c + d]) if (j >= 0 && j < man.count && !imgs[j] && busy < MAXQ) load(j, false);
     while (busy < MAXQ && queue.length) { const [j, low] = queue.shift(); if (!(low ? lows : imgs)[j]) load(j, low); }
   }
   let filmSeen = false, preStarted = false;
+  async function startReel() {           // true when the video film runs
+    if (!window.JindoReel) return false;
+    reel = await JindoReel.start(man, (i) => { if (i < 0) { reel = null; loadAll(); } else if (drawn !== want() || Math.abs(i - drawn) < 1) draw(true); }).catch(() => null);
+    if (!reel) return false;
+    reel.want(want(), 1);
+    const more = () => setTimeout(() => reel && reel.rest(), 1200);
+    if (document.readyState === 'complete') more(); else addEventListener('load', more, { once: true });
+    return true;
+  }
+  const want = () => Math.min(man.count - 1, Math.max(0, Math.round((state.t - T0) * man.fps)));
   function loadAll() {
     if (!filmSeen) {
       const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); filmSeen = true; loadAll(); } }, { rootMargin: '150% 0px' });
@@ -77,16 +88,22 @@
     }
     return null;
   }
-  let drawnIm = null;
+  let drawnIm = null, asked = -1;
   function draw(force) {
     if (!man) return;
     if (busy < MAXQ) pump();
-    const want = Math.min(man.count - 1, Math.max(0, Math.round(state.t * man.fps)));
-    const im = pick(want);
+    const w = want();
+    if (reel) {
+      if (w !== asked) { reel.want(w, w >= asked ? 1 : -1); asked = w; }
+      const b = reel.best(w);
+      if (b) { if (b[0] !== drawnIm) { ctx.drawImage(b[0], 0, 0, canvas.width, canvas.height); drawnIm = b[0]; } drawn = b[1]; window.__film = { want: w, shown: b[1], sharp: true, reel: true }; }
+      return tagFor(state.t);
+    }
+    const im = w === 0 && first && !(imgs[0] && imgs[0].ok) ? first : pick(w);
     if (!im || (im === drawnIm && !force)) return;
     ctx.drawImage(im, 0, 0, canvas.width, canvas.height);
-    drawnIm = im; drawn = want;
-    window.__film = { want, sharp: !im.src.includes('/film/s/') };
+    drawnIm = im; drawn = w;
+    window.__film = { want: w, sharp: !im.src.includes('/film/s/') };
     tagFor(state.t);
   }
 
@@ -130,7 +147,7 @@
   }
   function track() {
     if (!anchors) return;
-    const t = state.t, f = t * anchors.fps, m = fit();
+    const t = state.t, f = (t - T0) * anchors.fps, m = fit();
     const fi = Math.min(anchors.count - 1, Math.max(0, Math.round(f)));
     HUD.forEach(h => {
       const o = fade(t, h.t[0], h.t[1]);
@@ -165,7 +182,7 @@
     document.body.classList.toggle('on-film', inFilm && t < 13.1);
     rail.classList.toggle('is-off', !inFilm || t > 45.2);
     const H = rail.offsetHeight;
-    railMark.style.transform = `translate3d(0,${(t / FILM * H).toFixed(1)}px,0)`;
+    railMark.style.transform = `translate3d(0,${((t - T0) / (FILM - T0) * H).toFixed(1)}px,0)`;
     let cur = 0;
     railItems.forEach((li, i) => { if (t >= +li.dataset.at - 0.4) cur = i; });
     railItems.forEach((li, i) => li.classList.toggle('is-on', i === cur));
@@ -189,19 +206,19 @@
       },
     });
     filmST = tl.scrollTrigger;
-    tl.to(state, { t: FILM, duration: FILM, onUpdate: tick }, 0);
+    tl.to(state, { t: FILM, duration: FILM - T0, onUpdate: tick }, 0);
+    const at = (sec) => sec - T0;      // positions below are written in film seconds
 
-    tl.to('#hero', { autoAlpha: 0, y: -24, duration: 1.1, ease: 'power1.in' }, 3.5);
-    tl.to('.film__scrim', { opacity: 0, duration: 1.2 }, 11.6);
-    tl.to('.film__paper', { opacity: 1, duration: 0.7 }, 12.4);
-    tl.fromTo(frame, full, { ...A, duration: 1.5, ease: 'power2.inOut', immediateRender: false }, 12.4);
-    tl.to(frame, { ...B, duration: 1.2, ease: 'power2.inOut' }, 26.3);
-    if (!mobile) tl.to(frame, { ...B2, duration: 0.9, ease: 'power2.inOut' }, 36.6);
-    tl.to(frame, { ...full, duration: 1.5, ease: 'power2.in' }, 45);
-    tl.to('.film__wash', { opacity: 1, duration: 1.5 }, 45.5);
+    tl.to('.film__scrim', { opacity: 0, duration: 1.2 }, at(11.6));
+    tl.to('.film__paper', { opacity: 1, duration: 0.7 }, at(12.4));
+    tl.fromTo(frame, full, { ...A, duration: 1.5, ease: 'power2.inOut', immediateRender: false }, at(12.4));
+    tl.to(frame, { ...B, duration: 1.2, ease: 'power2.inOut' }, at(26.3));
+    if (!mobile) tl.to(frame, { ...B2, duration: 0.9, ease: 'power2.inOut' }, at(36.6));
+    tl.to(frame, { ...full, duration: 1.5, ease: 'power2.in' }, at(45));
+    tl.to('.film__wash', { opacity: 1, duration: 1.5 }, at(45.5));
 
     $$('.ch').forEach(ch => {
-      const a = +ch.dataset.in, b = +ch.dataset.out, kids = [ch.querySelector('.ch__main'), ch.querySelector('.ch__side')];
+      const a = at(+ch.dataset.in), b = at(+ch.dataset.out), kids = [ch.querySelector('.ch__main'), ch.querySelector('.ch__side')];
       tl.set(ch, { autoAlpha: 1 }, a);
       tl.fromTo(kids, { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.7, stagger: 0.18, ease: 'power2.out' }, a);
       tl.to(ch, { autoAlpha: 0, y: -14, duration: 0.5, ease: 'power1.in' }, b);
@@ -211,9 +228,11 @@
 
   function seek(sec) {
     if (!filmST) return;
-    const y = filmST.start + (filmST.end - filmST.start) * (sec / FILM);
+    const y = filmST.start + (filmST.end - filmST.start) * (Math.max(0, sec - T0) / (FILM - T0));
     scrollTo({ top: y, behavior: reduce ? 'auto' : 'smooth' });
   }
+  // Opened straight from disk (file://) browsers refuse CSS masks, so show the logo file itself
+  if (location.protocol === 'file:') $$('.nav__logo, .foot__logo').forEach(e => { e.style.cssText = 'mask:none;-webkit-mask:none;background:url(img/logo.webp) left center/contain no-repeat'; });
   $$('[data-seek]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); seek(+a.dataset.seek); }));
 
   /* ---------- sections below the film ---------- */
@@ -248,7 +267,7 @@
     // and the pinned height exists before the browser restores a scroll position.
     buildOverlay();
     if (reduce) $$('.tile__draw svg').forEach(s => { s.pauseAnimations(); s.setCurrentTime(2); });
-    railItems.forEach(li => { li.style.top = (+li.dataset.at / FILM * 100) + '%'; });
+    railItems.forEach(li => { li.style.top = (Math.max(0, +li.dataset.at - T0) / (FILM - T0) * 100) + '%'; });
     const mm = gsap.matchMedia();
     mm.add({ mobile: '(max-width: 860px)', desktop: '(min-width: 860.01px)' }, c => { buildFilm(c.conditions.mobile); });
     buildViews();
@@ -278,11 +297,14 @@
       if (!pack) throw e;
       man = pack.manifest;
     }
-    canvas.width = man.width; canvas.height = man.height;
+    const big = man.reel || man;
+    canvas.width = big.width; canvas.height = big.height;
     tagFor(0);
-    loadAll();
+    const still = new Image(); still.onload = () => { first = still; if (drawn < 0 && want() < 3) ctx.drawImage(still, 0, 0, canvas.width, canvas.height); };
+    still.src = 'film/first.webp';
+    startReel().then((ok) => { if (!ok) loadAll(); else draw(true); });
     if (pack) { anchors = pack.anchors; track(); return; }
-    const a = await fetch(man.anchors + (man.v ? '?v=' + man.v : '')).catch(() => null);
+    const a = await fetch(man.anchors + (man.v ? '?v=' + man.v + 'b' : '')).catch(() => null);
     if (a && a.ok) { anchors = await a.json(); track(); }
   }
   boot();
