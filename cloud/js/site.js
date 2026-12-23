@@ -40,7 +40,7 @@
     .to(M.view, { ents: 1, duration: 0.6, ease: 'back.out(2)' }, 'open+=1.6')
     .to('.nav', { yPercent: 0, duration: 0.9 }, 'open+=0.5')
     .to('.hero-copy .eyebrow .mask > span', { yPercent: 0, duration: 0.9 }, 'open+=0.55')
-    .to('#triad .mask > span', { yPercent: 0, duration: 1.1, stagger: 0.13, ease: 'expo.out' }, 'open+=0.65')
+    .to('.triad .mask > span', { yPercent: 0, duration: 1.1, stagger: 0.13, ease: 'expo.out' }, 'open+=0.65')
     .call(() => setStage('ask'), null, 'open+=1.0')
     .to('.fade', { opacity: 1, y: 0, duration: 0.9, stagger: 0.1 }, 'open+=1.25')
     .call(() => M.start(), null, 'open+=1.9');
@@ -48,7 +48,7 @@
   /* ---------- inside the main site: first make the one button the only thing to do ---------- */
   if (params.has('focus')) {
     const f = document.createElement('div'); f.className = 'focus'; f.setAttribute('role', 'dialog'); f.setAttribute('aria-label', 'Try the planner');
-    f.innerHTML = '<div class="fx"><p class="fk">Try it first</p><button class="btn" type="button">Ask for a transfer<span class="arr">→</span></button><p class="fs">Ask for one bed move. Watch the planner pick a robot and book the lift.</p><button class="fl" type="button">Just look around</button></div>';
+    f.innerHTML = '<div class="fx"><p class="fk">Try the planner</p><button class="btn" type="button">Ask for a transfer<span class="arr">→</span></button><p class="fs">Ask for one bed move. Watch the planner pick a robot and book the lift.</p><button class="fl" type="button">Just look around</button></div>';
     document.body.appendChild(f);
     const close = (ask) => { if (f.classList.contains('gone')) return; f.classList.add('gone'); if (ask && M) setTimeout(() => M.ask(), 150); setTimeout(() => f.remove(), 700); try { parent.postMessage({ jindoFocus: 'done' }, '*'); } catch (e) {} };
     f.querySelector('.btn').addEventListener('click', () => close(true));

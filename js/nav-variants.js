@@ -5,7 +5,7 @@
   document.documentElement.classList.add('nv', 'nv-c');
 
   const CH = [
-    { id: 'story', n: '01', t: 'One bed move', sel: ['#open', '#film'], img: 'film/f/0072.webp', line: 'How one transfer is meant to work, from the request to arrival. A scroll story.' },
+    { id: 'story', n: '01', t: 'How it works', sel: ['#open', '#film'], img: 'film/f/0072.webp', line: 'How one transfer is meant to work, from the request to arrival. A scroll story.' },
     { id: 'robot', n: '02', t: 'The robot', sel: ['#seqB', '#dock', '#inside', '#structure', '#face'], img: 'img/pics/dock-s.webp', line: 'JindoBase, the design model.' },
     { id: 'cloud', n: '03', t: 'JindoCloud', sel: ['#cloud'], img: 'film/f/0324.webp', line: 'The planner, live in your browser.' },
     { id: 'team', n: '04', t: 'Market and team', sel: ['#market', '#people', '.film-cta', '#specs', '#faq'], img: 'img/team/group-2s.webp', line: 'Who would buy it, what else exists, the plan, and the people behind it.' },
@@ -134,7 +134,7 @@
       ? `<div class="in">${tick}<h2>End of chapter ${WORD[i]}</h2><p class="sub">${cur.t}</p>
          <button class="up" data-act="next" aria-label="Continue to chapter ${nx.n}, ${nx.t}">${nx.img ? `<span class="th" style="background-image:url(${nx.img})"></span>` : ''}<span><small>Up next · ${nx.n}</small><b>${nx.t}</b><em class="keep">Click to open</em></span><span class="nv-btn" aria-hidden="true"><i>→</i></span></button>
          ${back}</div>`
-      : `<div class="in">${tick}<h2>The end.</h2><p class="sub">Thank you for reading.</p>
+      : `<div class="in">${tick}<h2>The end</h2><p class="sub">Thank you for reading.</p>
          <div class="row" style="margin-top:48px"><button class="nv-btn" data-act="first">Start again from chapter one <i>→</i></button></div>${back}</div>`;
     e.classList.remove('play');
     if (!e._io) { e._io = new IntersectionObserver((en) => en.forEach((x) => { if (x.isIntersecting) x.target.classList.add('play'); }), { threshold: .35 }); e._io.observe(e); }

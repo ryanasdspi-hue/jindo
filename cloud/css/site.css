@@ -54,11 +54,11 @@ a{color:inherit}
 .hero-copy{position:absolute;left:var(--pad);top:50%;transform:translateY(-54%);width:min(680px,47vw);z-index:2;pointer-events:none}
 .hero-copy .btn{pointer-events:auto}
 .triad{margin:22px 0 30px;font:500 clamp(40px,5.05vw,84px)/1.06 var(--serif);letter-spacing:-.022em;white-space:nowrap}
-.triad .line{color:#B9C5D5;transition:color .7s var(--ease)}
-.triad .line.on{color:var(--ink)}
-.triad .line em{font-weight:400}
-.triad .line.on em{color:var(--blue)}
-.triad .line[data-stage="ask"].on.urgent{color:var(--red)}
+.steps{display:flex;flex-wrap:wrap;gap:10px 34px;margin:-10px 0 26px;font-size:clamp(18px,1.55vw,25px);font-weight:500}
+.steps .line{position:relative;color:#8794A6;transition:color .7s var(--ease)}
+.steps .line+.line::before{content:"\2192";position:absolute;left:-27px;color:#B9C5D5;font-weight:400}
+.steps .line.on{color:var(--blue)}
+.steps .line.on.urgent[data-stage="ask"]{color:var(--red)}
 .lede{max-width:31em;font-size:clamp(16px,1.2vw,18.5px);line-height:1.6;color:var(--muted)}
 .cta{display:flex;align-items:center;gap:18px;margin-top:34px}
 .btn{display:inline-flex;align-items:center;gap:12px;padding:15px 24px;border:0;border-radius:999px;background:var(--ink);color:#fff;font:600 15.5px var(--sans);cursor:pointer;transition:transform .3s var(--ease),background .3s}

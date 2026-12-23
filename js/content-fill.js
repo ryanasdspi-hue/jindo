@@ -36,14 +36,13 @@
     if (c.name) {
       const li = el('li', '', 'crew__coach'); li.append(el('b', c.name), el('span', c.role || 'Coach')); addBio(li, c.bio);
       team.append(li); team.classList.add('has-coach');
-      $('#people h2').textContent = 'Five students and a coach.';
     }
   }
 
   /* the film: until there is one, this section leads back to the scroll story */
   if (C.film) {
     const t = $('.film-cta .t'), h = $('h2', t), a = $('.tile', t);
-    h.replaceChildren('Watch', el('br'), 'the film.'); a.replaceChildren('Play ', el('i', '→')); newTab(a, C.film);
+    h.replaceChildren('Project', el('br'), 'film'); a.replaceChildren('Play ', el('i', '→')); newTab(a, C.film);
   }
 
   /* contact address */
