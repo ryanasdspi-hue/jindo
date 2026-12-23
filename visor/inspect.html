@@ -104,7 +104,7 @@ aside .chapter{height:72px;flex-shrink:0;padding:0 25px;gap:12px;justify-content
 #back{font-size:14px}
 .asideHint{padding:19px 25px 24px;color:var(--faint);line-height:1.6;font-size:12px;background:var(--paper)}
 .asideHint span{font-weight:650;color:var(--dark)}
-#load{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:14px;padding:var(--pad);font-size:14px;z-index:5;background:#e3e3e1 url(../img/inside-explode.webp) center/cover no-repeat;text-align:center;align-content:end;padding-bottom:48px}
+#load{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:14px;padding:var(--pad);font-size:14px;z-index:5;background:#e3e3e1 url(../img/inside-explode.webp) center/cover no-repeat;text-align:center;align-content:end;padding-bottom:26px}
 #load:before{content:"";width:120px;height:2px;background:var(--accent);animation:loading 1.1s linear infinite}
 #load.fail:before{animation:none}
 @keyframes loading{0%,100%{transform-origin:0;transform:scaleX(.1)}50%{transform-origin:50%;transform:scaleX(.75)}}
@@ -5151,11 +5151,15 @@ function start(){
  ghost=new T.MeshBasicMaterial({color:0x7a93a5,transparent:true,opacity:.14,depthWrite:false,side:T.FrontSide});
  muted=new T.MeshBasicMaterial({color:0x6c8193,transparent:true,opacity:.075,depthWrite:false,side:T.FrontSide});
  axis=new T.Vector3(0,1,0);
+ // on a slow line the model takes a while: say how far it is
+ const counted=async r=>{const all=+r.headers.get('content-length');if(!all||r.headers.get('content-encoding')||!r.body)return r.arrayBuffer();
+  const got=[],reader=r.body.getReader();let n=0;for(;;){const {done,value}=await reader.read();if(done)break;got.push(value);n+=value.length;if(loader.className!=='fail')loader.textContent=`Loading the 3D model, ${Math.min(99,Math.floor(n/all*100))}%`}
+  return new Blob(got).arrayBuffer()};
  // Opened straight from disk (file://) fetch is blocked, so the same model also ships as g280.data.js
  const fromDisk=()=>new Promise((done,no)=>{const s=document.createElement('script');s.src='g280.data.js';
   s.onload=()=>{const t=window.__JINDO_G280;if(!t)return no(new Error('model data missing'));delete window.__JINDO_G280;done(Uint8Array.from(atob(t),c=>c.charCodeAt(0)).buffer)};
   s.onerror=()=>no(new Error('model data missing'));document.head.appendChild(s)});
- (location.protocol==='file:'?fromDisk():(async()=>{for(let k=0;;k++)try{const r=await fetch('g280.glb.gz');if(!r.ok)throw new Error('model '+r.status);return await r.arrayBuffer()}catch(e){if(k>4)throw e;await new Promise(r=>setTimeout(r,800*2**k))}})())
+ (location.protocol==='file:'?fromDisk():(async()=>{for(let k=0;;k++)try{const r=await fetch('g280.glb.gz');if(!r.ok)throw new Error('model '+r.status);return await counted(r)}catch(e){if(k>4)throw e;await new Promise(r=>setTimeout(r,800*2**k))}})())
   .then(buf=>{const u=new Uint8Array(buf);if(u[0]!==0x1f||!('DecompressionStream' in window))return buf;
    return new Response(new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()})
   .then(bin=>new T.GLTFLoader().parse(bin,'',gltf=>{try{attach(gltf.scene)}catch(error){fail(error)}},fail)).catch(fail)
@@ -5568,5 +5572,5 @@ function applySmile(object){
 <script>
 /* Embed layer for the Jindo site: the page tells the viewer which view to show. */
 addEventListener('message',e=>{const m=e.data;if(!m||!m.jindoMode)return;const b=document.querySelector('[data-mode="'+m.jindoMode+'"]');if(b&&b.getAttribute('aria-pressed')!=='true')b.click()});
-document.documentElement.lang='en';setTimeout(()=>dispatchEvent(new Event('resize')),1200);const L=document.getElementById('load');if(L&&L.className!=='fail')L.textContent='Loading the design model';
+document.documentElement.lang='en';setTimeout(()=>dispatchEvent(new Event('resize')),1200);const L=document.getElementById('load');if(L&&L.className!=='fail')L.textContent='Loading the 3D model…';
 </script>
